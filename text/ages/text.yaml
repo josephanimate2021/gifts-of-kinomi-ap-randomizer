@@ -22047,193 +22047,188 @@ groups:
       I'd actually get
       get to you!
 
-# ===== La Ballade de la Mouette (story/textes.yaml) =====
+# ===== The Ballad of the Seagull (story/textes.yaml) =====
 - group: 0x5a
   data:
 
-  # Prologue (film d'ouverture)
+  # Prologue (opening sequence)
   - name: TX_5a00
     index: 0x00
     text: |-
-      Le Poisson-Rêve
-      s'était éveillé.
-      L'île Cocolint
-      avait disparu
-      dans l'écume.\stop
-      Accroché à une
-      épave, le héros
-      dériva de longs
-      jours...\stop
-      ...jusqu'à un
-      archipel où plus
-      personne ne
-      rêvait.
+      The Wind Fish
+      had awakened.
+      Koolint Island
+      had vanished
+      into the foam.\stop
+      Clinging to a
+      shipwreck, the hero
+      drifted for many
+      days...\stop
+      ...until he reached an
+      archipelago where no one
+      anymore
+      dreamed.
 
-  # La mouette se pose à côté de Link
+  # The seagull lands next to Link
   - name: TX_5a01
     index: 0x01
     text: |-
-      Hé!
-      Réveille-toi,
-      gros dormeur!\stop
+      Hey!
+      Wake up,
+      sleepyhead!\stop
       ...\stop
-      Tu ne me
-      reconnais pas?\stop
-      Pourtant, je
-      t'ai déjà sorti
-      de l'eau une
-      fois.\stop
-      Ça devient une
-      habitude!
+      Don't you
+      recognize me?\stop
+      I've already
+      pulled you out
+      of the water
+      once, you know.\stop
+      It's becoming a
+      habit!
 
-  # Link est debout
+  # Link is standing
   - name: TX_5a02
     index: 0x02
     text: |-
-      C'est moi,
-      \col(1)Marine\col(0)!\stop
-      Tu te souviens?
-      Sur la plage, je
-      t'avais dit que
-      si j'étais une
-      mouette, je
-      volerais au-delà
-      de la mer...\stop
-      Avant de se
-      réveiller, le
-      Poisson-Rêve a
-      entendu mon vœu.\stop
-      Il m'a dit:
-      "Ce qui est rêvé
-      assez fort ne
-      disparaît jamais
-      vraiment."\stop
-      Et voilà: vœu
-      exaucé, mot pour
-      mot!\stop
-      J'aurais peut-
-      être dû préciser
-      que je voulais
-      garder mes
-      mains...\stop
-      Mais je ne vais
-      pas me plaindre!\stop
-      Tu es content
-      de me revoir?
-        \opt()Oui \opt()Bien sûr
+      It's me,
+      \col(1)Marin\col(0)!\stop
+      Remember? On the
+      beach, I told
+      you that if I
+      were a seagull,
+      I'd fly beyond
+      the sea...\stop
+      Before waking
+      up, the Wind
+      Fish heard my
+      wish.\stop
+      He told me:
+      "What is dreamed
+      strongly enough
+      never truly
+      disappears."\stop
+      And there you
+      go: wish granted
+      word for word!\stop
+      Maybe I should
+      have said I
+      wanted to keep
+      my hands...\stop
+      But I won't
+      complain!\stop
+      Are you happy
+      to see me?
+        \opt()Yes \opt()Totally!
 
   - name: TX_5a03
     index: 0x03
     text: |-
-      Juste "oui"?\stop
-      Toujours aussi
-      bavard, toi.\stop
-      Ça m'avait
-      manqué,
-      figure-toi.\stop
-      Allez, viens.
-      Il y a quelque
-      chose de bizarre
-      sur cette île...
+      Just "yes"?\stop
+      Chatty as ever,
+      aren't you?\stop
+      I missed that,
+      you know.\stop
+      Come on.
+      Something is
+      strange about
+      this island...
 
   - name: TX_5a04
     index: 0x04
     text: |-
-      Hi hi!
-      Moi aussi,
-      tu sais.\stop
-      Allez, viens.
-      Il y a quelque
-      chose de bizarre
-      sur cette île...
+      Hee hee!
+      Me too,
+      you know.\stop
+      Come on.
+      Something is
+      strange about
+      this island...
 
-  # Elle a froid : elle va se mettre dans la tunique de Link
+  # She’s cold: she’s going to put on Link’s tunic
   - name: TX_5a05
     index: 0x05
     text: |-
-      Tu sens ça,
+      Do you feel it,
       \Link?
-      Cet archipel est
-      trop calme.\stop
-      Brr! Et le vent
-      de la mer est
-      glacé...\stop
-      Bon. Je me mets
-      au chaud dans ta
-      tunique!\stop
-      Et pas de
-      commentaire!
+      These islands
+      are too quiet.\stop
+      Brr! And the sea
+      wind is
+      freezing...\stop
+      Right. I'm
+      getting warm in
+      your tunic!\stop
+      And no comments!
 
-  # Depuis la tunique (elle y passera toute l'aventure)
+  # From inside the tunic (she’ll spend the whole adventure there)
   - name: TX_5a06
     index: 0x06
     text: |-
-      Mmh... Ça sent
-      le sel et
-      l'aventure,
-      là-dedans.\stop
-      Allons voir s'il
-      y a quelqu'un.\stop
-      Et ne casse pas
-      toutes leurs
-      jarres, cette
-      fois!\stop
-      Si tu veux me
-      parler, appuie
-      sur \col(1)SELECT\col(0).\stop
-      Pour ta carte,
-      garde \col(1)SELECT\col(0)
-      enfoncé.
+      Mmh... It smells
+      of salt and
+      adventure in
+      here.\stop
+      Let's see if
+      anyone's around.\stop
+      And don't break
+      all their pots
+      this time!\stop
+      If you want to
+      talk to me, hold
+      \col(1)SELECT\col(0).\stop
+      For your map,
+      just tap it.
+      
 
   # ============================================================================
-  # Select (appui court) : Marine parle depuis la tunique (code/ages/balladeMarine.s)
+  # Select (short press): Marin speaks from the tunic (code/ages/balladeMarine.s)
   # ============================================================================
 
-  # Sur la plage du réveil
+  # On the beach at dawn
   - name: TX_5a07
     index: 0x07
     text: |-
-      Personne sur la
-      plage...\stop
-      Les gens doivent
-      vivre plus loin.
-      Allons voir!
+      Nobody on the
+      beach...\stop
+      People must live
+      further in.
+      Let's go see!
 
-  # Partout ailleurs : une réplique au hasard
+  # Everywhere else: a random line
   - name: TX_5a10
     index: 0x10
     text: |-
-      Oui? Tu as
-      besoin de moi?\stop
-      Je faisais une
-      petite sieste...
+      Yes? Do you
+      need me?\stop
+      I was taking a
+      little nap...
 
   - name: TX_5a11
     index: 0x11
     text: |-
-      Hé! Arrête de
-      me secouer!\stop
-      Je suis très
-      bien installée,
-      moi!
+      Hey! Stop
+      shaking me!\stop
+      I'm very
+      comfortable
+      in here!
 
   - name: TX_5a12
     index: 0x12
     text: |-
-      Tu sais que tu
-      ronfles, quand
-      tu dors?\stop
-      Comme mon père.\stop
-      ...Ça me fait
-      un peu de bien,
-      en fait.
+      Did you know you
+      snore when you
+      sleep?\stop
+      Just like my
+      dad.\stop
+      ...It actually
+      feels kind of
+      nice.
 
   - name: TX_5a13
     index: 0x13
     text: |-
-      Perdu? Garde
-      \col(1)SELECT\col(0) enfoncé
-      pour ta carte.\stop
-      Et pour moi, un
-      petit appui
-      suffit!
+      Lost? Tap
+      \col(1)SELECT\col(0) for the
+      map.\stop
+      And for me,
+      hold it down!
