@@ -245,7 +245,7 @@ group1WarpSources:
 	m_StandardWarp $0 $a5 $57 $5 $4
 	m_PointerWarp     $a7 warpSource785a
 	m_StandardWarp $0 $ad $30 $2 $4
-	m_StandardWarp $0 $ba $6b $5 $4
+	m_StandardWarp $0 $ba $40 $4 $4
 	m_StandardWarp $0 $bb $5b $5 $4
 	m_StandardWarp $0 $bc $36 $5 $4
 	m_StandardWarp $0 $bd $2c $2 $4
@@ -488,7 +488,7 @@ group4WarpSources:
 	m_StandardWarp $4 $24 $01 $0 $3
 	m_StandardWarp $4 $46 $01 $1 $3
 	m_StandardWarp $4 $66 $02 $0 $3
-	m_StandardWarp $4 $91 $03 $0 $3
+	m_StandardWarp $4 $91 $1e $1 $3
 	m_StandardWarp $4 $bb $04 $0 $3
 	m_StandardWarp $4 $ce $05 $0 $3
 	m_StandardWarp $4 $04 $00 $0 $3

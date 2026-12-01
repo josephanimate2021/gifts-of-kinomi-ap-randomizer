@@ -41,4 +41,7 @@ marineTalk:
 ; Répliques par salle : groupe, salle, texte (groupe de textes $5a)
 @roomTexts:
 	.db $01, $aa, <TX_5a07 ; la plage du réveil (virgules : sinon « $aa <TX » est lu comme une comparaison)
-	.db $ff
+	; Texts I made for the soul purpose of this romhack.
+	.db $01, $a9, <TX_5a08
+	.db $01, $b9, <TX_5a08
+	.db $ff ; end of table

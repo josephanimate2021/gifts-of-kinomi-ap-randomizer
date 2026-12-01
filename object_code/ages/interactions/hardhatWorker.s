@@ -37,6 +37,9 @@ interactionCode58:
 	call interactionRunScript
 	call interactionRunScript
 @@state1:
+	call getThisRoomFlags
+	and $40
+	jp nz,interactionDelete
 	call interactionRunScript
 	jp c,interactionDeleteAndUnmarkSolidPosition
 	jp npcFaceLinkAndAnimate

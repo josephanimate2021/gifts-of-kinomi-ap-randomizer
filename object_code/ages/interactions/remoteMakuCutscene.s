@@ -53,13 +53,24 @@ interactionCode8a:
 	.dw @val0b
 
 @val00:
-	xor a
+
+	; Check to see if D2's essence is obtained.
+	ld a,02
 	call @checkEssenceObtained
 	jp z,@deleteSelfAndReturn
+	
+	; Set roomflag 20 for the hardhat worker in room 0x1ca
+	ld a,$20
+	ld ($c8ca),a
+	
+	; Show text 
 	ldbc $00, <TX_05b0
 	jp @setTextForScript
 
 @val01:
+	ld a,$03
+	call @checkEssenceObtained
+	jp z,@deleteSelfAndReturn
 	ldbc $00, <TX_05b1
 	jp @setTextForScript
 

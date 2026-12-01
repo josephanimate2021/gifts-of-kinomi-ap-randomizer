@@ -4756,24 +4756,20 @@ hardhatWorkerSubid00Script:
 
 ; Generic NPC.
 hardhatWorkerSubid01Script:
-	jumptable_objectbyte Interaction.var03
-	.dw @var03_00
-	.dw @var03_01
-
-@var03_00:
-	asm15 scriptHelp.hardhatWorker_checkBlackTowerProgressIs00
-	jumpifmemoryset wcddb, $80, ++
-	scriptend
-++
+	jumpifroomflagset $40,@alreadyGainedAccess2SecondDungeon
+	jumpifroomflagset $20,@completedFirstDungeon
 	rungenericnpclowindex <TX_1007
 
-@var03_01:
-	asm15 scriptHelp.hardhatWorker_checkBlackTowerProgressIs01
-	jumpifmemoryset wcddb, $80, ++
+@completedFirstDungeon:
+	initcollisions
+	checkabutton
+	showtextlowindex <TX_1008
+	playsound SND_SOLVEPUZZLE
+	orroomflag $40
 	scriptend
-++
-	rungenericnpclowindex <TX_1008
 
+@alreadyGainedAccess2SecondDungeon:
+	scriptend
 
 hardhatWorkerSubid02Script:
 	loadscript scriptHelp.hardhatWorkerSubid02Script

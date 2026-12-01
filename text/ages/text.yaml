@@ -3042,13 +3042,12 @@ groups:
     - 0xb0
     - 0xc0
     text: |-
-      It's me, the
-      \col(3)Maku Tree\col(4)! I
-      hear an \col(2)essence\col(4)
-      echoing in the
-      \col(3)Western Woods\col(4).
-      Can you go
-      there?
+      \link, You just completed the first dungeon, good job!\stop
+      You know the tokay that you got the harp from, right?\stop
+      Well, there is a hardhat worker next to the tokay that is currently
+      blocking your path to the next dungeon.\stop
+      Please report to him and he will let you through.\stop 
+      Good luck, \link!
 
   - name:
     - TX_05b1
@@ -3057,23 +3056,13 @@ groups:
     - 0xb1
     - 0xc1
     text: |-
-      \Link, are
-      you all right?
-      Now you can't
-      get inside! The
-      rock you blasted
-      was a support
-      stone that held
-      up the cave.
-      Too bad \col(3)Nayru\col(4)
-      can't give us
-      some advice...\stop
-      Maybe there's
-      something in
-      \col(3)Nayru's House\col(4)
-      that can help!
-      Why don't you
-      go look?
+      Thank you for playing
+      the prototype of \col(3)The Legend of Zelda: Gulls Of Life\col(4)!\stop
+      The story will continue in
+      newer versions of the 
+      game, and new islands/dungeons will be there as well!\stop
+      For now, you may explore the 
+      rest of the island.
 
   - name:
     - TX_05b2
@@ -6732,17 +6721,15 @@ groups:
   - name: TX_1007
     index: 0x07
     text: |-
-      Why build such a
-      huge thing..?
-      It's just work,
-      work, work!
+      Come back to me once you've finished the first dungeon.
 
-  - name:
-    - TX_1008
-    - TX_1009
-    index:
-    - 0x08
-    - 0x09
+  - name: TX_1008
+    index: 0x08
+    text: |-
+      \link, you did it! You finished the first dungeon! I can't believe it! I thought it would take you forever! You must be really strong! As a reward, I will give you access to the second dungeon! But be careful! The second dungeon is much more dangerous than the first one! Good luck!
+
+  - name: TX_1009
+    index: 0x09
     text: |-
       I... I'm so...
       tired... No
@@ -22232,3 +22219,17 @@ groups:
       map.\stop
       And for me,
       hold it down!
+
+  # Custom texts
+  - name: TX_5a08
+    index: 0x08
+    text: |-
+      Hey,
+      What are you doing?\stop
+      You are supposed 
+      to gather your supplies 
+      before we get to a dungeon.\stop
+      Why not talk to all of the 
+      tokays around the island?\stop
+      They believe that they are the ones
+      that took your stuff from you.
