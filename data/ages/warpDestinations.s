@@ -22,12 +22,12 @@ group0WarpDestTable:
 	m_WarpDest $48 $21 $0 $1
 	m_WarpDest $8d $26 $0 $1
 	m_WarpDest $ba $55 $0 $1
-	m_WarpDest $03 $35 $0 $e
+	m_WarpDest $00 $00 $0 TRANSITION_DEST_SET_RESPAWN
 	m_WarpDest $0a $17 $0 $1
 	m_WarpDest $48 $28 $0 $1
 	m_WarpDest $48 $ff $f $3
 	m_WarpDest $38 $ff $9 $3
-	m_WarpDest $01 $25 $0 $1
+	m_WarpDest $00 $00 $0 TRANSITION_DEST_SET_RESPAWN
 	m_WarpDest $02 $22 $0 $1
 	m_WarpDest $04 $27 $0 $1
 	m_WarpDest $06 $48 $0 $1
@@ -129,7 +129,7 @@ group1WarpDestTable:
 	m_WarpDest $2d $07 $0 $1
 	m_WarpDest $38 $52 $0 $1
 	m_WarpDest $ba $55 $0 TRANSITION_DEST_SET_RESPAWN
-	m_WarpDest $3c $34 $0 $1
+	m_WarpDest $00 $00 $0 TRANSITION_DEST_SET_RESPAWN
 	m_WarpDest $3d $27 $0 $1
 	m_WarpDest $41 $51 $0 $1
 	m_WarpDest $41 $57 $0 $1
@@ -171,6 +171,8 @@ group1WarpDestTable:
 	m_WarpDest $dd $31 $0 $1
 	m_WarpDest $e0 $11 $0 $4
 	m_WarpDest $e2 $32 $0 $4
+	m_WarpDest $0e $ff $0 TRANSITION_DEST_ENTERSCREEN
+	m_WarpDest $3c $34 $0 TRANSITION_DEST_SET_RESPAWN
 
 group2WarpDestTable:
 	m_WarpDest $90 $45 $0 $e
@@ -231,7 +233,7 @@ group2WarpDestTable:
 	m_WarpDest $ea $ff $9 $3
 	m_WarpDest $eb $ff $9 $3
 	m_WarpDest $ec $ff $9 $3
-	m_WarpDest $ed $ff $9 $3
+	m_WarpDest $00 $00 $0 TRANSITION_DEST_SET_RESPAWN
 	m_WarpDest $ee $ff $9 $3
 	m_WarpDest $ef $ff $9 $3
 	m_WarpDest $f3 $ff $9 $3
@@ -319,6 +321,10 @@ group3WarpDestTable:
 	m_WarpDest $fd $ff $9 $3
 	m_WarpDest $fe $ff $9 $3
 	m_WarpDest $ff $ff $9 $3
+	m_WarpDest $bf $03 $0 TRANSITION_DEST_SET_RESPAWN
+	m_WarpDest $bf $06 $0 TRANSITION_DEST_SET_RESPAWN
+	m_WarpDest $bf $06 $0 TRANSITION_DEST_SET_RESPAWN
+	m_WarpDest $0f $ff $0 TRANSITION_DEST_ENTERSCREEN
 
 group4WarpDestTable:
 	m_WarpDest $04 $ff $9 $3

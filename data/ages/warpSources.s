@@ -202,7 +202,7 @@ group1WarpSources:
 	m_StandardWarp $1 $48 $04 $1 $3
 	m_StandardWarp $2 $48 $04 $1 $3
 	m_StandardWarp $0 $0e $00 $5 $4
-	m_StandardWarp $4 $0e $2a $0 $3
+	m_StandardWarp $4 $0e $43 $3 $3
 	m_StandardWarp $0 $02 $13 $3 $4
 	m_StandardWarp $0 $05 $3f $5 $4
 	m_StandardWarp $0 $06 $41 $5 $4
@@ -400,8 +400,8 @@ warpSource79aa:
 
 group3WarpSources:
 	m_StandardWarp $0 $0f $06 $5 $4
-	m_StandardWarp $4 $0f $1f $1 $3
-	m_StandardWarp $8 $0f $1f $1 $3
+	m_StandardWarp $4 $0f $44 $3 $3
+	m_StandardWarp $8 $0f $45 $3 $3
 	m_StandardWarp $4 $1e $1d $0 $3
 	m_PointerWarp     $1e warpSource7aae
 	m_StandardWarp $4 $1f $16 $1 $3
@@ -431,6 +431,8 @@ group3WarpSources:
 	m_StandardWarp $0 $be $50 $5 $2
 	m_StandardWarp $4 $be $18 $1 $3
 	m_StandardWarp $4 $bf $25 $2 $3
+	m_StandardWarp $01 $bf $49 $1 TRANSITION_SRC_LEAVESCREEN
+	m_StandardWarp $02 $bf $46 $3 $4
 	m_StandardWarp $0 $c1 $2c $3 $4
 	m_StandardWarp $0 $c5 $0a $2 $4
 	m_StandardWarp $0 $c7 $42 $3 $4
