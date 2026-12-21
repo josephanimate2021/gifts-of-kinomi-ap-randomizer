@@ -3114,7 +3114,7 @@ singer:
 
 @idle:
 	call @flags
-	bit 0,a
+	bit 2,a
 	jr z,@asleep
 	call interactionAnimateAsNpc
 	call npcCheckTalk
@@ -3137,7 +3137,7 @@ singer:
 	call objectCheckLinkWithinDistance
 	jr nc,+
 	call @flags
-	set 0,(hl)
+	set 2,(hl)
 	ld a,SND_SOLVEPUZZLE
 	jp playSound
 +
