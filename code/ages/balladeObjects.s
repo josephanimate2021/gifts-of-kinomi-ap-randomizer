@@ -3439,7 +3439,13 @@ moonTorches:
 	call interactionIncState
 	call getThisRoomFlags
 	bit 7,a
-	jp nz,floorStairs_setStairs
+	jr z,+
+	ld a,TREASURE_14
+	call checkTreasureObtained
+	jp c,floorStairs_setStairs
+	; Les quatre feux faits avant le 22/12, quand la Lune ne donnait rien : le Sablier, au retour
+	jp interactionIncState
++
 	ld hl,@torches
 -
 	ldi a,(hl)
