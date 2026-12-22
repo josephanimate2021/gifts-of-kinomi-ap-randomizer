@@ -828,6 +828,16 @@ rex:
 	call createTerrierObject
 	call @nextStep
 	ld bc,TX_5c40
+	jr @showDanseText
+
+;;
+; Un texte recharge la palette 1 du décor (PALH_0e) : la visière devenait verte et bleue toute la
+; première manche. var3b à 1 : ses couleurs reviennent à la première image après le texte (@danse ;
+; les objets sont figés pendant qu'il est ouvert)
+@showDanseText:
+	ld e,Interaction.var3b
+	ld a,$01
+	ld (de),a
 	jp showText
 
 ; La manche s'annonce (son nom) ; ses flèches, sa musique
@@ -873,7 +883,7 @@ rex:
 	ld bc,TX_5c41
 	add c
 	ld c,a
-	jp showText
+	jr @showDanseText
 
 ; L'avance : un temps négatif, les premières flèches montent ; puis le morceau commence
 @preroll:

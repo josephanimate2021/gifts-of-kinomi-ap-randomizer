@@ -86,20 +86,20 @@ roomTileChangerCodeGroupTable:
 
 roomTileChangerCodeGroup0Data:
 	;.db $38 $08 ; BALLADE: Mont-Braise (1:08-3c)
-	.db $48 $17
-	.db $5c $14
+	;.db $48 $17 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $5c $14 ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $73 $16 ; BALLADE: l'île des Échos (1:40-74)
 	; BALLADE: salle réutilisée par Gulls of Life, sans le changement de cases d'Ages
 	;.db $ac $18
 	;.db $2c $19 ; BALLADE: Mont-Braise (1:08-3c)
 	;.db $1c $1a ; BALLADE: Mont-Braise (1:08-3c)
-	.db $ba $1b
+	;.db $ba $1b ; BALLADE: salle à nous (tools/check_ages.py)
 	; BALLADE: salle réutilisée par Gulls of Life, sans le changement de cases d'Ages
 	;.db $aa $1c
 	.db $cc $1d
 	.db $bc $1e
-	.db $da $1f
-	.db $ca $20
+	;.db $da $1f ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $ca $20 ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $61 $21 ; BALLADE: l'île des Échos (1:40-74)
 	;.db $51 $22 ; BALLADE: l'île des Échos (1:40-74)
 	;.db $54 $23 ; BALLADE: l'île des Échos (1:40-74)
@@ -112,7 +112,7 @@ roomTileChangerCodeGroup0Data:
 	.db $e2 $32
 	.db $98 $35
 	.db $a5 $37
-	.db $76 $36
+	;.db $76 $36 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00
 roomTileChangerCodeGroup1Data:
 	;.db $38 $09 ; BALLADE: Mont-Braise (1:08-3c)
@@ -120,7 +120,7 @@ roomTileChangerCodeGroup1Data:
 	;.db $27 $28
 	; BALLADE: salle réutilisée par Gulls of Life, sans le changement de cases d'Ages
 	;.db $8c $2c
-	.db $58 $34
+	;.db $58 $34 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00
 roomTileChangerCodeGroup2Data:
 	.db $f7 $15
@@ -136,8 +136,8 @@ roomTileChangerCodeGroup4Data:
 	;.db $1b $01
 	;.db $4c $03 ; BALLADE: la Spirale Céleste (sans le changement de cases d'Ages)
 	;.db $4e $04 ; BALLADE: la Spirale Céleste (sans le changement de cases d'Ages)
-	.db $59 $05
-	.db $60 $06
+	;.db $59 $05 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $60 $06 ; BALLADE: salle à nous (tools/check_ages.py)
 	;.db $52 $07 ; BALLADE: la Spirale Céleste (sans le changement de cases d'Ages)
 	.db $c7 $2d
 	.db $c9 $2e
@@ -156,9 +156,9 @@ roomTileChangerCodeGroup5Data:
 	.db $5d $10
 	.db $72 $10
 	.db $95 $12
-	.db $c3 $13
+	;.db $c3 $13 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $b9 $27
-	.db $c2 $29
+	;.db $c2 $29 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $e3 $2a
 	.db $00
 roomTileChangerCodeGroup6Data:

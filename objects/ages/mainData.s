@@ -4006,8 +4006,9 @@ group1Map64ObjectData:
 group1Map65ObjectData:
 	obj_End
 group1Map66ObjectData:
-	obj_Interaction INTERAC_BALLADE_OBJECT $24 $28 $18
-	obj_Interaction INTERAC_BALLADE_OBJECT $4d $28 $88
+	; (sous les moulins, pas à côté : plus de dix sprites par ligne, le moulin de droite s'effaçait)
+	obj_Interaction INTERAC_BALLADE_OBJECT $24 $48 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $4d $48 $88
 	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $30
 	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $70
 	obj_End

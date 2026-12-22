@@ -208,7 +208,7 @@ nextToSignTile:
 
 	; When there's no match, show some default text
 @noMatch:
-	ld bc,TX_0901
+	ld bc,TX_2e08 ; BALLADE: (TX_0901 est devenu le nom du premier couplet)
 @showText:
 	call showText
 	scf

@@ -19,34 +19,34 @@ singleTileChangeGroupTable:
 ; b3: New tile to put at that position
 
 singleTileChangeGroup0Data:
-	.db $39 $40 $22 $d7
+	;.db $39 $40 $22 $d7 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $83 $80 $43 $1c
 	; BALLADE: 0:13 est la plage aux châteaux du Songe (Hameau-Grelot) : sans les changements d'Ages
 	;.db $13 $02 $42 $d7
 	;.db $13 $04 $47 $d7
-	.db $0a $80 $17 $ee
-	.db $48 $f0 $28 $64
-	.db $47 $f2 $36 $f2
+	;.db $0a $80 $17 $ee ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $48 $f0 $28 $64 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $47 $f2 $36 $f2 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $88 $02 $66 $3a
 	.db $6a $02 $48 $3a
-	.db $48 $02 $68 $3a
-	.db $64 $02 $67 $3a
+	;.db $48 $02 $68 $3a ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $64 $02 $67 $3a ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00 $00
 
 singleTileChangeGroup1Data:
 	.db $0e $80 $16 $af
-	.db $48 $02 $48 $3a
-	.db $15 $80 $34 $9e
-	.db $17 $80 $18 $9e
-	.db $35 $80 $58 $9e
-	.db $37 $80 $57 $9e
-	.db $ba $80 $54 $a2
-	.db $ba $80 $55 $ef
-	.db $ba $80 $56 $a4
+	;.db $48 $02 $48 $3a ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $15 $80 $34 $9e ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $17 $80 $18 $9e ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $35 $80 $58 $9e ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $37 $80 $57 $9e ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $ba $80 $54 $a2 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $ba $80 $55 $ef ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $ba $80 $56 $a4 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $a5 $80 $22 $ee
 	.db $a5 $80 $23 $ef
-	.db $65 $08 $51 $3a
-	.db $65 $02 $61 $3a
+	;.db $65 $08 $51 $3a ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $65 $02 $61 $3a ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00 $00
 
 singleTileChangeGroup2Data:
@@ -62,10 +62,10 @@ singleTileChangeGroup3Data:
 	.db $00 $00
 
 singleTileChangeGroup4Data:
-	.db $56 $20 $44 $a0
-	.db $59 $80 $a3 $a0
-	.db $4b $80 $54 $a0
-	.db $4b $80 $55 $1d
+	;.db $56 $20 $44 $a0 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $59 $80 $a3 $a0 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $4b $80 $54 $a0 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $4b $80 $55 $1d ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $c5 $20 $57 $52
 	.db $00 $00
 

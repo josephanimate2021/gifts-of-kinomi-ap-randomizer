@@ -14065,26 +14065,31 @@ groups:
   - name: TX_2e05
     index: 0x05
     text: |-
-      \left Dry Falls
-
+      "Plage des
+      bouteilles"\stop
+      La mer rend tout
+      ce qu'on lui
+      confie.
   - name: TX_2e06
     index: 0x06
     text: |-
-      \up Great Moblin's
-        Palace
-
+      "Point de vue"\stop
+      Silence!
+      Un artiste peint
+      le volcan.
   - name: TX_2e07
     index: 0x07
     text: |-
-      \up Target Carts
-        Great Fun!
-
+      "Île des Échos"\stop
+      Parlez bas:
+      ici, tout ce
+      qu'on dit
+      revient.
   - name: TX_2e08
     index: 0x08
     text: |-
-      \up Goron Gallery
-        Great Fun!
-
+      Le sel a effacé
+      les lettres.
   - name: TX_2e09
     index: 0x09
     text: |-

@@ -100,6 +100,10 @@ checkTilesetOverride:
 	call @checkJabuFlooded
 	ret c
 
+	; BALLADE: 0:16-0:37 sont le Songe de la Lagune (sans compagnon, Ages chargeait la disposition
+	; d'un autre groupe : de vieilles salles des Hauteurs de Nuun à la place des nôtres)
+	jr @@noChange
+
 	; Check for Nuun Highlands
 	ld a,(wActiveGroup)
 	or a

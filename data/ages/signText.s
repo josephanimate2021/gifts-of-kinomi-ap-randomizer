@@ -18,10 +18,16 @@ signTextGroup0Data:
 	; BALLADE: les portes condamnées de la place de Port-Veille (Réel et Songe)
 	.db $32, $9b, <TX_2e1f
 	.db $37, $9b, <TX_2e20
+	; BALLADE: les mêmes pancartes que dans le Réel
+	.db $22, $2c, <TX_2e03
+	.db $28, $1b, <TX_2e04
+	.db $37, $35, <TX_2e05
+	.db $36, $19, <TX_2e06
+	.db $52, $52, <TX_2e07
 	.db $35, $2a, <TX_2e01
-	.db $51, $3d, <TX_2e05
-	.db $46, $19, <TX_2e06
-	.db $22, $1d, <TX_2e07
+	;.db $51, $3d, <TX_2e05 ; BALLADE: texte repris
+	;.db $46, $19, <TX_2e06 ; BALLADE: texte repris
+	;.db $22, $1d, <TX_2e07 ; BALLADE: texte repris
 	.db $32, $48, <TX_2e0d
 	.db $47, $57, <TX_2e0e
 	.db $37, $6a, <TX_2e0f
@@ -43,7 +49,10 @@ signTextGroup1Data:
 	; deux pancartes d'Ages sur des salles qui n'en ont plus)
 	.db $22, $2c, <TX_2e03
 	.db $28, $1b, <TX_2e04
-	.db $24, $1d, <TX_2e08
+	.db $37, $35, <TX_2e05 ; la plage aux bouteilles (Lagune)
+	.db $36, $19, <TX_2e06 ; le peintre (Mont-Braise)
+	.db $52, $52, <TX_2e07 ; le carrefour (Échos)
+	;.db $24, $1d, <TX_2e08 ; BALLADE: texte repris
 	.db $44, $3a, <TX_2e09
 	.db $32, $48, <TX_2e0d
 	.db $33, $53, <TX_2e13

@@ -3689,7 +3689,7 @@ cutscene01:
 	; Returns if a menu is being displayed
 
 .ifdef ROM_AGES
-	call updatePirateShip
+	;call updatePirateShip ; BALLADE: pas de bateau pirate d'Ages dans nos eaux
 	call updateAllObjects
 	call checkUpdateUnderwaterWaves
 	callab roomInitialization.func_02_7a3a
@@ -4500,9 +4500,9 @@ clearEyePuzzleVars:
 		.dw mapTransitionGroup7Data
 
 	mapTransitionGroup0Data:
-		.db $70 $00 ; ForestScrambler
-		.db $71 $00 ; ForestScrambler
-		.db $72 $00 ; ForestScrambler
+		;.db $70 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
+		;.db $71 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
+		;.db $72 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
 		.db $80 $00 ; ForestScrambler
 		.db $81 $00 ; ForestScrambler
 		.db $82 $00 ; ForestScrambler
