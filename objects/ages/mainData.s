@@ -4791,7 +4791,7 @@ group5Mapc0ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1a $58 $28
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1b $18 $b8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1b $58 $b8
 	obj_End
 group5Mapc1ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $31 $88 $78
@@ -4821,7 +4821,7 @@ group5Mapc4ObjectData:
 group5Mapc5ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $20 $58 $c8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $20 $58 $78
 	obj_End
 group5Mapc6ObjectData:
 	obj_Part $09 $80 $57
@@ -4839,8 +4839,8 @@ group5Mapc8ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $15 $18 $d8
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $16 $58 $18
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $17 $58 $c8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $16 $58 $48
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $17 $58 $a8
 	obj_Interaction INTERAC_BALLADE_CREUSE $04 $88 $58 ; une boîte en carton (l'arrivée)
 	obj_Interaction INTERAC_BALLADE_CREUSE $04 $98 $98 ; une autre (l'arrivée : les couloirs n'ont qu'une case de large, une boîte posée les boucherait)
 	obj_End
@@ -4851,7 +4851,7 @@ group5MapcaObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $64 $58 $c8 ; le coffre des objets confisqués
 	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
 	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
-	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $23 $18 $78
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $23 $58 $78
 	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $24 $28 $38
 	obj_End
 group5MapcbObjectData:

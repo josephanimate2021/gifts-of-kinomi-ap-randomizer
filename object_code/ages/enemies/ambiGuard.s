@@ -968,14 +968,15 @@ ambiGuard_tossesLinkOut_scriptTable:
 	ms_right $d8
 	ms_wait  30
 	ms_loop  @@loop
-; le couloir du milieu (ligne 5), sa moitié ouest, plus vite
+; le couloir du milieu (ligne 5), sa moitié ouest, plus vite (il commence dos à la porte de l'est :
+; il voyait Link dès qu'il revenait de 5:c9)
 @subid16:
 	.db SPEED_c0
-	.db DIR_RIGHT
+	.db DIR_LEFT
 @@loop:
-	ms_right $78
-	ms_wait  20
 	ms_left  $18
+	ms_wait  20
+	ms_right $78
 	ms_wait  20
 	ms_loop  @@loop
 ; le couloir du milieu, sa moitié est (jusque devant la porte)
@@ -1020,14 +1021,15 @@ ambiGuard_tossesLinkOut_scriptTable:
 	ms_left  $28
 	ms_wait  30
 	ms_loop  @@loop
-; l'entrée : la colonne 11 (à côté du coffre)
+; l'entrée : la colonne 11 (à côté du coffre). Il commence en montant, le dos à l'escalier (8,11) :
+; en descendant, il voyait Link un quart de seconde après son arrivée, à chaque fois
 @subid1b:
 	.db SPEED_80
-	.db DIR_DOWN
+	.db DIR_UP
 @@loop:
-	ms_down  $98
-	ms_wait  30
 	ms_up    $18
+	ms_wait  30
+	ms_down  $98
 	ms_wait  30
 	ms_loop  @@loop
 ; 2F, l'arrivée (5:c2) : la ligne 5
@@ -1070,14 +1072,14 @@ ambiGuard_tossesLinkOut_scriptTable:
 	ms_down  $98
 	ms_wait  20
 	ms_loop  @@loop
-; 3F, l'arrivée (5:c5) : la ligne 5, plus vite
+; 3F, l'arrivée (5:c5) : la ligne 5, plus vite (il commence dos à la porte de l'ouest)
 @subid20:
 	.db SPEED_c0
-	.db DIR_LEFT
+	.db DIR_RIGHT
 @@loop:
-	ms_left  $28
-	ms_wait  30
 	ms_right $c8
+	ms_wait  30
+	ms_left  $28
 	ms_wait  30
 	ms_loop  @@loop
 ; 3F, le coffre du bout (5:a5) : la colonne 9
@@ -1100,14 +1102,14 @@ ambiGuard_tossesLinkOut_scriptTable:
 	ms_down  $98
 	ms_wait  20
 	ms_loop  @@loop
-; 4F, l'épée (5:ca) : la colonne 7
+; 4F, l'épée (5:ca) : la colonne 7 (il commence dos à l'escalier)
 @subid23:
 	.db SPEED_80
-	.db DIR_DOWN
+	.db DIR_UP
 @@loop:
-	ms_down  $98
-	ms_wait  30
 	ms_up    $18
+	ms_wait  30
+	ms_down  $98
 	ms_wait  30
 	ms_loop  @@loop
 ; 4F, l'épée : la ligne 2

@@ -970,6 +970,7 @@ npcCheckTalk:
 	; (les habitants sont solides : objectMarkSolidPosition ne bloque pas Link ; Denis passait
 	; au travers)
 	call objectPreventLinkFromPassing
+npcCheckTalkNotSolid:
 	ld e,Interaction.pressedAButton
 	ld a,(de)
 	or a
@@ -1280,6 +1281,8 @@ giveCarnet:
 ; @param	a	TREASURE_*
 giveTreasureAboveLink:
 	ld c,$00
+	; (bossSupplies avait été inséré ici le 24/10 : l'appel y tombait, et le Sablier n'était jamais donné)
+	jp giveTreasureAboveLinkSubid
 
 
 ;;
@@ -3436,7 +3439,7 @@ moonTorches:
 	call interactionIncState
 	call getThisRoomFlags
 	bit 7,a
-	jr nz,floorStairs_setStairs
+	jp nz,floorStairs_setStairs
 	ld hl,@torches
 -
 	ldi a,(hl)
@@ -3458,6 +3461,18 @@ moonTorches:
 	jr -
 
 @watch:
+	; Plus une graine de feu : la sacoche se remplit (20). Link est prisonnier, sans Lanterne et sans
+	; sortie : à court de graines, la partie était perdue
+	ld a,(wNumEmberSeeds)
+	or a
+	jr nz,+
+	ld a,$20
+	ld (wNumEmberSeeds),a
+	ld a,$ff
+	ld (wStatusBarNeedsRefresh),a
+	ld a,SND_GETSEED
+	call playSound
++
 	ld a,(wNumTorchesLit)
 	cp $04
 	ret nz
@@ -5122,7 +5137,8 @@ twins:
 ; son bonnet qui dépasse (twinHints). Là seulement quand le jeu a commencé et qu'il n'a pas encore
 ; été trouvé ici. A devant sa cachette : trouvé ! Il se montre pendant qu'il parle (Denis : « on voit
 ; même pas ce qu'on a découvert ! »), puis un petit nuage, il file.
-; var30 : sa hauteur de départ ; var31 : 1 pendant le petit mouvement ; var32-33 : son image et sa
+; var30 : sa hauteur de départ ; var34 : 1 pendant le petit mouvement (surtout pas var31 : c'est
+; pressedAButton ; les jumeaux se trouvaient tout seuls au bout de deux secondes) ; var32-33 : son image et sa
 ; palette à lui (avant l'indice)
 hidingTwin:
 	ld e,Interaction.state
@@ -5143,9 +5159,9 @@ hidingTwin:
 	call interactionIncState
 	ld h,d
 	ld l,Interaction.collisionRadiusY
-	ld (hl),$0a
+	ld (hl),$0c
 	inc l
-	ld (hl),$08
+	ld (hl),$0a
 	ld l,Interaction.yh
 	ld a,(hl)
 	ld l,Interaction.var30
@@ -5201,14 +5217,15 @@ hidingTwin:
 	jr @wait
 
 @idle:
-	call npcCheckTalk
+	; (pas solide : son buisson l'est déjà ; invisible, il arrêtait Link devant rien)
+	call npcCheckTalkNotSolid
 	jr nz,@foundHere
 	ld h,d
 	ld l,Interaction.counter1
 	dec (hl)
 	jr z,@phase
 	; Pendant le mouvement : il monte d'un pixel toutes les huit images
-	ld l,Interaction.var31
+	ld l,Interaction.var34
 	ld a,(hl)
 	or a
 	ret z
@@ -5222,7 +5239,7 @@ hidingTwin:
 
 ; Fin d'une attente : le petit mouvement ; fin du mouvement : on attend de nouveau
 @phase:
-	ld l,Interaction.var31
+	ld l,Interaction.var34
 	ld a,(hl)
 	xor $01
 	ld (hl),a
