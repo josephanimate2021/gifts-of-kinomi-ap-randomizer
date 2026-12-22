@@ -1486,6 +1486,20 @@ danseArrow:
 	ld l,Interaction.yh
 	dec (hl)
 	dec (hl)
+	; barre d'état en bas : la flèche naît derrière elle, on ne la voit qu'au-dessus (elle se
+	; dessinait sur les cœurs)
+	ld a,(BALLADE_OPT_HUD_BAS)
+	or a
+	jr z,+
+	ldh a,(<hCameraY)
+	add $78
+	cp (hl)
+	ld l,Interaction.visible
+	set 7,(hl)
+	jr nc,+
+	res 7,(hl)
++
+	ld l,Interaction.yh
 	ldh a,(<hCameraY)
 	add DANSE_TARGET_Y-$18
 	cp (hl)
