@@ -40,7 +40,7 @@ soundPointers:
 	/* 0x24 */ m_soundPointer musSymmetryPresent
 	/* 0x25 */ m_soundPointer musBalladeLagune ; BALLADE: la Lagune des Serments (au lieu de Symétrie, passé)
 	/* 0x26 */ m_soundPointer musBalladeBraise ; BALLADE: Mont-Braise (au lieu de la maison des Tokays)
-	/* 0x27 */ m_soundPointer musRosaDate
+	/* 0x27 */ m_soundPointer musBalladeCorons ; BALLADE: Les Corons (music/corons.txt)
 	/* 0x28 */ m_soundPointer musBlackTower
 	/* 0x29 */ m_soundPointer musCredits1
 	/* 0x2a */ m_soundPointer musBalladeDuo ; BALLADE: le duo Marine / Zelda en haut de la tour (au lieu du 2e générique)

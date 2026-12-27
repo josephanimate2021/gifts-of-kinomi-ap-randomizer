@@ -396,6 +396,17 @@ musBalladeLorule:
 	.dw musBalladeLoruleChannel6
 	.db $ff
 
+musBalladeCorons:
+	.db $00
+	.dw musBalladeCoronsChannel0
+	.db $01
+	.dw musBalladeCoronsChannel1
+	.db $04
+	.dw musBalladeCoronsChannel4
+	.db $06
+	.dw musBalladeCoronsChannel6
+	.db $ff
+
 sndBalladeGull:
 	.db $02
 	.dw sndBalladeGullChannel2
