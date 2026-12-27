@@ -7,7 +7,7 @@
 ; - PALH_SPR:     Loads sprite palettes only
 ; - PALH:         If none of the above, could load both sprite & bg palettes (or not yet categorized)
 
-.define NUM_PALETTE_HEADERS $e7 ; BALLADE: + film, Songe, titre
+.define NUM_PALETTE_HEADERS $e8 ; BALLADE: + film, Songe, titre
 
 paletteHeaderTable:
 	.repeat NUM_PALETTE_HEADERS index COUNT
@@ -908,6 +908,12 @@ m_PaletteHeaderStart $dc, PALH_PHOTO
 ; BALLADE: Zelda, en rêve (la fin du jeu, l'île de Marine) : blonde, palette 7 des sprites
 m_PaletteHeaderStart $e0, PALH_ZELDA
 	m_PaletteHeaderSpr 7, 1, paletteDataZelda
+	m_PaletteHeaderEnd
+
+; BALLADE: Dark Link : son gris sur la palette 7 des sprites (la 6 prend les couleurs d'une statue quand
+; Link la pousse : il devenait violet, transparent)
+m_PaletteHeaderStart $e7, PALH_DARK_LINK
+	m_PaletteHeaderSpr 7, 1, paletteData4998
 	m_PaletteHeaderEnd
 
 ; BALLADE: la machine du Terrier, en grand (code/ages/balladeTerrier.s rex) : ses couleurs, ses yeux

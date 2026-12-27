@@ -95,6 +95,8 @@
 .define BALLADE_RHYTHM_BASS 12
 ; Marine chante à la fin d'un tour où notes justes - coups dans le vide >= ce nombre (sur 18)
 .define BALLADE_RHYTHM_GOAL 14
+; (deux de moins par tour raté, jamais moins que ce nombre)
+.define BALLADE_RHYTHM_GOAL_MIN 6
 ; nombre de niveaux de musique (un bon tour = un niveau de plus ; après le dernier, Marine chante)
 .define BALLADE_RHYTHM_LEVELS 5
 ; code secret de l'écran titre (Select tenu + Start) écrit en SRAM $bff1 : la partie suivante
@@ -111,6 +113,11 @@
 ; boss perd ce nombre de points de vie
 .define BALLADE_PARRY_WINDOW 6
 .define BALLADE_PARRY_BOSS_DAMAGE 8
+
+; BALLADE: Dark Link (code/ages/balladeDarkLink.s) : sa vie se compte en coups d'épée (28 dans
+; extraEnemyData) ; les DARKLINK_BERSERK derniers, il est en berserker ; un contre parfait en vaut 4.
+.define DARKLINK_BERSERK 8
+.define DARKLINK_PARRY 4
 
 
 ; Define to help with building directory strings, maybe other stuff

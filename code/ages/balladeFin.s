@@ -18,6 +18,20 @@
 
 
 ;;
+; Link au milieu de la salle de Ganon (5:c7), tourné vers le haut ; l'écran avec lui
+centerLink:
+	push de
+	ld hl,w1Link.yh
+	ld (hl),$58
+	ld l,<w1Link.xh
+	ld (hl),$78
+	ld l,<w1Link.direction
+	ld (hl),DIR_UP
+	call resetCamera
+	pop de
+	ret
+
+;;
 ; La fin, en haut de la tour ($10). Zelda apparaît sur sa berceuse (MUS_BALLADE_BERCEUSE) ; puis le
 ; duo (MUS_BALLADE_DUO, music/duo.txt ; Denis : « fais en sorte que ce soit les deux qui chantent qui
 ; fait que Marine redevient humaine ; tu la fais chanter en mouette puis en humaine, et les deux
@@ -40,6 +54,8 @@ towerEnding:
 	.dw @zeldaSleeps
 	.dw @fadeOut
 	.dw @done
+	.dw @toCenter
+	.dw @centered
 
 ; Ganon battu (drapeau $80 de 5:c7 ; Denis, 01/11 : le rythme, puis Ganon, le boss final), un
 ; moment (une seule fois : après la fin, quand on refait la tour, rien)
@@ -50,7 +66,66 @@ towerEnding:
 	ld a,(wGroup5RoomFlags+$c7)
 	rlca
 	ret nc
+	; Ganon finit de mourir (son explosion, le fondu blanc) : la scène fige les ennemis ; trop tôt,
+	; l'explosion restait à l'écran, et ses images occupaient toute la place (huit planches au plus) :
+	; Marine humaine était toute brouillée (Denis, 27/12/2026 : « oula, méchant bug »)
+	ld h,FIRST_ENEMY_INDEX
+-
+	ld l,Enemy.enabled
+	ld a,(hl)
+	or a
+	jr z,+
+	inc l
+	ld a,(hl)
+	cp ENEMY_GANON
+	ret z
++
+	inc h
+	ld a,h
+	cp LAST_ENEMY_INDEX+1
+	jr c,-
+	; ses images sont rendues
+	call refreshObjectGfx
+	ldh a,(<hActiveObject)
+	ld d,a
+	; La scène au milieu de l'écran (Denis : « on est collé à droite quoi ») : Ganon mort, Link est remis
+	; au milieu pendant le fondu blanc (ganon.s) ; revenu plus tard par la porte, un fondu ici. Loin
+	; des bords, l'écran suit Link : il est déjà au milieu
+	ld a,(w1Link.yh)
+	sub $40
+	cp $31
+	jr nc,@offCenter
+	ld a,(w1Link.xh)
+	sub $50
+	cp $51
+	jr c,@begin
+@offCenter:
+	ld e,Interaction.state
+	ld a,$0b
+	ld (de),a
+	ld (wMenuDisabled),a
+	jp fastFadeoutToWhite
+
+@toCenter:
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
 	call interactionIncState
+	call centerLink
+	jp fadeinFromWhite
+
+@centered:
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+@begin:
+	ld e,Interaction.state
+	ld a,$01
+	ld (de),a
+	; (Link ne bouge plus)
+	ld a,$91
+	ld (wDisabledObjects),a
+	ld (wMenuDisabled),a
 	; Marine sort de la tunique et se pose à côté de Link (balladeMarine.finale, var03 = 1)
 	call getFreeInteractionSlot
 	jr nz,+
@@ -61,7 +136,7 @@ towerEnding:
 	ld (hl),$01
 +
 	ld e,Interaction.counter1
-	ld a,150
+	ld a,100
 	ld (de),a
 	ret
 

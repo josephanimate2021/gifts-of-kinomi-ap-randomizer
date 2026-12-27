@@ -212,6 +212,10 @@ specialObjectLoadAnimationFrameToBuffer:
 	 m_section_superfree Ballade_GeneriqueEn ALIGN $10
 		.include "code/ages/balladeCreditsMapEn.s"
 	.ends
+	 ; la dernière image (tools/make_image_fin.py)
+	 m_section_superfree Ballade_ImageFin ALIGN $10
+		.include "code/ages/balladeImageFin.s"
+	.ends
 
 	 ; BALLADE: film d'ouverture (la banque 3 des cinématiques est pleine)
 	 m_section_superfree Ballade_Film namespace balladeFilm

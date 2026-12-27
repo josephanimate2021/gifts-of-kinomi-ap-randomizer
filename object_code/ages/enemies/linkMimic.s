@@ -28,7 +28,7 @@ enemyCode64:
 
 
 @state_uninitialized:
-	ld a,PALH_82
+	ld a,PALH_DARK_LINK ; BALLADE: (PALH_82 : la palette 6, celle des statues poussées)
 	call loadPaletteHeader
 	call armMimic_uninitialized
 	jp objectSetVisible83

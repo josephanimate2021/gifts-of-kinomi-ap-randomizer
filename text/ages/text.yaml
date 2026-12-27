@@ -1713,39 +1713,39 @@ groups:
   - name: TX_0302
     index: 0x02
     text: |-
-      Jingle Hamlet
+      2. Jingle Hamlet
   - name: TX_0303
     index: 0x03
     text: |-
-      Lagoon of
+      3. Lagoon of
       Vows
   - name: TX_0304
     index: 0x04
     text: |-
-      Ember Peak
+      4. Ember Peak
   - name: TX_0305
     index: 0x05
     text: |-
-      Isle of
+      5. Isle of
       Echoes
   - name: TX_0306
     index: 0x06
     text: |-
-      Nest of Winds
+      6. Nest of Winds
   - name: TX_0307
     index: 0x07
     text: |-
-      Isle of the
+      7. Isle of the
       Great Sleep
   - name: TX_0308
     index: 0x08
     text: |-
-      Eye of
+      8. Eye of
       Insomnis
   - name: TX_0309
     index: 0x09
     text: |-
-      Gull's Nest
+      9. Gull's Nest
   - name: TX_030a
     index: 0x0a
     text: |-
@@ -1962,7 +1962,7 @@ groups:
   - name: TX_0336
     index: 0x36
     text: |-
-      Mist Island
+      1. Mist Island
   - name: TX_0337
     index: 0x37
     text: |-
@@ -23073,37 +23073,6 @@ groups:
   # Chapter 2: Jingle Hamlet
   # ============================================================================
 
-  # The Log Boat (INTERAC_BALLADE_OBJECT $00): as many islands as Marin has spotted
-  - name: TX_5a50
-    index: 0x50
-    text: |-
-      \col(1)Marin\col(0): I'm
-      reading the
-      wind... Where
-      to?\stop
-       \opt()Mist
-       \opt()Jingle
-
-  - name: TX_5a51
-    index: 0x51
-    text: |-
-      \col(1)Marin\col(0): I'm
-      reading the
-      wind... Where
-      to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon
-
-  - name: TX_5a52
-    index: 0x52
-    text: |-
-      \col(1)Marin\col(0): I'm
-      reading the
-      wind... Where
-      to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon \opt()Ember
-
   - name: TX_5a53
     index: 0x53
     text: |-
@@ -24343,62 +24312,6 @@ groups:
       sing. Tide
       dreams again.
 
-  # The raft, more than 4 islands: the first page ("More": the second one)
-  - name: TX_5aa8
-    index: 0xa8
-    text: |-
-      \col(1)Marin\col(0): I'm
-      reading the
-      wind... Where
-      to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon \opt()More
-
-  # The second page: 5 islands spotted
-  - name: TX_5aa9
-    index: 0xa9
-    text: |-
-      \col(1)Marin\col(0): Further
-      out, then...\stop
-       \opt()Ember
-       \opt()Echoes
-
-  # 6 islands
-  - name: TX_5aaa
-    index: 0xaa
-    text: |-
-      \col(1)Marin\col(0): Further
-      out, then...\stop
-       \opt()Ember \opt()Echoes
-       \opt()Nest
-
-  # 7 islands
-  - name: TX_5aab
-    index: 0xab
-    text: |-
-      \col(1)Marin\col(0): Further
-      out, then...\stop
-       \opt()Ember \opt()Echoes
-       \opt()Nest \opt()Slumber
-
-  # 8 islands (the Insomnis's Eye can't be reached by raft)
-  - name: TX_5aac
-    index: 0xac
-    text: |-
-      \col(1)Marin\col(0): Further
-      out, then...\stop
-       \opt()Ember \opt()Echoes
-       \opt()Nest \opt()More
-
-  # 8 islands: the third page
-  - name: TX_5ade
-    index: 0xde
-    text: |-
-      \col(1)Marin\col(0): Even
-      further...\stop
-       \opt()Slumber
-       \opt()Eye
-
   # Bulle (3:24), after the Reef: her carbon fin (it was a surfboard)
   - name: TX_5adf
     index: 0xdf
@@ -25345,7 +25258,8 @@ groups:
     index: 0x73
     text: |-
       \col(1)Thank you!\col(0)\stop
-      To Denis: the
+      To Soaresden:
+      the
       ideas, the
       tests, the
       laughs.\stop
@@ -25542,54 +25456,6 @@ groups:
        THE LEGEND OF
            ZELDA
        Gulls of Life
-  - name: TX_5b0a
-    index: 0x0a
-    text: |-
-      A game by
-      Denis
-      (soaresden).\stop
-      Thank you,
-      Denis: your
-      ideas and your
-      drive made this
-      game.
-  - name: TX_5b0b
-    index: 0x0b
-    text: |-
-      Code, music and
-      art:
-      Claude
-      (Anthropic).
-  - name: TX_5b0c
-    index: 0x0c
-    text: |-
-      Made with
-      LynnaLab,
-      oracles-disasm
-      and hack-base.
-  - name: TX_5b0d
-    index: 0x0d
-    text: |-
-      Based on Link's
-      Awakening and
-      Oracle of Ages
-      (Nintendo,
-      Capcom).
-  - name: TX_5b0e
-    index: 0x0e
-    text: |-
-      Thank you for
-      playing!\stop
-            THE END
-
-  # The Log Raft, page 3, after the ending: Marin's island too
-  - name: TX_5b0f
-    index: 0x0f
-    text: |-
-      \col(1)Marin\col(0): Even
-      farther...\stop
-      \opt()Slumber \opt()Eye
-      \opt()Gull
 
   # Marin's island (the Gull's Nest), after the ending
   - name: TX_5b10
@@ -26076,51 +25942,6 @@ groups:
     text: |2-
           Island 9
         Gull's Nest
-
-  # L'Arbre-Passage : le menu des îles (comme TX_5a50, 5a51, 5a52, 5aa8)
-  - name: TX_5b4a
-    index: 0x4a
-    text: |-
-      \col(1)Marin\col(0): The
-      Passage Tree's
-      roots reach
-      every isle.
-      Where to?\stop
-       \opt()Mist
-       \opt()Jingle
-
-  - name: TX_5b4b
-    index: 0x4b
-    text: |-
-      \col(1)Marin\col(0): The
-      Passage Tree's
-      roots reach
-      every isle.
-      Where to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon
-
-  - name: TX_5b4c
-    index: 0x4c
-    text: |-
-      \col(1)Marin\col(0): The
-      Passage Tree's
-      roots reach
-      every isle.
-      Where to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon \opt()Ember
-
-  - name: TX_5b4d
-    index: 0x4d
-    text: |-
-      \col(1)Marin\col(0): The
-      Passage Tree's
-      roots reach
-      every isle.
-      Where to?\stop
-       \opt()Mist \opt()Jingle
-       \opt()Lagoon \opt()More
 
   # The heart beep, 15 seconds idle: Marin gives a kiss (balladeMarine.kissCheck)
   - name: TX_5b4e
@@ -27720,3 +27541,32 @@ groups:
     text: |-
       \col(1)Marin\col(0): Missed!
       One more time!\wait(120)
+  # The final boss as a rhythm game (balladeRhythm): TX_5c4b after the first round lost, she sings the
+  # phrase and the notes appear; TX_5c49 your turn; TX_5c4a and TX_5c48 the next times
+  - name: TX_5c48
+    index: 0x48
+    text: |-
+      Missed! Listen,
+      I'll sing it...\wait(120)
+  - name: TX_5c49
+    index: 0x49
+    text: |-
+      Your turn! Swing
+      when a red one
+      hits the blue!\wait(100)
+  - name: TX_5c4a
+    index: 0x4a
+    text: |-
+      Almost! One more
+      time!\wait(90)
+  - name: TX_5c4b
+    index: 0x4b
+    text: |-
+      \col(1)Marin\col(0): No, no,
+      no!\stop
+      You've got no
+      rhythm in your
+      bones at all!\stop
+      Make an effort!
+      One hit at a
+      time!

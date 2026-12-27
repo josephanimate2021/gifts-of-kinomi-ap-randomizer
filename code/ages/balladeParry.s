@@ -23,13 +23,18 @@ counter:
 	jr z,@boss
 	cp ENEMY_RAMROCK
 	jr z,@boss
-	cp ENEMY_LINK_MIMIC	; (Dark Link, la Tour : un duel, deux contres)
-	jr z,@boss
+	cp ENEMY_LINK_MIMIC	; (Dark Link, la Tour : un contre vaut DARKLINK_PARRY coups)
+	jr z,@darkLink
 	ld (hl),$00
 	jr @link
+@darkLink:
+	ld a,(hl)
+	sub DARKLINK_PARRY
+	jr @hurt
 @boss:
 	ld a,(hl)
 	sub BALLADE_PARRY_BOSS_DAMAGE
+@hurt:
 	jr nc,+
 	xor a
 +

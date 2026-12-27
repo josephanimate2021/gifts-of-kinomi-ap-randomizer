@@ -1697,38 +1697,38 @@ groups:
   - name: TX_0302
     index: 0x02
     text: |-
-      Hameau-Grelot
+      2. Hameau-Grelot
   - name: TX_0303
     index: 0x03
     text: |-
-      Lagune des
+      3. Lagune des
       Serments
   - name: TX_0304
     index: 0x04
     text: |-
-      Mont-Braise
+      4. Mont-Braise
   - name: TX_0305
     index: 0x05
     text: |-
-      Île des Échos
+      5. Île des Échos
   - name: TX_0306
     index: 0x06
     text: |-
-      Nid des Vents
+      6. Nid des Vents
   - name: TX_0307
     index: 0x07
     text: |-
-      Île du Grand
+      7. Île du Grand
       Sommeil
   - name: TX_0308
     index: 0x08
     text: |-
-      Œil de
+      8. Œil de
       l'Insomnis
   - name: TX_0309
     index: 0x09
     text: |-
-      Nid de la
+      9. Nid de la
       Mouette
   - name: TX_030a
     index: 0x0a
@@ -1946,16 +1946,16 @@ groups:
   - name: TX_0336
     index: 0x36
     text: |-
-      Île de la
+      1. Île de la
       Brume
   - name: TX_0337
     index: 0x37
     text: |-
-      Port-Veille
+      1. Port-Veille
   - name: TX_0338
     index: 0x38
     text: |-
-      Cap du Phare
+      1. Cap du Phare
   - name: TX_0339
     index: 0x39
     text: |-
@@ -23077,34 +23077,6 @@ groups:
   # Chapitre 2 : Hameau-Grelot
   # ============================================================================
 
-  # Le Bateau-Rondin (INTERAC_BALLADE_OBJECT $00) : autant d'îles que Marine en a repéré
-  - name: TX_5a50
-    index: 0x50
-    text: |-
-      \col(1)Marine\col(0): Je
-      lis le vent...
-      Où va-t-on?\stop
-       \opt()Brume
-       \opt()Grelot
-
-  - name: TX_5a51
-    index: 0x51
-    text: |-
-      \col(1)Marine\col(0): Je
-      lis le vent...
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune
-
-  - name: TX_5a52
-    index: 0x52
-    text: |-
-      \col(1)Marine\col(0): Je
-      lis le vent...
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune \opt()Braise
-
   - name: TX_5a53
     index: 0x53
     text: |-
@@ -24404,61 +24376,6 @@ groups:
       sa Mamie. Marée
       rêve encore.
 
-  # Le Bateau-Rondin, plus de 4 îles : la première page (« Suite » : la deuxième)
-  - name: TX_5aa8
-    index: 0xa8
-    text: |-
-      \col(1)Marine\col(0): Je
-      lis le vent...
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune \opt()Suite
-
-  # La deuxième page : 5 îles repérées
-  - name: TX_5aa9
-    index: 0xa9
-    text: |-
-      \col(1)Marine\col(0): Plus
-      loin, alors...\stop
-       \opt()Braise
-       \opt()Échos
-
-  # 6 îles
-  - name: TX_5aaa
-    index: 0xaa
-    text: |-
-      \col(1)Marine\col(0): Plus
-      loin, alors...\stop
-       \opt()Braise \opt()Échos
-       \opt()Nid
-
-  # 7 îles
-  - name: TX_5aab
-    index: 0xab
-    text: |-
-      \col(1)Marine\col(0): Plus
-      loin, alors...\stop
-       \opt()Braise \opt()Échos
-       \opt()Nid \opt()Sommeil
-
-  # 8 îles : la deuxième page a encore « Suite » (TX_5ade : la troisième)
-  - name: TX_5aac
-    index: 0xac
-    text: |-
-      \col(1)Marine\col(0): Plus
-      loin, alors...\stop
-       \opt()Braise \opt()Échos
-       \opt()Nid \opt()Suite
-
-  # 8 îles : la troisième page
-  - name: TX_5ade
-    index: 0xde
-    text: |-
-      \col(1)Marine\col(0): Encore
-      plus loin...\stop
-       \opt()Sommeil
-       \opt()Œil
-
   # Bulle (3:24), après le Récif : sa palme carbone (Denis : « une palme carbone, bombarde sur
   # l'eau ! » ; c'était une planche de surf)
   - name: TX_5adf
@@ -25431,7 +25348,7 @@ groups:
     index: 0x73
     text: |-
       \col(1)Merci!\col(0)\stop
-      À Denis: les
+      À Soaresden: les
       idées, les
       tests, les fous
       rires.\stop
@@ -25630,54 +25547,6 @@ groups:
        THE LEGEND OF
            ZELDA
        Gulls of Life
-  - name: TX_5b0a
-    index: 0x0a
-    text: |-
-      Un jeu de
-      Denis
-      (soaresden).\stop
-      Merci à toi,
-      Denis: tes idées
-      et ton envie ont
-      fait ce jeu.
-  - name: TX_5b0b
-    index: 0x0b
-    text: |-
-      Programme,
-      musiques et
-      dessins:
-      Claude
-      (Anthropic).
-  - name: TX_5b0c
-    index: 0x0c
-    text: |-
-      Fait avec
-      LynnaLab,
-      oracles-disasm
-      et hack-base.
-  - name: TX_5b0d
-    index: 0x0d
-    text: |-
-      D'après
-      Link's Awakening
-      et Oracle of
-      Ages (Nintendo,
-      Capcom).
-  - name: TX_5b0e
-    index: 0x0e
-    text: |-
-      Merci d'avoir
-      joué!\stop
-            FIN
-
-  # Le Bateau-Rondin, la 3e page, après la fin : aussi l'île de Marine
-  - name: TX_5b0f
-    index: 0x0f
-    text: |-
-      \col(1)Marine\col(0): Encore
-      plus loin...\stop
-      \opt()Sommeil \opt()Œil
-      \opt()Mouette
 
   # L'île de Marine (le Nid de la Mouette), après la fin
   - name: TX_5b10
@@ -26179,51 +26048,6 @@ groups:
            Île 9
          Nid de la
           Mouette
-
-  # L'Arbre-Passage : le menu des îles (comme TX_5a50, 5a51, 5a52, 5aa8)
-  - name: TX_5b4a
-    index: 0x4a
-    text: |-
-      \col(1)Marine\col(0): Les
-      racines de
-      l'Arbre-Passage
-      mènent partout.
-      Où va-t-on?\stop
-       \opt()Brume
-       \opt()Grelot
-
-  - name: TX_5b4b
-    index: 0x4b
-    text: |-
-      \col(1)Marine\col(0): Les
-      racines de
-      l'Arbre-Passage
-      mènent partout.
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune
-
-  - name: TX_5b4c
-    index: 0x4c
-    text: |-
-      \col(1)Marine\col(0): Les
-      racines de
-      l'Arbre-Passage
-      mènent partout.
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune \opt()Braise
-
-  - name: TX_5b4d
-    index: 0x4d
-    text: |-
-      \col(1)Marine\col(0): Les
-      racines de
-      l'Arbre-Passage
-      mènent partout.
-      Où va-t-on?\stop
-       \opt()Brume \opt()Grelot
-       \opt()Lagune \opt()Suite
 
   # Le bip des cœurs, 15 secondes sans rien faire : Marine fait un bisou (balladeMarine.kissCheck)
   - name: TX_5b4e
@@ -27858,3 +27682,32 @@ groups:
     text: |-
       \col(1)Marine\col(0): Raté!
       On recommence!\wait(120)
+  # Le boss de fin en rythme (balladeRhythm) : TX_5c4b au premier tour raté (la réplique de Denis), elle
+  # chante la phrase et les notes apparaissent ; TX_5c49 à Link ; TX_5c4a et TX_5c48 les fois suivantes
+  - name: TX_5c48
+    index: 0x48
+    text: |-
+      Raté! Écoute, je
+      te la chante...\wait(120)
+  - name: TX_5c49
+    index: 0x49
+    text: |-
+      À toi! Frappe
+      quand une rouge
+      touche la bleue!\wait(100)
+  - name: TX_5c4a
+    index: 0x4a
+    text: |-
+      Presque! Encore
+      une fois!\wait(90)
+  - name: TX_5c4b
+    index: 0x4b
+    text: |-
+      \col(1)Marine\col(0): Non
+      non non!\stop
+      Tu n'as pas du
+      tout le rythme
+      dans la peau!\stop
+      Fais un effort!
+      Un coup à la
+      fois!

@@ -4024,7 +4024,22 @@ sablier:
 	jr nc,+
 	xor a
 +
-	ld (hl),a
+	; (Dark Link ne saute pas son mode berserker)
+	ld c,a
+	ld l,Enemy.id
+	ld a,(hl)
+	ld l,Enemy.health
+	cp ENEMY_LINK_MIMIC
+	jr nz,+
+	ld a,(hl)
+	cp DARKLINK_BERSERK+1
+	jr c,+
+	ld a,c
+	cp DARKLINK_BERSERK
+	jr nc,+
+	ld c,DARKLINK_BERSERK
++
+	ld (hl),c
 	; une explosion sur lui
 	ld l,Enemy.yh
 	ld b,(hl)

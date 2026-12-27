@@ -1231,6 +1231,19 @@ applyDamageToEnemyOrPart:
 	ld c,Item.damage
 	ld a,(bc)
 	ld c,a
+.ifdef ROM_AGES
+	; BALLADE: Dark Link compte les coups : un seul point à chaque fois, quelle que soit l'épée
+	ld a,e
+	cp Enemy.health
+	jr nz,+
+	ld e,Enemy.id
+	ld a,(de)
+	ld e,Enemy.health
+	cp ENEMY_LINK_MIMIC
+	jr nz,+
+	ld c,-1
++
+.endif
 	ld a,(de)
 	add c
 	jr c,+

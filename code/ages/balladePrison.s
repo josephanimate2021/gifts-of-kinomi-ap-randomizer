@@ -589,7 +589,8 @@ prisonChest:
 ; Marine en cage (INTERAC_MARINE $0a, 5:c4, la salle de Dark Link au 5F) : en mouette, dans la cage
 ; du haut (tour.txt) ; elle encourage Link (TX_5c3e), crie de temps en temps pendant le combat.
 ; Dark Link battu (drapeau $80 de la salle) : la cage s'ouvre, Marine est libre (TX_5c3f), le point
-; de retour redevient l'entrée de la tour, et la 8e essence apparaît (INTERAC_ESSENCE ; essence.s ne
+; de retour redevient l'entrée de la tour ; elle vole jusqu'à lui et rentre dans sa tunique (un nuage, son
+; cri ; Denis : « il faut qu'elle retourne dans la veste de Link ») ; puis la 8e essence apparaît (INTERAC_ESSENCE ; essence.s ne
 ; fait pas sortir de la tour : essenceDone).
 ; ==================================================================================================
 .define CAGE_DOOR_POS	$37
@@ -604,6 +605,7 @@ cagedMarine:
 	.dw @beaten
 	.dw @free
 	.dw @fly
+	.dw @inTunic
 
 @init:
 	call getThisRoomFlags
@@ -680,7 +682,11 @@ cagedMarine:
 	call interactionIncState
 	ld l,Interaction.speed
 	ld (hl),SPEED_100
-	ret
+	call objectSetVisible80
+	ld a,SND_BALLADE_GULL
+	call playSound
+	ld a,$03		; en vol
+	jp interactionSetAnimation
 
 @fly:
 	call interactionAnimate
@@ -691,8 +697,39 @@ cagedMarine:
 	ld c,$0c
 	call objectCheckLinkWithinDistance
 	ret nc
+	; Dans la tunique : un nuage sur Link, son cri, et elle n'est plus là
+	call interactionIncState
+	ld l,Interaction.counter1
+	ld (hl),75
+	ld l,Interaction.yh
+	ld a,(w1Link.yh)
+	ld (hl),a
+	ld l,Interaction.xh
+	ld a,(w1Link.xh)
+	ld (hl),a
+	call objectSetInvisible
+	call @puff
+	ld a,SND_BALLADE_GULL
+	jp playSound
+
+; Un moment après : la 8e essence apparaît, dans un nuage
+@inTunic:
+	call interactionDecCounter1
+	ret nz
+	ld h,d
+	ld l,Interaction.yh
+	ld (hl),$78
+	ld l,Interaction.xh
+	ld (hl),$78
+	call @puff
 	call spawnEssence
 	jp interactionDelete
+
+@puff:
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_PUFF
+	jp objectCopyPosition
 
 ;;
 ; La 8e essence (si elle n'est pas déjà prise), sous l'escalier du milieu (5,7)

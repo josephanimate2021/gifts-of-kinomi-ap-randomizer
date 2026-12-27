@@ -108,7 +108,7 @@ enemyData:
 	/* 0x61 */ m_EnemyData $d0 $43 $2e $60
 	/* 0x62 */ m_EnemyData $6b $90 $2c $09
 	/* 0x63 */ m_EnemyData $78 $82 $01 $46
-	/* 0x64 */ m_EnemyData $d5 $b9 $1b $66
+	/* 0x64 */ m_EnemyData $d5 $b9 $1b $76 ; BALLADE: Dark Link, palette 7 (PALH_DARK_LINK)
 	/* 0x65 */ m_EnemyData $00 $00 $00 $00
 	/* 0x66 */ m_EnemyData $00 $00 $00 $00
 	/* 0x67 */ m_EnemyData $00 $00 $00 $00
@@ -295,7 +295,7 @@ extraEnemyData:
 	.db $06 $06 $fa $09 ; 0x18
 	.db $06 $06 $f8 $09 ; 0x19
 	.db $06 $06 $fc $0a ; 0x1a
-	.db $06 $06 $fe $10 ; 0x1b ; BALLADE: Dark Link (Link Mimic) : 16 de vie, un demi-cœur par coup
+	.db $06 $06 $fe $1c ; 0x1b ; BALLADE: Dark Link (Link Mimic) : 28 coups (20, puis 8 en berserker), un demi-cœur par coup
 	.db $0a $0a $fe $18 ; 0x1c ; BALLADE: le Ghini géant (mini-boss du Phare) : 24 points de vie au lieu de 12 (Denis : trop simple)
 	.db $0a $0a $fc $14 ; 0x1d
 	.db $06 $06 $fc $14 ; 0x1e

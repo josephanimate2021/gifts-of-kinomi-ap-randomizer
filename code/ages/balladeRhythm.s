@@ -9,7 +9,7 @@
 ;   la harpe à partir de BALLADE_RHYTHM_HARP coups justes d'affilée, la basse à BALLADE_RHYTHM_BASS.
 ; Le temps vient de wBalladeRhythmClock, compté par le moteur son lui-même (il tourne sur
 ; l'interruption du minuteur, pas au rythme des images) : le jeu et la musique ne se décalent pas.
-; Un appui sur A à BALLADE_RHYTHM_WINDOW images près d'une note de balladeRhythmNotes (table écrite
+; Un appui sur A (ou B) à BALLADE_RHYTHM_WINDOW images près d'une note de balladeRhythmNotes (table écrite
 ; par tools/make_music.py) = coup juste. Tolérant (Denis : « c'est pas un jeu de rythme ») : une
 ; note ratée divise l'enchaînement par deux, un coup dans le vide lui retire 2. À la fin d'un tour,
 ; si les notes justes du tour moins les coups dans le vide atteignent BALLADE_RHYTHM_GOAL, Marine
@@ -29,17 +29,41 @@
 ;   var31/32: horloge au début du tour en cours
 ;   var33/34: horloge où la note jouée se tait
 ;   var35: coups justes d'affilée (l'enchaînement)
-;   var36: au début du tour suivant : 1 = monter d'un niveau, 2 = Marine chante
+;   var36: au début du tour suivant : 1 = monter d'un niveau, 2 = Marine chante, 3 = remettre le
+;          morceau du niveau (après la leçon, qui reprend celui du niveau 1, le seul avec un décompte)
 ;   var37: 1 = Marine a parlé, le morceau a commencé (avant : on ne juge rien)
 ;   var38: notes justes dans le tour en cours
 ;   var39: coups dans le vide dans le tour en cours
 ;   var3a: niveau de la musique (0 à BALLADE_RHYTHM_LEVELS-1)
 ;   var3b: (Marine chante) 1 = le coup de grâce est lancé
+;   var3c: 1 = Marine chante la phrase pendant ce tour (on écoute, on ne juge rien)
+;   var3d: tours ratés (il faut deux notes justes de moins à chaque fois : roundGoal)
+;   var3e: images où la note bleue reste dorée (un coup juste)
+;   var3f: 1 = Marine fait la leçon (TX_5c4b) : le morceau reprend du début quand elle a fini
+;
+; L'aide (27/12/2026 : un joueur est resté devant l'Insomnis sans savoir quoi faire, « Final Boss Room
+; Does nothing »). Denis : le combat commence comme avant, seuls ceux qui ratent sont aidés. Au premier
+; tour raté, « Non non non ! Tu n'as pas du tout le rythme dans la peau ! » (sa réplique) ; elle chante
+; la phrase (un tour à écouter), et les notes se voient jusqu'à la fin : des notes rouges glissent vers
+; la note bleue, fixe en haut de l'écran ; on frappe quand elles la touchent. Ensuite, un tour raté :
+; « Presque ! », ou elle rechante. Les notes sont des objets de ce même numéro : sous-type 1 la cible,
+; 2 une note ; updateLane les place à chaque image d'après l'horloge (rien à garder en mémoire).
 ; ==================================================================================================
 
 .include "data/ages/balladeRhythmNotes.s"
+balladeRhythmNotesEnd:
+
+.define NOTE_COUNT	(balladeRhythmNotesEnd-balladeRhythmNotes-2)/3
+.define LANE_NOTES	6	; les notes à l'écran (5 au plus dans la phrase)
+.define LANE_X		$1c	; la note bleue, à l'écran (sous la barre du haut)
+.define LANE_Y		$18
+.define LANE_AHEAD	$a8-LANE_X	; une note entre par la droite (1 pixel par image)
 
 main:
+	ld e,Interaction.subid
+	ld a,(de)
+	or a
+	jp nz,laneObject
 	ld e,Interaction.state
 	ld a,(de)
 	rst_jumpTable
@@ -83,7 +107,7 @@ main:
 	inc l
 	ld (hl),>BALLADE_RHYTHM_INTRO
 	inc l
-	ld b,Interaction.var3b-Interaction.var33+1
+	ld b,Interaction.var3f-Interaction.var33+1
 -
 	ldi (hl),a
 	dec b
@@ -97,16 +121,33 @@ main:
 	ld e,Interaction.counter1
 	ld a,30
 	ld (de),a
+	; la note bleue et les notes à frapper (cachées tant qu'aucun tour n'est raté)
+	ld b,LANE_NOTES+1
+-
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_BALLADE_RHYTHM
+	inc l
+	ld (hl),$02
+	dec b
+	jr nz,-
+	dec (hl)
 	ret
 
-; Le combat en rythme
+; Le combat en rythme, puis les notes à leur place
 @state1:
+	call @fight
+	ldh a,(<hActiveObject)
+	ld d,a
+	jp updateLane
+
+@fight:
 	ld e,Interaction.var37
 	ld a,(de)
 	or a
 	jr nz,@playing
 
-	; Avant le morceau : l'épée sur A (salle de test), « Allez, donne-moi le La ! »
+	; Avant le morceau : l'épée en main, « Allez, donne-moi le La ! »
 	ld h,d
 	ld l,Interaction.counter1
 	ld a,(hl)
@@ -128,6 +169,27 @@ main:
 	jp startMusic
 
 @playing:
+	; La leçon de Marine : quand on l'a lue, le morceau reprend du début, avec son décompte
+	ld e,Interaction.var3f
+	ld a,(de)
+	or a
+	jr z,+
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld (de),a
+	ld h,d
+	ld l,Interaction.var30
+	ldi (hl),a
+	ld (hl),<BALLADE_RHYTHM_INTRO
+	inc l
+	ld (hl),>BALLADE_RHYTHM_INTRO
+	inc l
+	ldi (hl),a
+	ld (hl),a
+	ld a,MUS_BALLADE_RYTHME
+	jp startMusic
++
 	ld e,Interaction.var36
 	ld a,(de)
 	or a
@@ -141,9 +203,15 @@ main:
 	ld a,(de)
 	cp $02
 	jp z,startFinale
+	ld b,a
 	xor a
 	ld (de),a
+	dec b
+	jr nz,+
 	call levelUp
+	jr @noChange
++
+	call restartLevel
 
 @noChange:
 	; Marine parle : Link ne bouge pas, on ne juge pas
@@ -152,6 +220,25 @@ main:
 	jp nz,updateVoices
 
 @judge:
+	ld e,Interaction.var3c
+	ld a,(de)
+	or a
+	jr z,@player
+	; Marine chante la phrase : chaque note sonne toute seule, à l'heure
+	ld e,Interaction.var30
+	ld a,(de)
+	call getNoteDelta
+	ld a,h
+	or l
+	jr z,+
+	bit 7,h
+	jp z,updateVoices
++
+	call soundNote
+	call nextNote
+	jp updateVoices
+
+@player:
 	call getNoteEntry
 	ldi a,(hl)
 	ld c,a
@@ -220,29 +307,7 @@ main:
 	ld a,(de)
 	inc a
 	ld (de),a
-	; La note sonne jusqu'à sa fin : début du tour + début de la note + sa durée
-	call getNoteEntry
-	ldi a,(hl)
-	ld c,a
-	ldi a,(hl)
-	ld b,a
-	ld l,(hl)
-	ld h,$00
-	add hl,bc
-	ld b,h
-	ld c,l
-	ld h,d
-	ld l,Interaction.var31
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-	add hl,bc
-	ld e,Interaction.var33
-	ld a,l
-	ld (de),a
-	inc e
-	ld a,h
-	ld (de),a
+	call soundNote
 	call nextNote
 	jp updateVoices
 
@@ -297,12 +362,46 @@ main:
 	jp resetGame
 
 ;;
+; La note à frapper s'entend, et la note bleue devient dorée
+soundNote:
+	ld e,Interaction.var3e
+	ld a,10
+	ld (de),a
+	; La note sonne jusqu'à sa fin : début du tour + début de la note + sa durée
+	call getNoteEntry
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld b,a
+	ld l,(hl)
+	ld h,$00
+	add hl,bc
+	ld b,h
+	ld c,l
+	ld h,d
+	ld l,Interaction.var31
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	add hl,bc
+	ld e,Interaction.var33
+	ld a,l
+	ld (de),a
+	inc e
+	ld a,h
+	ld (de),a
+	ret
+
+;;
 ; Un niveau de plus : le morceau suivant, au début du tour (sans intro : l'horloge vaut 1 au début)
 levelUp:
 	ld e,Interaction.var3a
 	ld a,(de)
 	inc a
 	ld (de),a
+restartLevel:
+	ld e,Interaction.var3a
+	ld a,(de)
 	ld hl,@music
 	rst_addAToHl
 	ld a,(hl)
@@ -349,8 +448,9 @@ startMusic:
 	ret
 
 ;;
-; Le combat se joue à l'épée, sur A. L'objet qui était sur A prend la place de l'épée (jusqu'à la
-; v1.0, il était effacé : le Sablier, la Plume... perdus pour de bon).
+; Le combat se joue à l'épée. En main, sur A ou sur B, elle y reste (jusqu'à la v1.0.2, elle passait
+; toujours sur A : « the items on A and B act reversed »). Rangée, elle vient sur A, et l'objet qui y
+; était prend sa place (jusqu'à la v1.0, il était effacé : le Sablier, la Plume... perdus pour de bon).
 giveSword:
 	ld a,TREASURE_SWORD
 	call checkTreasureObtained
@@ -360,6 +460,9 @@ giveSword:
 	ld c,$01
 	call giveTreasure
 +
+	ld a,(wInventoryB)
+	cp ITEM_SWORD
+	jr z,@refresh
 	ld a,(wInventoryA)
 	cp ITEM_SWORD
 	jr z,@refresh
@@ -531,11 +634,28 @@ nextNote:
 	inc l
 	ld b,(hl)
 	ld (hl),a
+	; Marine a fini de chanter la phrase : « À toi ! »
+	ld l,Interaction.var3c
+	cp (hl)
+	jr z,+
+	ld (hl),a
+	ld l,Interaction.var3a
+	cp (hl)
+	jr z,++
+	ld l,Interaction.var36
+	ld (hl),$03
+++
+	ld bc,TX_5c49
+	jp showText
++
 	ld a,c
 	sub b
-	ret c
-	cp BALLADE_RHYTHM_GOAL
-	ret c
+	jr c,@failed
+	ld c,a
+	call roundGoal
+	ld a,c
+	cp b
+	jr c,@failed
 
 	; Un bon tour : Marine reprend son souffle (un niveau de plus), ou chante après le niveau 3
 	ld e,Interaction.var3a
@@ -556,16 +676,217 @@ nextNote:
 	ld b,(hl)
 	jp showText
 
+; Un tour raté : la première fois, la leçon de Marine ; ensuite, une fois sur deux, elle chante la
+; phrase au tour suivant. Il faut un peu moins de notes justes à chaque fois (roundGoal)
+@failed:
+	ld h,d
+	ld l,Interaction.var3d
+	inc (hl)
+	ld a,(hl)
+	dec a
+	jr nz,+
+	inc a
+	ld l,Interaction.var3c
+	ld (hl),a
+	ld l,Interaction.var3f
+	ld (hl),a
+	ld a,SNDCTRL_STOPMUSIC
+	call playSound
+	ld bc,TX_5c4b
+	jp showText
++
+	bit 0,(hl)
+	ld bc,TX_5c4a
+	jr z,+
+	ld l,Interaction.var3c
+	ld (hl),$01
+	ld bc,TX_5c48
++
+	jp showText
+
 ; Après les niveaux 1 à 5 : « Ouais... Je reconnais !... », « C'est ça ! Plus fort ! »,
 ; « Encore ! Je reprends mon souffle... », « Ma voix... Elle revient ! », « Tu as retenu ♥ ! »
 @texts:
 	.dw TX_5a37, TX_5a3c, TX_5a38, TX_5a3d, TX_5a39
 
 ;;
-; @param[out]	zflag	Clair si A vient d'être appuyé
+; Les notes justes qu'il faut dans un tour : BALLADE_RHYTHM_GOAL, deux de moins par tour raté, jamais
+; moins de BALLADE_RHYTHM_GOAL_MIN (personne ne reste bloqué)
+; @param[out]	b
+roundGoal:
+	ld e,Interaction.var3d
+	ld a,(de)
+	cp (BALLADE_RHYTHM_GOAL-BALLADE_RHYTHM_GOAL_MIN)/2
+	jr c,+
+	ld a,(BALLADE_RHYTHM_GOAL-BALLADE_RHYTHM_GOAL_MIN)/2
++
+	add a
+	ld b,a
+	ld a,BALLADE_RHYTHM_GOAL
+	sub b
+	ld b,a
+	ret
+
+;;
+; Le temps qu'il reste avant une note du tour en cours (ou du suivant : numéro + NOTE_COUNT)
+; @param	a	Le numéro de la note
+; @param[out]	hl	Son début - maintenant (négatif : passée)
+getNoteDelta:
+	ld bc,$0000
+	cp NOTE_COUNT
+	jr c,+
+	sub NOTE_COUNT
+	ld bc,BALLADE_RHYTHM_LOOP
++
+	push bc
+	ld c,a
+	add a
+	add c
+	ld hl,balladeRhythmNotes
+	rst_addAToHl
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	pop bc
+	add hl,bc
+	ld b,h
+	ld c,l
+	call getTime
+	ld a,c
+	sub l
+	ld l,a
+	ld a,b
+	sbc h
+	ld h,a
+	ret
+
+;;
+; La note bleue et les notes à frapper : chacune à sa place, d'après l'horloge. Cachées tant que Link
+; n'a raté aucun tour (qui joue juste ne les voit jamais) et pendant la leçon de Marine
+updateLane:
+	ld e,Interaction.var3d
+	ld a,(de)
+	or a
+	ret z
+	ld e,Interaction.var3f
+	ld a,(de)
+	or a
+	ret nz
+	ld e,Interaction.var30
+	ld a,(de)
+	ldh (<hFF8B),a
+	ld h,FIRST_DYNAMIC_INTERACTION_INDEX
+@object:
+	ld l,Interaction.enabled
+	ldi a,(hl)
+	or a
+	jr z,@next
+	ldi a,(hl)
+	cp INTERAC_BALLADE_RHYTHM
+	jr nz,@next
+	ld a,(hl)
+	or a
+	jr z,@next
+	dec a
+	jr nz,@note
+
+	; La cible : bleue, dorée juste après un bon coup
+	ld b,$01
+	ld e,Interaction.var3e
+	ld a,(de)
+	or a
+	jr z,+
+	dec a
+	ld (de),a
+	ld b,$03
++
+	ld l,Interaction.oamFlags
+	ld a,(hl)
+	and $f8
+	or b
+	ld (hl),a
+	ld c,LANE_X
+	jr @show
+
+@note:
+	push hl
+	ldh a,(<hFF8B)
+	push af
+	call getNoteDelta
+	ld b,h
+	ld c,l
+	pop af
+	inc a
+	ldh (<hFF8B),a
+	pop hl
+	; après le dernier tour, Marine chante : les notes du tour suivant ne se montrent pas
+	cp NOTE_COUNT+1
+	jr c,+
+	ld e,Interaction.var36
+	ld a,(de)
+	cp $02
+	jr z,@hide
++
+	ld a,b
+	or a
+	ld a,c
+	jr nz,@passed
+	cp LANE_AHEAD
+	jr c,@place
+	jr @hide
+@passed:
+	inc b
+	jr nz,@hide
+	cp $100-BALLADE_RHYTHM_WINDOW-1
+	jr c,@hide
+@place:
+	add LANE_X
+	ld c,a
+@show:
+	ldh a,(<hCameraX)
+	add c
+	ld l,Interaction.xh
+	ld (hl),a
+	ldh a,(<hCameraY)
+	add LANE_Y
+	ld l,Interaction.yh
+	ld (hl),a
+	ld a,$80
+	jr +
+@hide:
+	xor a
++
+	ld l,Interaction.visible
+	ld (hl),a
+@next:
+	inc h
+	ld a,h
+	cp LAST_INTERACTION_INDEX+1
+	jr c,@object
+	ret
+
+;;
+; La note bleue (sous-type 1), une note à frapper (2) : le combat les place (updateLane) ; elles
+; s'en vont quand Marine chante
+laneObject:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call interactionInitGraphics
+	call interactionSetAlwaysUpdateBit
+	jp interactionIncState
++
+	ld a,(wBalladeRhythmStage)
+	dec a
+	ret z
+	jp interactionDelete
+
+;;
+; @param[out]	zflag	Clair si A ou B vient d'être appuyé (l'épée est sur l'un ou l'autre)
 checkPressedA:
 	ld a,(wGameKeysJustPressed)
-	and BTN_A
+	and BTN_A|BTN_B
 	ret
 
 ;;

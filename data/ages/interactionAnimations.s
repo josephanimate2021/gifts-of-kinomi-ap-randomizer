@@ -233,7 +233,7 @@ interactionAnimationTable:
 	.dw interactione7Animations ; BALLADE
 	.dw interactione8Animations ; BALLADE
 	.dw interactione4Animations ; BALLADE: $e9 (rien à afficher)
-	.dw interactione4Animations ; BALLADE: $ea (rien à afficher)
+	.dw interactiona0Animations ; BALLADE: $ea (les notes du boss en rythme)
 	.dw interactionebAnimations ; BALLADE: $eb (Ghost Babel : la boîte, le regard, le radar)
 	.dw interactione4Animations ; BALLADE: $ec (rien à afficher)
 	.dw interactionedAnimations ; BALLADE: $ed, les objets (images fixes des villageois, Bulle)
@@ -473,7 +473,7 @@ interactionOamDataTable: ; 0x59a23
 	.dw interactione7OamDataPointers ; BALLADE
 	.dw interactione8OamDataPointers ; BALLADE
 	.dw interactione4OamDataPointers ; BALLADE: $e9
-	.dw interactione4OamDataPointers ; BALLADE: $ea
+	.dw interactiona0OamDataPointers ; BALLADE: $ea
 	.dw interactionebOamDataPointers ; BALLADE: $eb
 	.dw interactione4OamDataPointers ; BALLADE: $ec
 	.dw interactionedOamDataPointers ; BALLADE: $ed

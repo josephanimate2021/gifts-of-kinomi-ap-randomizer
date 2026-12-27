@@ -1114,6 +1114,10 @@ ganon_stateE_substate2:
 	xor a
 	ld (wExtraBgPaletteHeader),a
 	call ganon_setTileReplacementMode
+.ifdef ROM_AGES
+	; BALLADE: l'écran est blanc : Link au milieu de la salle, pour la scène de fin
+	callab balladeFin.centerLink
+.endif
 	ld a,$02
 	jp fadeinFromWhiteWithDelay
 

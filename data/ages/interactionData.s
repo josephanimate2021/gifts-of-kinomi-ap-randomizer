@@ -246,7 +246,7 @@ interactionData:
 	/* $e7 */ m_InteractionData $e1 $14 $20 ; BALLADE: Marine en mouette (palette 2)
 	/* $e8 */ m_InteractionData interactione8SubidData ; BALLADE: habitants
 	/* $e9 */ m_InteractionData $00 $00 $00 ; BALLADE: ondulation du Songe (rien à afficher)
-	/* $ea */ m_InteractionData $00 $00 $00 ; BALLADE: boss en rythme (rien à afficher)
+	/* $ea */ m_InteractionData interactioneaSubidData ; BALLADE: boss en rythme
 	/* $eb */ m_InteractionData interactionebSubidData ; BALLADE: les jeux du forain, la carte au trésor, Ghost Babel
 	/* $ec */ m_InteractionData $00 $00 $00 ; BALLADE: le menu de test caché (rien à afficher)
 	/* $ed */ m_InteractionData interactionedSubidData ; BALLADE: les objets de nos îles
@@ -747,6 +747,13 @@ interaction9fSubidData:
 interactiona0SubidData:
 	m_InteractionSubidData $45 $00 $30
 	m_InteractionSubidData $00 $44 $90
+	m_InteractionSubidDataEnd
+
+; BALLADE: le boss en rythme : la note de musique d'Ages ($a0), bleue et rouge
+interactioneaSubidData:
+	m_InteractionSubidData $00 $00 $00 ; $00 le combat (invisible)
+	m_InteractionSubidData $00 $44 $90 ; $01 la note bleue (la cible)
+	m_InteractionSubidData $00 $44 $a0 ; $02 une note à frapper
 	m_InteractionSubidDataEnd
 
 interactiona5SubidData:
