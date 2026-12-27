@@ -468,10 +468,9 @@ setChapter2Flags:
 
 ; ==================================================================================================
 ; Le Bateau-Rondin (subid $00). Il n'est là qu'une fois réparé (GLOBALFLAG_BALLADE_RAFT, à la fin
-; du chapitre 1). A devant lui : Marine propose les îles déjà repérées (les îles se découvrent
-; dans l'ordre : GLOBALFLAG_BALLADE_ISLAND2, 3...), puis on part : fondu, et Link arrive sur le
-; ponton de l'île choisie. Plus de 4 îles : deux pages (la Brume, Grelot, la Lagune ou « Suite »,
-; puis Mont-Braise, les Échos...) : une boîte de texte n'a que deux lignes.
+; du chapitre 1). A devant lui : le menu de voyage (balladeVoyage.s) avec les îles déjà repérées (elles
+; se découvrent dans l'ordre : GLOBALFLAG_BALLADE_ISLAND2, 3...), puis on part : fondu, et Link
+; arrive sur le ponton de l'île choisie.
 ; ==================================================================================================
 raft:
 	ld e,Interaction.state
@@ -481,10 +480,6 @@ raft:
 	.dw @state1
 	.dw @state2
 	.dw @state3
-	.dw @state4
-	.dw @state5
-	.dw @state6
-	.dw @state7
 
 @state0:
 	ld a,GLOBALFLAG_BALLADE_RAFT
@@ -509,114 +504,38 @@ raft:
 	call interactionIncState
 	ld a,$91
 	ld (wDisabledObjects),a
-	; Le texte qui propose autant d'îles qu'on en a repéré (2 au moins : on vient d'une île)
-	call countDiscoveredIslands
-	cp $05
-	jr nc,@twoPages
-	sub $02
-	ld b,a
-	ld e,Interaction.subid
-	ld a,(de)
-	cp $3a
-	ld a,b
-	jr z,+
-	add <TX_5a50
-	ld c,a
-	ld b,>TX_5a50
-	jp showText
-+
-	; L'Arbre-Passage : TX_5b4a, 5b4b, 5b4c (comme TX_5a50, 5a51, 5a52)
-	add <TX_5b4a
-	ld c,a
-	ld b,>TX_5b4a
-	jp showText
-
-@twoPages:
-	; La première page : la Brume, Grelot, la Lagune, ou « Suite » (état 4)
-	ld e,Interaction.state
-	ld a,$04
-	ld (de),a
-	ld e,Interaction.subid
-	ld a,(de)
-	cp $3a
-	ld bc,TX_5aa8
-	jp nz,showText
-	ld bc,TX_5b4d
-	jp showText
-
-; Le choix : l'île (0 = la Brume)
-@state2:
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld a,(wSelectedTextOption)
-	jr @chosen
-
-; La première page : l'option 3 est « Suite »
-@state4:
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld a,(wSelectedTextOption)
-	cp $03
-	jr nz,@chosen
+	; Le menu de voyage, en plein écran (code/ages/balladeVoyage.s) : les îles repérées (var38), celle
+	; où l'on est (var39)
 	call countDiscoveredIslands
 	cp $08
-	jr nz,+
-	; Huit îles : la deuxième page a aussi « Suite » (Braise, Échos, Nid, Suite), puis une troisième
-	; (Sommeil, Œil)
-	ld e,Interaction.state
-	ld a,$06
-	ld (de),a
-	ld bc,TX_5aac
-	jp showText
-+
-	ld e,Interaction.state
-	ld a,$05
-	ld (de),a
-	call countDiscoveredIslands
-	sub $05
-	add <TX_5aa9
-	ld c,a
-	ld b,>TX_5aa9
-	jp showText
-
-; La deuxième page : Mont-Braise (3), les Échos (4)...
-@state5:
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld a,(wSelectedTextOption)
-	add $03
-	jr @chosen
-
-@state6:
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	ld a,(wSelectedTextOption)
-	cp $03
-	jr nz,@state5Chosen
-	ld e,Interaction.state
-	ld a,$07
-	ld (de),a
+	jr c,+
 	; (après la fin : aussi l'île de Marine)
 	ld a,GLOBALFLAG_BALLADE_FIN
 	call checkGlobalFlag
-	ld bc,TX_5ade
-	jp z,showText
-	ld bc,TX_5b0f
-	jp showText
-@state5Chosen:
-	add $03
-	jr @chosen
+	ld a,$08
+	jr z,+
+	inc a
++
+	ld e,Interaction.var38
+	ld (de),a
+	call findCurrentIsland
+	ld e,Interaction.var39
+	ld (de),a
+	ld a,d
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_VOYAGE
+	jp openMenu
 
-@state7:
-	ld a,(wTextIsActive)
+; Le menu est refermé : l'île (0 = la Brume), ou $ff (B : on reste)
+@state2:
+	ld a,(wOpenedMenuType)
 	or a
 	ret nz
-	ld a,(wSelectedTextOption)
-	add $06
+	ld e,Interaction.var38
+	ld a,(de)
+	inc a
+	jr z,@stay
+	dec a
 
 ; @param	a	L'île choisie (0 = la Brume)
 @chosen:
@@ -627,13 +546,17 @@ raft:
 	cp b
 	jr nz,@go
 	; On y est déjà
+	call @stay
+	ld bc,TX_5a53
+	jp showText
+
+@stay:
 	ld e,Interaction.state
 	ld a,$01
 	ld (de),a
 	xor a
 	ld (wDisabledObjects),a
-	ld bc,TX_5a53
-	jp showText
+	ret
 
 @go:
 	ld b,a
@@ -758,7 +681,7 @@ trees:
 
 ; ==================================================================================================
 ; L'Arbre-Passage (subid $3a), au cœur de chaque île (story/salles/objets.txt ; @trees ci-dessus) :
-; il fait comme le Bateau-Rondin (A devant lui : Marine propose les îles repérées), sans la mer :
+; il fait comme le Bateau-Rondin (A devant lui : le menu de voyage), sans la mer :
 ; on arrive sous l'arbre de l'île choisie, qui dit son numéro et son nom (TX_5b41 + île).
 ; ==================================================================================================
 passTree:

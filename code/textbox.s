@@ -939,8 +939,16 @@ initTextboxStuff:
 
 	ld a,(wTextboxFlags)
 	bit TEXTBOXFLAG_BIT_NOCOLORS,a
-	ret nz
+	jr z,@@colors
 
+	; BALLADE: le nom des lieux, sur la carte (la banque $3f est pleine : $80 + 1 = $81, la palette 1)
+	and TEXTBOXFLAG_MAP
+	ret z
+	inc a
+	ld (w7TextAttribute),a
+	ret
+
+@@colors:
 	; If neither TEXTBOXFLAG_ALTPALETTE2 nor TEXTBOXFLAG_ALTPALETTE1 is set, use PALH_0e
 	and TEXTBOXFLAG_ALTPALETTE2 | TEXTBOXFLAG_ALTPALETTE1
 	ld a,PALH_0e

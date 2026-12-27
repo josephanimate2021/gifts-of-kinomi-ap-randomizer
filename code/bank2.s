@@ -3166,10 +3166,15 @@ menuSpecificCode:
 	.dw runFakeReset
 	.dw runSecretListMenu
 	.dw @balladeProgress
+	.dw @balladeVoyage
 
 ; BALLADE: l'écran de la progression (code/ages/cutscenes/generique.s)
 @balladeProgress:
 	jpab balladeGenerique.progress
+
+; BALLADE: le menu de voyage (code/ages/balladeVoyage.s)
+@balladeVoyage:
+	jpab balladeVoyage.main
 
 ;;
 ; Game is fading out just after initial start/select press
@@ -7222,7 +7227,7 @@ mapGetRoomTextOrReturn:
 +
 	ld (wTextboxPosition),a
 
-	ld a,TEXTBOXFLAG_NOCOLORS | TEXTBOXFLAG_DONTCHECKPOSITION
+	ld a,TEXTBOXFLAG_NOCOLORS | TEXTBOXFLAG_DONTCHECKPOSITION | TEXTBOXFLAG_MAP
 	ld (wTextboxFlags),a
 
 	; Fall through

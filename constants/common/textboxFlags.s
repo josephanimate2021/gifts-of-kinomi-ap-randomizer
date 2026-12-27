@@ -15,6 +15,10 @@
 ; This changes the palette the textbox uses.
 .define TEXTBOXFLAG_ALTPALETTE2			$10
 
+; BALLADE: avec TEXTBOXFLAG_NOCOLORS, le texte prend la palette 1 (la carte : tools/make_minimap.py y
+; met la couleur du texte ; la palette 0 y est celle de la mer et des salles, brun sur brun).
+.define TEXTBOXFLAG_MAP				$80
+
 
 .define TEXTBOXFLAG_BIT_NOCOLORS		0
 .define TEXTBOXFLAG_BIT_NONEXITABLE		1

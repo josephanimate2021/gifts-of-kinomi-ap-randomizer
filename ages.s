@@ -303,6 +303,14 @@ darkEyesGfx:
 		.include "code/ages/balladeIslands.s"
 	.ends
 
+	 ; BALLADE: le menu de voyage du Bateau-Rondin et des Arbres-Passages (tools/make_voyage.py)
+	 m_section_superfree Ballade_Voyage namespace balladeVoyage
+		.include "code/ages/balladeVoyage.s"
+	.ends
+	 m_section_superfree Ballade_VoyageGfx ALIGN $10
+		.include "code/ages/balladeVoyageGfx.s"
+	.ends
+
 	 ; BALLADE: la progression vers le 100 % (le menu, 3e page, B)
 	 m_section_superfree Ballade_Tracker namespace balladeTracker
 		.include "code/ages/balladeTracker.s"
