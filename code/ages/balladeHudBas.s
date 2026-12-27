@@ -52,7 +52,6 @@ vblankBody:
 	inc a
 +
 	ld (hl),a
-	call moveItemsDown
 	ld b,$00
 
 	ld a,(wGfxRegsFinal.LYC)
@@ -67,18 +66,17 @@ vblankBody:
 	ld ($ff00+R_LYC),a
 	ld a,BALLADE_HUD_PHASE_GAME
 	ld (wBalladeHudPhase),a
-	jr @end
+	jr @moveItems
 
 @gameNow:
-	; Registres du jeu : wGfxRegs2 quand cette vblank les recopie dans wGfxRegs3
+	; Registres du jeu (vblankInterrupt y a déjà recopié wGfxRegs2)
 	ld hl,wGfxRegs3
-	ld a,(wVBlankChecker)
-	inc a
-	jr nz,+
-	ld hl,wGfxRegs2
-+
 	call writeShiftedRegs
 	call afterGameRegs
+
+@moveItems:
+	; Les registres d'abord, avant la ligne 0 ; ceci, avant la copie des sprites seulement
+	call moveItemsDown
 @end:
 	pop bc
 	pop hl
@@ -266,3 +264,4 @@ moveItemsDown:
 	jr nz,@next
 	pop hl
 	ret
+

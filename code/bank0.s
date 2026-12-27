@@ -2020,11 +2020,15 @@ vblankInterrupt:
 	ld ($ff00+R_WX),a
 	ldi a,(hl)
 	ld ($ff00+R_LYC),a
-	call balladeHudBasVblank ; BALLADE: la barre d'état en bas (option)
 
 	; increment wVBlankChecker
 	inc (hl)
-	jr nz,++
+	jr z,+
+
+	; BALLADE: pas de file de copies cette fois (voir plus bas)
+	call balladeHudBasVblank
+	jr ++
++
 
 ; The following code will only run when the main loop is explicitly waiting for vblank.
 
@@ -2057,6 +2061,13 @@ vblankInterrupt:
 	ldh a,(<hVBlankFunctionQueueTail)
 	or a
 	call nz,runVBlankFunctions
+
+	; BALLADE: la barre d'état en bas (option), après la file de copies, qui peut remplir toute la
+	; vblank (équiper un objet : 1600 octets) : placée avant, elle retardait la dernière copie d'une
+	; ligne, qui débordait sur l'image : des traits et des cases noires partout jusqu'à la fermeture
+	; du menu, sur une vraie console, dans BGB et SameBoy, pas dans PyBoy (la vidéo de Joseph,
+	; 27/12/2026 ; tools/test_bgb.py). Cause et remède trouvés par 999sian (oracles-disasm, PR 1).
+	call balladeHudBasVblank
 
 	call updateDirtyPalettes
 
