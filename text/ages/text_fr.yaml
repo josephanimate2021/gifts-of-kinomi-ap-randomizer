@@ -26586,9 +26586,8 @@ groups:
   - name: TX_5b78
     index: 0x78
     text: |-
-      \col(1)Marine\col(0): On
-      en est à \call($ff)
-      pour cent!\stop
+      \col(1)Marine\col(0): On en est
+      à \call($ff) pour cent!\stop
       Couplets: \call($fe)/8
       Cœurs: \call($fd)/11
       Quarts: \call($fc)/4

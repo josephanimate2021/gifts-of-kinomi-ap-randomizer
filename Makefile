@@ -315,15 +315,23 @@ $(BUILD_DIR)/rooms/room06%.cmp: rooms/$(GAME)/large/room06%.bin | $(BUILD_DIR)/r
 
 # Parse & compress text
 # BALLADE: a second language (French) in banks $71+
-$(BUILD_DIR)/textData.s: text/$(GAME)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py | $(BUILD_DIR)
+# BALLADE: tight letters (tools/build/tightText.py): font, widths, then the texts with other line breaks
+$(BUILD_DIR)/tightFont.bin: $(BUILD_DIR)/gfx/gfx_font.bin tools/build/tightText.py | $(BUILD_DIR)
+	@$(PYTHON) tools/build/tightText.py font $< $@ $(BUILD_DIR)/tightWidths.bin $(BUILD_DIR)/tightShifts.bin
+
+$(BUILD_DIR)/%.yaml: text/$(GAME)/%.yaml $(BUILD_DIR)/tightFont.bin tools/build/tightText.py
+	@echo "Wrapping $<..."
+	@$(PYTHON) tools/build/tightText.py wrap $(BUILD_DIR)/gfx/gfx_font.bin $< $@
+
+$(BUILD_DIR)/textData.s: $(BUILD_DIR)/text.yaml text/$(GAME)/dict.yaml tools/build/parseText.py | $(BUILD_DIR)
 	@echo "Compressing text..."
-	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ $$(($(TEXT_INSERT_ADDRESS)))
+	@$(PYTHON) tools/build/parseText.py text/$(GAME)/dict.yaml $< $@ $$(($(TEXT_INSERT_ADDRESS))) --tight
 
 $(BUILD_DIR)/textDefines.s: $(BUILD_DIR)/textData.s
 
-$(BUILD_DIR)/textDataFR.s: text/$(GAME)/text_fr.yaml text/$(GAME)/dict.yaml tools/build/parseText.py tools/build/parseTextLang.py $(BUILD_DIR)/textData.s | $(BUILD_DIR)
+$(BUILD_DIR)/textDataFR.s: $(BUILD_DIR)/text_fr.yaml text/$(GAME)/dict.yaml tools/build/parseText.py tools/build/parseTextLang.py $(BUILD_DIR)/textData.s | $(BUILD_DIR)
 	@echo "Compressing French text..."
-	@$(PYTHON) tools/build/parseTextLang.py text/$(GAME)/dict.yaml $< $@ $$((0x1c4000)) FR
+	@$(PYTHON) tools/build/parseTextLang.py text/$(GAME)/dict.yaml $< $@ $$((0x1c4000)) FR --tight
 
 $(BUILD_DIR)/textDefinesFr.s: $(BUILD_DIR)/textDataFR.s
 

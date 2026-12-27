@@ -3956,8 +3956,21 @@ w7TextTableAddr: ; $d0f0
 w7TextTableBank: ; $d0f2
 	db
 
-w7d0f3: ; $d0f3
-	dsb $d
+; BALLADE: lettres resserrées (code/ages/balladeTightText.s)
+w7TightText: ; $d0f3
+; 1 pour une boîte de dialogue, 0 pour le texte de l'inventaire
+	db
+w7TightPen: ; $d0f4
+; Position du prochain caractère dans la ligne (pixels)
+	db
+w7TightInk: ; $d0f5
+; Position après le dernier caractère qui n'est pas une espace (juste après w7TightPen)
+	db
+w7TightChar: ; $d0f6
+	db
+
+w7d0f7: ; $d0f7
+	dsb $9
 
 w7TextboxAttributes: ; $d100
 ; This goes with w7TextboxMap, so it should be the same size.

@@ -1495,3 +1495,6 @@ oamData_7249:
 
 ; BALLADE: le texte français (deuxième langue, banques $71 et suivantes ; voir code/textbox.s)
 .include {"{BUILD_DIR}/textDataFR.s"}
+
+; BALLADE: les lettres resserrées des dialogues (police, largeurs, code)
+.include "code/ages/balladeTightText.s"

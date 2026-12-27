@@ -39,6 +39,8 @@ useVwf = False
 
 EUText = False
 
+tight = False     # BALLADE: tight letters, already wrapped (tightText.py)
+
 while len(sys.argv) > argIndex:
     s = sys.argv[argIndex]
     argIndex+=1
@@ -46,6 +48,8 @@ while len(sys.argv) > argIndex:
         useVwf = True
     if s == '--EU':
         EUText = True
+    if s == '--tight':
+        tight = True
 
 
 
@@ -381,6 +385,8 @@ def parseTextFile(textFile, isDictionary):
                 state = TextState()
 
                 def addWidth(state, w):
+                    if tight:   # BALLADE: the lines are already wrapped (tightText.py)
+                        return
                     oldWidth = state.lineWidth
                     state.lineWidth += w
                     if state.lineWidth > MAX_LINE_WIDTH:

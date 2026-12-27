@@ -26469,8 +26469,7 @@ groups:
     index: 0x78
     text: |-
       \col(1)Marin\col(0): We're
-      at \call($ff)
-      percent!\stop
+      at \call($ff) percent!\stop
       Verses: \call($fe)/8
       Hearts: \call($fd)/11
       Pieces: \call($fc)/4

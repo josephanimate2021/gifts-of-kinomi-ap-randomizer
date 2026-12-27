@@ -798,6 +798,10 @@ inventoryTextCode:
 ;;
 ; Initializes text stuff, particularly position variables for the textbox.
 initTextboxStuff:
+	; BALLADE: lettres resserrées, sauf le texte qui défile dans l'inventaire
+	ld a,(wTextDisplayMode)
+	sub $02
+	ld (w7TightText),a
 	ld a,(wActiveLanguage)
 	ld b,a
 	add a
@@ -990,50 +994,31 @@ getTextAddress:
 	call readByteFromW7TextTableBank
 	ld b,a
 
-; If wTextIndexH < TEXT_OFFSET_SPLIT_INDEX, text is relative to TEXT_OFFSET_1
-	ld a,(wActiveLanguage)
-	add a
-	ld hl,textOffset1Table
-	rst_addDoubleIndex
-	ldi a,(hl)
-	ld e,a
-	ldi a,(hl)
-	ld h,(hl)
-	ld l,a
-	; BALLADE: le texte français (langue 1) a son propre découpage ; et un 3e découpage
-	; (TEXT_OFFSET_3, tools/build/parseText.py) quand le texte dépasse 2 x 64 Ko
+; BALLADE: chaque langue a son propre découpage (TEXT_OFFSET_1, 2 et 3 : tools/build/parseText.py), et
+; les tables n'ont plus que nos deux langues (0 = anglais, 1 = français)
 	ld a,(wActiveLanguage)
 	or a
+	ld de,(TEXT_OFFSET_SPLIT_INDEX<<8)|TEXT_OFFSET_SPLIT_INDEX2
+	jr z,+
+	ld de,(TEXT_OFFSET_SPLIT_INDEX_FR<<8)|TEXT_OFFSET_SPLIT_INDEX2_FR
++
 	ld a,(wTextIndexH)
-	jr nz,@frenchSplit
-	cp TEXT_OFFSET_SPLIT_INDEX
+	ld hl,textOffset1Table
+	cp d
 	jr c,+
-	cp TEXT_OFFSET_SPLIT_INDEX2
-	jr nc,@offset3
-	jr @offset2
-@frenchSplit:
-	cp TEXT_OFFSET_SPLIT_INDEX_FR
-	jr c,+
-	cp TEXT_OFFSET_SPLIT_INDEX2_FR
-	jr c,@offset2
-@offset3:
-	ld a,(wActiveLanguage)
-	add a
-	ld hl,textOffset3Table
-	jr @offsetTable
-@offset2:
-; Else, text is relative to TEXT_OFFSET_2
-	ld a,(wActiveLanguage)
-	add a
 	ld hl,textOffset2Table
-@offsetTable:
+	cp e
+	jr c,+
+	ld hl,textOffset3Table
++
+	ld a,(wActiveLanguage)
+	add a
 	rst_addDoubleIndex
 	ldi a,(hl)
 	ld e,a
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
-+
 	ld a,e
 	add $04
 	add hl,bc
@@ -1056,46 +1041,18 @@ textOffset1Table:
 	.db :TEXT_OFFSET_1
 	.dw TEXT_OFFSET_1&$3fff
 	.db 0
-	; BALLADE: langue 1 = français
 	.db :TEXT_OFFSET_1_FR
 	.dw TEXT_OFFSET_1_FR&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_1
-	.dw TEXT_OFFSET_1&$3fff
 	.db 0
 
 textOffset2Table:
 	.db :TEXT_OFFSET_2
 	.dw TEXT_OFFSET_2&$3fff
 	.db 0
-	; BALLADE: langue 1 = français
 	.db :TEXT_OFFSET_2_FR
 	.dw TEXT_OFFSET_2_FR&$3fff
 	.db 0
-; These seem to be corrupted. Only the first entry is used anyway, though.
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
-	.db :TEXT_OFFSET_2
-	.dw TEXT_OFFSET_1&$3fff
-	.db 0
 
-; BALLADE: le 3e découpage (TEXT_OFFSET_3)
 textOffset3Table:
 	.db :TEXT_OFFSET_3
 	.dw TEXT_OFFSET_3&$3fff
@@ -1103,23 +1060,10 @@ textOffset3Table:
 	.db :TEXT_OFFSET_3_FR
 	.dw TEXT_OFFSET_3_FR&$3fff
 	.db 0
-	.db :TEXT_OFFSET_3
-	.dw TEXT_OFFSET_3&$3fff
-	.db 0
-	.db :TEXT_OFFSET_3
-	.dw TEXT_OFFSET_3&$3fff
-	.db 0
-	.db :TEXT_OFFSET_3
-	.dw TEXT_OFFSET_3&$3fff
-	.db 0
 
 textTableTable:
 	Pointer3Byte textTableENG
-	Pointer3Byte textTableFR ; BALLADE: langue 1 = français
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
-	Pointer3Byte textTableENG
+	Pointer3Byte textTableFR
 
 ;;
 ; This peeks at the text to check if the next command is something particular.
@@ -1216,6 +1160,9 @@ drawLineOfText:
 	call clearTextGfxBuffer
 	call clearLineTextBuffer
 	pop hl
+	xor a
+	ld (w7TightPen),a
+	ld (w7TightInk),a
 	ld bc,w7TextGfxBuffer
 --
 	call readByteFromW7ActiveBankAndIncHl
@@ -1231,8 +1178,7 @@ drawLineOfText:
 
 	jr ++
 +
-	call setLineTextBuffers
-	call retrieveTextCharacter
+	call drawTextCharacter
 	jr --
 ++
 	pop de
@@ -1247,11 +1193,52 @@ drawLineOfText:
 	ret
 
 ;;
+; BALLADE: dessine un caractère d'une boîte (lettres resserrées, ou celles d'origine).
+; @param	a	Caractère
+; @param	de	Adresse dans w7LineTextBuffer (ne sert pas aux lettres resserrées)
+; @param	bc	Adresse dans w7TextGfxBuffer (pareil)
+drawTextCharacter:
+	push hl
+	ld hl,w7TightText
+	inc (hl)
+	dec (hl)
+	jr nz,@tight
+	pop hl
+	call setLineTextBuffers
+	jp retrieveTextCharacter
+
+@tight:
+	ld l,<w7TightChar
+	ld (hl),a
+	push de
+	push bc
+	callab tightDrawCharacter
+	pop bc
+	pop de
+	pop hl
+	ret
+
+;;
+; BALLADE: lettres resserrées : la prochaine case libre, pour les icônes et le curseur des choix.
+; Rien ne change avec les lettres d'origine.
+; @param[out]	de	Adresse dans w7LineTextBuffer
+; @param[out]	bc	Adresse dans w7TextGfxBuffer
+tightTextNextTile:
+	push af
+	ld a,(w7TightText)
+	or a
+	jr z,+
+	push hl
+	callab tightNextTile
+	pop hl
++
+	pop af
+	ret
+
+;;
+; BALLADE: (la version rapide, pour les deux sortes de lettres)
 clearTextGfxBuffer:
-	ld hl,w7TextGfxBuffer
-	ld bc,$0200
-	ld a,$ff
-	jp fillMemoryBc
+	jpab tightClearBuffer
 
 ;;
 clearLineTextBuffer:
@@ -2816,6 +2803,7 @@ handleTextControlCode:
 	ld a,b
 ++
 	pop bc
+	call tightTextNextTile
 	push af
 	ld a,$06
 	call setLineTextBuffers
@@ -2968,8 +2956,7 @@ handleTextControlCode:
 	or a
 	jr z,+
 
-	call setLineTextBuffers
-	call retrieveTextCharacter
+	call drawTextCharacter
 	jr --
 +
 	pop hl
@@ -3155,13 +3142,17 @@ textControlCodeC_1:
 
 @drawDigit:
 	add $30
-	call setLineTextBuffers
-	jp retrieveTextCharacter
+	jp drawTextCharacter
 
 ;;
 ; An option is presented, ie. yes/no. This command marks a possible position
 ; for the cursor.
 textControlCodeC_2:
+	pop hl
+	pop bc
+	call tightTextNextTile
+	push bc
+	push hl
 	call @getNextTextboxOptionPosition
 	ld a,(w7d0c1)
 	or $04
