@@ -391,6 +391,43 @@
 
 ; Aside from $de, $d5-$ef are undefined?
 
+; BALLADE: musique et bruitage originaux (tools/make_music.py, music/*.txt)
+.define MUS_BALLADE_PHARE $41
+.define MUS_BALLADE_ILE   $42
+.define MUS_BALLADE_AUBERGE $43
+.define MUS_BALLADE_GENERIQUE $1d ; le générique de fin (music/generique.txt)
+.define MUS_BALLADE_GENERIQUE_2 $29 ; le second, la vraie fin (music/generique2.txt ; au lieu de MUS_CREDITS_1)
+.define MUS_BALLADE_FETE $24 ; la fête sur la plage, dans la salle secrète (music/fete.txt ; au lieu de MUS_SYMMETRY_PRESENT)
+.define MUS_BALLADE_BERCEUSE $38 ; la berceuse de Zelda (music/berceuse.txt ; au lieu de MUS_ZELDA_SAVED)
+.define MUS_BALLADE_DUO $2a ; le duo Marine / Zelda en haut de la tour (music/duo.txt ; au lieu de MUS_CREDITS_2)
+.define MUS_BALLADE_ZELDA2 $2c ; le duel contre Dark Link : le thème du Temple de Zelda II (music/zelda2.txt ; au lieu de MUS_MAPLE_GAME)
+.define MUS_BALLADE_LYNELS $0c ; le Labyrinthe des Lynels (music/lynels.txt), le générique d'Euro-Mir
+.define MUS_BALLADE_QUIZ $0a ; le quiz de Marine (music/quiz.txt), façon « Qui veut gagner des millions »
+.define MUS_BALLADE_PICROSS $08 ; la berceuse de Zelda, toute douce (music/picross.txt) : son picross (au lieu de MUS_NAYRU)
+.define MUS_BALLADE_THEME $44
+.define MUS_BALLADE_VEILLEUR $45
+; Boss de fin en rythme (INTERAC_BALLADE_RHYTHM) : 5 niveaux (music/rythme.txt, rythme2-5.txt),
+; puis Marine chante (music/rythme_fin.txt)
+.define MUS_BALLADE_RYTHME $47
+.define MUS_BALLADE_RYTHME_FIN $48
+.define MUS_BALLADE_RYTHME_2 $49
+.define MUS_BALLADE_RYTHME_3 $4b
+.define MUS_BALLADE_RYTHME_4 $37
+.define MUS_BALLADE_RYTHME_5 $3a
+.define MUS_BALLADE_COFFRE $3b ; le Coffre à Jouets (donjon 2)
+.define MUS_BALLADE_GRELOT $3d ; Hameau-Grelot (île 2)
+.define MUS_BALLADE_LAGUNE $25 ; la Lagune des Serments (île 3 ; au lieu de MUS_SYMMETRY_PAST)
+.define MUS_BALLADE_RECIF $18 ; le Récif Murmurant (donjon 3 ; au lieu de MUS_MERMAIDS_CAVE)
+.define MUS_BALLADE_BRAISE $26 ; Mont-Braise (île 4 ; au lieu de MUS_TOKAY_HOUSE)
+.define MUS_BALLADE_FORGE $17 ; la Forge Endormie (donjon 4 ; au lieu de MUS_CROWN_DUNGEON)
+.define MUS_BALLADE_TEMPETES $2b ; le Chant des Tempêtes (fin du chapitre 6, les moulins ; au lieu de MUS_MAPLE_THEME)
+.define MUS_BALLADE_DEESSE $3c ; la Ballade de la Déesse (music/deesse.txt, la berceuse à l'envers) : 2e manche du boss en rythme du Terrier (au lieu de MUS_SYRUP)
+.define MUS_BALLADE_LORULE $33 ; Lorule Castle (music/lorule.txt) : 5e manche du boss en rythme du Terrier (au lieu de MUS_TWINROVA)
+.define MUS_BALLADE_GERUDO $0b ; la Vallée Gerudo (music/gerudo.txt ; au lieu du village de Lynna) : le forain, et la 4e manche du boss en rythme du Terrier
+; MUS_BOSS ($2e) joue le thème du jeu (music/theme.txt), MUS_MINIBOSS ($2d) music/miniboss.txt
+.define SND_BALLADE_GULL  $d6
+.define SND_BALLADE_BRAVO $97 ; la salle secrète applaudit (tools/make_music.py applause ; au lieu de SND_97, vide)
+
 ; Part of the implementation for "SNDCTRL_STOPMUSIC"?
 .define SNDCTRL_DE		$de
 

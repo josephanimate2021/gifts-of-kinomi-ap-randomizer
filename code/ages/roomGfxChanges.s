@@ -62,6 +62,7 @@ func_02_7a77:
 ; only (not visual changes).
 ;
 applyRoomSpecificTileChangesAfterGfxLoad:
+	callab balladeDark.roomDrawn ; BALLADE: l'étage dans le noir (la Tour, 4F)
 	ld a,(wActiveRoom)
 	ld hl,@tileChangesGroupTable
 	call findRoomSpecificData
@@ -109,38 +110,38 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 ; $0a: Maku tree past screen
 
 @group0:
-	.db $05 $08
-	.db $2c $08
+	;.db $05 $08 ; BALLADE: la Lagune des Serments (1:04-37)
+	;.db $2c $08 ; BALLADE: Mont-Braise (1:08-3c)
 	.db $30 $08
 	.db $7b $08
 	.db $90 $08
 	.db $ad $08
 	.db $cb $08
 	.db $d7 $08
-	.db $13 $01
+	;.db $13 $01 ; BALLADE: Hameau-Grelot, le Songe (0:13 : le pont-levis, pas d'arbre)
 	.db $ac $03
-	.db $c1 $01
+	;.db $c1 $01 ; BALLADE: le lac de glace du Songe (0:c1) : pas d'arbre
 	.db $83 $00
-	.db $38 $06
-	.db $0a $07
+	;.db $38 $06 ; BALLADE: Mont-Braise (1:08-3c)
+	;.db $0a $07 ; BALLADE: Mont-Braise (1:08-3c)
 	.db $67 $09
 	.db $00
 @group1:
 	.db $01 $08
-	.db $0a $08
-	.db $28 $08
-	.db $34 $08
+	;.db $0a $08 ; BALLADE: Mont-Braise (1:08-3c)
+	;.db $28 $08 ; BALLADE: Mont-Braise (1:08-3c)
+	;.db $34 $08 ; BALLADE: la Lagune des Serments (1:04-37)
 	.db $55 $08
 	.db $95 $08
 	.db $d0 $08
 	.db $ca $08
-	.db $08 $01
-	.db $25 $01
+	;.db $08 $01 ; BALLADE: Mont-Braise (1:08-3c)
+	;.db $25 $01 ; BALLADE: la Lagune des Serments (1:04-37)
 	.db $2d $01
 	.db $80 $01
-	.db $c1 $01
+	;.db $c1 $01 ; BALLADE: le lac de glace (1:c1) : pas d'arbre (un rond au milieu de la glace)
 	.db $67 $09
-	.db $38 $0a
+	;.db $38 $0a ; BALLADE: Mont-Braise (1:08-3c)
 	.db $00
 @group2:
 	.db $5e $04
@@ -148,6 +149,8 @@ applyRoomSpecificTileChangesAfterGfxLoad:
 	.db $af $05
 	.db $00
 @group3:
+	.db $5e $04 ; BALLADE: la boutique de Port-Veille
+	.db $20 $04 ; BALLADE: la boutique de Pépin (Hameau-Grelot)
 	.db $ed $04
 	.db $fe $04
 @group4:

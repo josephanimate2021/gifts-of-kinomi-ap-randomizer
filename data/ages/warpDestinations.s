@@ -96,6 +96,9 @@ group0WarpDestTable:
 	m_WarpDest $e1 $26 $0 $1
 	m_WarpDest $e2 $54 $0 $1
 	m_WarpDest $f1 $43 $0 $1
+	; BALLADE
+	m_WarpDest $9a $45 $0 $1 ; $4d : Songe, devant la porte de l'auberge
+	m_WarpDest $21 $44 $0 $1 ; $4e : Songe, devant la porte de la maison de Lila
 
 group1WarpDestTable:
 	m_WarpDest $48 $21 $0 $1
@@ -171,6 +174,30 @@ group1WarpDestTable:
 	m_WarpDest $dd $31 $0 $1
 	m_WarpDest $e0 $11 $0 $4
 	m_WarpDest $e2 $32 $0 $4
+	; BALLADE
+	m_WarpDest $9a $45 $0 $1 ; $49 : devant la porte de l'auberge de Port-Veille
+	m_WarpDest $7b $44 $0 $1 ; $4a : devant la porte du Phare Éteint, sur le cap
+	m_WarpDest $9b $42 $0 $1 ; $4b : devant la porte de la boutique de Port-Veille
+	m_WarpDest $12 $44 $0 $1 ; $4c : devant la boutique de Pépin (Hameau-Grelot)
+	m_WarpDest $21 $44 $0 $1 ; $4d : devant la maison de Lila
+	m_WarpDest $22 $44 $0 $1 ; $4e : devant l'école des Bonnets
+	m_WarpDest $32 $34 $0 $1 ; $4f : devant la grotte de la Boîte
+	m_WarpDest $06 $44 $0 $1 ; $50 : devant la maison d'Héloïse et Gaspard (la Lagune)
+	m_WarpDest $17 $36 $0 $1 ; $51 : devant le club de plongée
+	m_WarpDest $27 $46 $0 $1 ; $52 : devant la grotte des amoureux
+	m_WarpDest $36 $44 $0 $1 ; $53 : devant la bouche du Récif Murmurant
+	m_WarpDest $28 $23 $0 $1 ; $54 : devant la mine abandonnée (Mont-Braise)
+	m_WarpDest $0a $24 $0 $1 ; $55 : devant la bouche du cratère (la Forge Endormie)
+	m_WarpDest $61 $24 $0 $1 ; $56 : devant la cabane du fossoyeur (l'île des Échos)
+	m_WarpDest $42 $54 $0 $1 ; $57 : devant la grille de la cathédrale (l'île des Échos)
+	m_WarpDest $48 $34 $0 $1 ; $58 : devant l'entrée du Nid (le Nid des Vents)
+	m_WarpDest $c2 $37 $0 $1 ; $59 : devant la maison du veilleur (l'île du Grand Sommeil)
+	m_WarpDest $b1 $32 $0 $1 ; $5a : devant la maison de la famille
+	m_WarpDest $b3 $37 $0 $1 ; $5b : devant la maison de la chanteuse
+	m_WarpDest $b2 $35 $0 $1 ; $5c : devant la porte du Palais Givré
+	m_WarpDest $c9 $54 $0 $1 ; $5d : devant la porte de la Tour Sans-Nuit (l'Œil de l'Insomnis)
+	m_WarpDest $60 $47 $0 $1 ; $5e : sous l'escalier du Terrier des Serpents (la tombe poussée ; l'île des Échos)
+	m_WarpDest $5b $45 $0 $1 ; $5f : devant la maison de Marine (son île)
 
 group2WarpDestTable:
 	m_WarpDest $90 $45 $0 $e
@@ -250,6 +277,10 @@ group2WarpDestTable:
 	m_WarpDest $fe $ff $9 $3
 	m_WarpDest $ff $f6 $9 $3
 	m_WarpDest $ff $48 $0 $4
+	; BALLADE
+	m_WarpDest $9e $ff $9 $3 ; $4d : Songe, entrée de l'auberge par le bas
+	m_WarpDest $21 $ff $9 $3 ; $4e : Songe, entrée de la maison de Lila par le bas
+	m_WarpDest $21 $56 $0 $1 ; $4f : le rêve de Lila, à coté du Coffre à Jouets (en sortant du donjon)
 
 group3WarpDestTable:
 	m_WarpDest $0f $f4 $9 $3
@@ -269,7 +300,7 @@ group3WarpDestTable:
 	m_WarpDest $4e $52 $0 $4
 	m_WarpDest $4e $27 $0 $4
 	m_WarpDest $4f $ff $9 $3
-	m_WarpDest $5e $ff $9 $3
+	m_WarpDest $5e $65 $0 $1 ; BALLADE: la boutique de Port-Veille : Link arrive face à la sortie (ligne 6, colonne 5 : x $58), pas au milieu (entrer par le bas le mettait en x $50, à cheval)
 	m_WarpDest $5f $ff $9 $3
 	m_WarpDest $6e $ff $9 $3
 	m_WarpDest $6f $ff $9 $3
@@ -319,6 +350,21 @@ group3WarpDestTable:
 	m_WarpDest $fd $ff $9 $3
 	m_WarpDest $fe $ff $9 $3
 	m_WarpDest $ff $ff $9 $3
+	; BALLADE: Hameau-Grelot
+	m_WarpDest $20 $65 $0 $1 ; $43 : la boutique de Pépin, face à la sortie (ligne 6, colonne 5, comme Port-Veille)
+	m_WarpDest $21 $ff $9 $3 ; $44 : la maison de Lila, par le bas
+	m_WarpDest $22 $ff $9 $3 ; $45 : l'école des Bonnets, par le bas
+	; BALLADE: la Lagune des Serments
+	m_WarpDest $23 $ff $9 $3 ; $46 : la maison d'Héloïse et Gaspard, par le bas
+	m_WarpDest $24 $ff $9 $3 ; $47 : le club de plongée, par le bas
+	m_WarpDest $25 $ff $9 $3 ; $48 : la cabane du fossoyeur, par le bas
+	m_WarpDest $26 $ff $9 $3 ; $49 : le souvenir (la maison de Marine à Mabe), par le bas
+	; BALLADE: l'île du Grand Sommeil
+	m_WarpDest $27 $ff $9 $3 ; $4a : la maison du veilleur, par le bas
+	m_WarpDest $28 $ff $9 $3 ; $4b : la maison de la famille, par le bas
+	m_WarpDest $29 $ff $9 $3 ; $4c : la maison de la chanteuse, par le bas
+	; BALLADE: l'île de Marine
+	m_WarpDest $2a $ff $9 $3 ; $4d : la maison de Marine, par le bas
 
 group4WarpDestTable:
 	m_WarpDest $04 $ff $9 $3
@@ -399,6 +445,14 @@ group4WarpDestTable:
 	m_WarpDest $fb $5c $0 $4
 	m_WarpDest $fe $ff $9 $3
 	m_WarpDest $fd $52 $0 $4
+	; BALLADE: Mont-Braise
+	m_WarpDest $bb $97 $0 $4 ; $4e : la Forge Endormie, l'entrée (sous l'arche)
+	; BALLADE: le Nid des Vents
+	m_WarpDest $3c $97 $0 $4 ; $4f : la Spirale Céleste, l'entrée (sous l'arche)
+	; BALLADE: l'île du Grand Sommeil
+	m_WarpDest $55 $97 $0 $4 ; $50 : le Palais Givré, l'entrée (sous l'arche)
+	; BALLADE: l'île des Échos
+	m_WarpDest $d0 $97 $0 $4 ; $51 : le Terrier des Serpents, l'entrée
 
 group5WarpDestTable:
 	m_WarpDest $26 $ff $9 $3
@@ -510,6 +564,21 @@ group5WarpDestTable:
 	m_WarpDest $f7 $ff $9 $3
 	m_WarpDest $f9 $ff $9 $3
 	m_WarpDest $fb $17 $0 $4
+	; BALLADE: Hameau-Grelot
+	m_WarpDest $b0 $87 $0 $4 ; $6d : la grotte de la Boîte, au-dessus de l'escalier
+	m_WarpDest $b1 $87 $0 $4 ; $6e : la grotte des amoureux, au-dessus de l'escalier
+	m_WarpDest $44 $97 $0 $4 ; $6f : le Récif Murmurant, l'entrée (sous l'arche)
+	m_WarpDest $b2 $87 $0 $4 ; $70 : la mine abandonnée, au-dessus de l'escalier
+	m_WarpDest $aa $97 $0 $4 ; $71 : la Cathédrale des Échos, l'entrée (sous l'arche)
+	m_WarpDest $7b $37 $0 $4 ; $72 : le chœur, devant l'escalier (au retour du souvenir)
+	; BALLADE: la Tour Sans-Nuit
+	m_WarpDest $c0 $97 $0 $4 ; $73 : l'entrée (sous l'arche)
+	m_WarpDest $c2 $87 $0 $4 ; $74 : 2F, l'arrivée
+	m_WarpDest $c5 $87 $0 $4 ; $75 : 3F, l'arrivée
+	m_WarpDest $c8 $87 $0 $4 ; $76 : 4F, l'arrivée
+	m_WarpDest $cb $87 $0 $4 ; $77 : 5F, l'arrivée
+	m_WarpDest $c0 $27 $0 $4 ; $78 : 1F, l'entrée, en haut (l'escalier du sous-sol)
+	m_WarpDest $cc $87 $0 $4 ; $79 : 6F, l'Insomnis (puis Ganon, à l'ouest)
 
 group6WarpDestTable:
 	m_WarpDest $05 $02 $f $3

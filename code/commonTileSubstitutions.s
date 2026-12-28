@@ -197,12 +197,17 @@ replaceSwitchTiles:
 	;   b3: Position of tile to replace
 
 	@group4SwitchData:
+		.db $1c $01 $a0 $55 ; BALLADE: le pont de la douve du Phare
+		.db $1c $01 $a0 $56 ; BALLADE: le pont de la douve du Phare
+		.db $1c $01 $a0 $57 ; BALLADE: le pont de la douve du Phare
+		.db $1c $01 $a0 $58 ; BALLADE: le pont de la douve du Phare
+		.db $1c $01 $a0 $59 ; BALLADE: le pont de la douve du Phare
 		.db $2f $02 $0b $79
 		.db $2f $02 $5a $6c
 		.db $3b $20 $af $79
-		.db $4c $01 $0b $38
-		.db $4e $02 $0b $68
-		.db $53 $04 $0b $6a
+		;.db $4c $01 $0b $38 ; BALLADE: salle de la Spirale Céleste
+		;.db $4e $02 $0b $68 ; BALLADE: salle de la Spirale Céleste
+		;.db $53 $04 $0b $6a ; BALLADE: salle de la Spirale Céleste
 		.db $72 $01 $af $8d
 		.db $89 $04 $0b $62
 		.db $89 $04 $5d $67

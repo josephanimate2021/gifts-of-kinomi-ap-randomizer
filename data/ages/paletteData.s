@@ -100,14 +100,15 @@ paletteData4058:
 	m_RGB16 $13 $0a $00
 
 paletteData4098:
-	m_RGB16 $0e $08 $00
-	m_RGB16 $1f $07 $00
-	m_RGB16 $1f $15 $00
+	; BALLADE: la carte de nos îles (tools/make_minimap.py)
+	m_RGB16 $12 $15 $1d
+	m_RGB16 $0a $0c $11
+	m_RGB16 $08 $09 $0d
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $00 $10 $1e
-	m_RGB16 $19 $0f $00
-	m_RGB16 $0e $08 $00
+	m_RGB16 $14 $17 $1f
+	m_RGB16 $1f $1b $11
+	m_RGB16 $1f $1b $11
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $0f $0f $13
@@ -115,40 +116,41 @@ paletteData4098:
 	m_RGB16 $02 $02 $06
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $1f $15 $00
-	m_RGB16 $19 $0f $00
-	m_RGB16 $0e $08 $00
-	m_RGB16 $00 $00 $00
+	m_RGB16 $12 $14 $1c
+	m_RGB16 $11 $14 $1b
+	m_RGB16 $0f $11 $17
+	m_RGB16 $0b $0d $12
 
-	m_RGB16 $1f $1f $1f
-	m_RGB16 $00 $10 $1e
+	m_RGB16 $19 $1d $1f
+	m_RGB16 $14 $17 $1f
 	m_RGB16 $00 $03 $0f
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $1f $15 $00
-	m_RGB16 $00 $10 $1e
-	m_RGB16 $0e $08 $00
-	m_RGB16 $00 $00 $00
+	m_RGB16 $12 $15 $1c
+	m_RGB16 $0f $12 $19
+	m_RGB16 $0e $11 $17
+	m_RGB16 $0a $0c $10
 
-	m_RGB16 $1f $15 $00
-	m_RGB16 $04 $1a $00
-	m_RGB16 $0e $08 $00
-	m_RGB16 $00 $00 $00
+	m_RGB16 $14 $17 $1f
+	m_RGB16 $12 $14 $1c
+	m_RGB16 $10 $13 $19
+	m_RGB16 $0f $11 $17
 
-	m_RGB16 $1a $08 $1e
-	m_RGB16 $10 $08 $1f
-	m_RGB16 $04 $00 $12
-	m_RGB16 $00 $00 $00
+	m_RGB16 $16 $19 $1f
+	m_RGB16 $13 $17 $1f
+	m_RGB16 $13 $16 $1e
+	m_RGB16 $11 $14 $1b
 
 paletteData40d8:
-	m_RGB16 $0f $07 $08
-	m_RGB16 $1f $04 $00
-	m_RGB16 $1e $0f $0f
+	; BALLADE: la carte de nos îles (tools/make_minimap.py)
+	m_RGB16 $13 $0f $1b
+	m_RGB16 $0f $06 $03
+	m_RGB16 $0a $03 $01
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $0e $02 $1f
-	m_RGB16 $17 $0a $0a
-	m_RGB16 $0e $06 $07
+	m_RGB16 $11 $18 $1e
+	m_RGB16 $1f $1b $11
+	m_RGB16 $1f $1b $11
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $13 $0f $13
@@ -156,30 +158,30 @@ paletteData40d8:
 	m_RGB16 $06 $04 $07
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $1e $0f $0f
-	m_RGB16 $17 $0a $0a
-	m_RGB16 $0e $06 $07
-	m_RGB16 $00 $00 $00
+	m_RGB16 $1c $1b $02
+	m_RGB16 $11 $19 $0c
+	m_RGB16 $16 $14 $02
+	m_RGB16 $0f $0d $01
 
-	m_RGB16 $19 $17 $1c
-	m_RGB16 $0e $02 $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $11 $18 $1e
 	m_RGB16 $1f $04 $00
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $1e $0f $0f
-	m_RGB16 $0e $02 $1f
-	m_RGB16 $0e $06 $07
-	m_RGB16 $00 $00 $00
+	m_RGB16 $13 $11 $17
+	m_RGB16 $12 $0d $11
+	m_RGB16 $0f $09 $12
+	m_RGB16 $0c $05 $05
 
-	m_RGB16 $1e $0f $0f
-	m_RGB16 $0f $12 $00
-	m_RGB16 $0e $06 $07
-	m_RGB16 $00 $00 $00
+	m_RGB16 $14 $14 $1c
+	m_RGB16 $16 $0f $15
+	m_RGB16 $1a $0e $0b
+	m_RGB16 $16 $0c $0a
 
-	m_RGB16 $0e $0e $17
-	m_RGB16 $0f $16 $00
-	m_RGB16 $06 $0b $0b
-	m_RGB16 $00 $00 $00
+	m_RGB16 $15 $19 $1d
+	m_RGB16 $0c $19 $1d
+	m_RGB16 $14 $14 $18
+	m_RGB16 $11 $0f $17
 
 paletteData4118:
 	m_RGB16 $15 $11 $02
@@ -2201,7 +2203,7 @@ paletteData4d00:
 	m_RGB16 $0a $04 $14
 	m_RGB16 $00 $00 $00
 
-	m_RGB16 $0e $0b $01
+	m_RGB16 $14 $1a $1f ; BALLADE: le ciel du Nid des Vents (la brique f3, palette 7)
 	m_RGB16 $18 $0b $07
 	m_RGB16 $0e $05 $07
 	m_RGB16 $00 $00 $00
@@ -4247,3 +4249,727 @@ paletteData5960:
 	m_RGB16 $0a $0a $0a
 	m_RGB16 $00 $00 $00
 
+; BALLADE: film d'ouverture (voir tools/make_film.py)
+paletteDataFilmBg:
+	; 0 : bandes noires
+	m_RGB16 $00 $00 $00
+	m_RGB16 $00 $00 $00
+	m_RGB16 $00 $00 $00
+	m_RGB16 $00 $00 $00
+	; 1 : ciel à l'aube (haut -> horizon)
+	m_RGB16 $04 $0a $18
+	m_RGB16 $0a $12 $1c
+	m_RGB16 $12 $19 $1f
+	m_RGB16 $1f $1b $12
+	; 2 : mer
+	m_RGB16 $02 $06 $12
+	m_RGB16 $05 $0c $19
+	m_RGB16 $0c $17 $1d
+	m_RGB16 $1d $1f $1f
+
+paletteDataFilmSpr:
+	; 0 : Link
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $02 $15 $08
+	m_RGB16 $1f $1a $11
+	; 1 : Marine (mouette)
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $01 $05
+	m_RGB16 $1f $1a $11
+	; 2 : rondin
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $0a $05 $01
+	m_RGB16 $14 $0b $04
+	m_RGB16 $1c $15 $0a
+	; 3 : soleil
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1f $0f $01
+	m_RGB16 $1f $1b $05
+	m_RGB16 $1f $1f $15
+	; 4 : bulles, cœur, fleur d'hibiscus
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $01 $05
+	m_RGB16 $1f $1f $1f
+	; 5 : visage de Marine dans les nuages
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $0c $04 $06
+	m_RGB16 $1f $0b $04
+	m_RGB16 $1f $1a $12
+
+; BALLADE-SONGE-DEBUT (tools/make_songe.py)
+paletteDataSongeVillage: ; Songe : paletteData4a60 en bleuté
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0f $0d $10
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0f $0d $10
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $12 $14 $19
+	m_RGB16 $0e $0f $14
+	m_RGB16 $09 $09 $0f
+	m_RGB16 $04 $04 $07
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $0b $0b $17
+	m_RGB16 $08 $07 $11
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $13 $14 $16
+	m_RGB16 $0f $0d $14
+	m_RGB16 $09 $05 $0e
+	m_RGB16 $03 $05 $0a
+
+paletteDataSongePlage: ; Songe : paletteData4c40 en bleuté
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0f $0d $10
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0f $0d $10
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0b $0b $17
+	m_RGB16 $0f $0d $10
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $0b $0b $17
+	m_RGB16 $08 $07 $11
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0a $0a $0c
+	m_RGB16 $10 $0f $12
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+paletteDataSongeAuberge: ; Songe : paletteData5600 en bleuté
+	m_RGB16 $0d $10 $12
+	m_RGB16 $12 $12 $10
+	m_RGB16 $0a $09 $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $14 $16 $18
+	m_RGB16 $0d $0d $10
+	m_RGB16 $07 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $14 $17 $19
+	m_RGB16 $0d $0f $12
+	m_RGB16 $07 $0a $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $14 $17 $19
+	m_RGB16 $0c $10 $0f
+	m_RGB16 $05 $08 $09
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $17 $1b $1a
+	m_RGB16 $0c $0d $17
+	m_RGB16 $08 $08 $10
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $15 $1a $1f
+	m_RGB16 $0a $0f $15
+	m_RGB16 $06 $0a $10
+	m_RGB16 $01 $02 $06
+
+paletteDataSongeGrelot: ; Songe : paletteData4a30 en bleuté
+	m_RGB16 $15 $18 $15
+	m_RGB16 $0f $16 $12
+	m_RGB16 $08 $0e $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $10 $10 $10
+	m_RGB16 $0f $16 $12
+	m_RGB16 $08 $0e $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $15 $18 $15
+	m_RGB16 $10 $10 $10
+	m_RGB16 $0b $0b $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $13 $15 $1a
+	m_RGB16 $0d $11 $16
+	m_RGB16 $07 $0a $0f
+	m_RGB16 $04 $04 $07
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $09 $12 $1a
+	m_RGB16 $04 $0a $12
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $10 $15 $17
+	m_RGB16 $09 $0f $13
+	m_RGB16 $07 $07 $0f
+	m_RGB16 $03 $05 $0a
+
+paletteDataBraise: ; Réel : paletteData4dc0 aux couleurs du volcan
+	m_RGB16 $1d $0c $04
+	m_RGB16 $15 $09 $02
+	m_RGB16 $0d $03 $01
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $16 $08 $03
+	m_RGB16 $15 $09 $02
+	m_RGB16 $0d $03 $01
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $1d $0c $04
+	m_RGB16 $16 $08 $03
+	m_RGB16 $0d $03 $02
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $1f $1c $08
+	m_RGB16 $1f $10 $02
+	m_RGB16 $16 $04 $00
+	m_RGB16 $08 $00 $00
+
+	m_RGB16 $1f $1f $18
+	m_RGB16 $0e $09 $1c
+	m_RGB16 $0a $04 $14
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $15 $09 $02
+	m_RGB16 $18 $09 $03
+	m_RGB16 $0d $03 $02
+	m_RGB16 $00 $00 $00
+
+paletteDataSongeBraise: ; Songe : paletteData4dc0 en bleuté
+	m_RGB16 $18 $0d $09
+	m_RGB16 $11 $0a $07
+	m_RGB16 $0b $04 $05
+	m_RGB16 $00 $01 $03
+
+	m_RGB16 $12 $09 $08
+	m_RGB16 $11 $0a $07
+	m_RGB16 $0b $04 $05
+	m_RGB16 $00 $01 $03
+
+	m_RGB16 $18 $0d $09
+	m_RGB16 $12 $09 $08
+	m_RGB16 $0b $04 $06
+	m_RGB16 $00 $01 $03
+
+	m_RGB16 $0f $0f $12
+	m_RGB16 $0b $0b $0e
+	m_RGB16 $07 $07 $0a
+	m_RGB16 $02 $02 $05
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $0b $0b $17
+	m_RGB16 $08 $07 $11
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $11 $0a $07
+	m_RGB16 $14 $0a $08
+	m_RGB16 $0b $04 $06
+	m_RGB16 $00 $01 $03
+
+paletteDataSongeEchos: ; Songe : paletteData4a90 en bleuté
+	m_RGB16 $14 $10 $0d
+	m_RGB16 $10 $0d $0a
+	m_RGB16 $0a $08 $07
+	m_RGB16 $03 $02 $01
+
+	m_RGB16 $11 $0c $0a
+	m_RGB16 $10 $0d $0a
+	m_RGB16 $0a $08 $07
+	m_RGB16 $03 $02 $01
+
+	m_RGB16 $14 $10 $0d
+	m_RGB16 $11 $0c $0a
+	m_RGB16 $09 $06 $05
+	m_RGB16 $03 $02 $01
+
+	m_RGB16 $10 $0d $0b
+	m_RGB16 $0d $0a $09
+	m_RGB16 $09 $07 $06
+	m_RGB16 $03 $02 $01
+
+	m_RGB16 $13 $0e $0d
+	m_RGB16 $0e $09 $09
+	m_RGB16 $09 $05 $06
+	m_RGB16 $03 $02 $01
+
+	m_RGB16 $14 $10 $0d
+	m_RGB16 $0f $0a $0a
+	m_RGB16 $07 $04 $05
+	m_RGB16 $03 $02 $01
+
+paletteDataSongeNid: ; Songe : paletteData4d00 en bleuté
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0f $0d $10
+	m_RGB16 $0d $0f $0f
+	m_RGB16 $09 $08 $0a
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $12 $11 $14
+	m_RGB16 $0f $0d $10
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $13 $15 $1a
+	m_RGB16 $0e $11 $17
+	m_RGB16 $09 $0a $0f
+	m_RGB16 $04 $04 $07
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $0b $0b $17
+	m_RGB16 $08 $07 $11
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $11 $17 $1e
+	m_RGB16 $0f $0d $10
+	m_RGB16 $09 $08 $0d
+	m_RGB16 $01 $02 $06
+
+paletteDataSpirale: ; Songe : paletteData5090 en bleuté
+	m_RGB16 $0d $10 $10
+	m_RGB16 $12 $15 $1b
+	m_RGB16 $0a $0b $10
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $10 $12 $16
+	m_RGB16 $0b $0d $12
+	m_RGB16 $08 $08 $0d
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0d $10 $10
+	m_RGB16 $08 $0a $0b
+	m_RGB16 $06 $08 $09
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $17 $1b $1a
+	m_RGB16 $15 $16 $15
+	m_RGB16 $0c $0b $0e
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $17 $1b $1a
+	m_RGB16 $07 $0e $18
+	m_RGB16 $04 $08 $0f
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $17 $1b $1a
+	m_RGB16 $10 $07 $0d
+	m_RGB16 $07 $04 $08
+	m_RGB16 $01 $02 $06
+
+paletteDataGivre: ; Songe : paletteData4a60 en bleuté
+	m_RGB16 $1a $19 $1c
+	m_RGB16 $14 $15 $16
+	m_RGB16 $0c $0c $0f
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $14 $14 $16
+	m_RGB16 $14 $15 $16
+	m_RGB16 $0c $0c $0f
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1a $19 $1c
+	m_RGB16 $14 $14 $16
+	m_RGB16 $0c $0c $10
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1c $1e
+	m_RGB16 $15 $16 $19
+	m_RGB16 $0e $0e $12
+	m_RGB16 $05 $05 $0a
+
+	m_RGB16 $1c $1e $1e
+	m_RGB16 $11 $11 $17
+	m_RGB16 $0b $0b $11
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1c $1d
+	m_RGB16 $15 $14 $18
+	m_RGB16 $0b $09 $0f
+	m_RGB16 $06 $07 $0c
+
+paletteDataSongeGivre: ; Songe : paletteData4a60 en bleuté
+	m_RGB16 $14 $17 $1e
+	m_RGB16 $10 $13 $19
+	m_RGB16 $0a $0c $12
+	m_RGB16 $03 $05 $0a
+
+	m_RGB16 $10 $13 $19
+	m_RGB16 $10 $13 $19
+	m_RGB16 $0a $0c $12
+	m_RGB16 $03 $05 $0a
+
+	m_RGB16 $14 $17 $1e
+	m_RGB16 $10 $13 $19
+	m_RGB16 $0a $0c $12
+	m_RGB16 $03 $05 $0a
+
+	m_RGB16 $15 $1a $1f
+	m_RGB16 $11 $14 $1b
+	m_RGB16 $0b $0e $14
+	m_RGB16 $05 $06 $0c
+
+	m_RGB16 $16 $1b $1f
+	m_RGB16 $0e $11 $18
+	m_RGB16 $09 $0b $12
+	m_RGB16 $03 $05 $0a
+
+	m_RGB16 $15 $19 $1e
+	m_RGB16 $10 $13 $1a
+	m_RGB16 $09 $0a $11
+	m_RGB16 $06 $08 $0e
+
+paletteDataPalais: ; Songe : paletteData50c0 en bleuté
+	m_RGB16 $1c $1d $1c
+	m_RGB16 $19 $1a $1d
+	m_RGB16 $0d $0e $13
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $17 $17 $19
+	m_RGB16 $0f $0f $12
+	m_RGB16 $06 $05 $0a
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1d $1c
+	m_RGB16 $14 $14 $16
+	m_RGB16 $0d $0d $11
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1e $1d
+	m_RGB16 $17 $1a $1b
+	m_RGB16 $0b $0c $0f
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1e $1d
+	m_RGB16 $13 $12 $14
+	m_RGB16 $08 $07 $0b
+	m_RGB16 $02 $03 $08
+
+	m_RGB16 $1c $1d $1c
+	m_RGB16 $02 $03 $08
+	m_RGB16 $11 $14 $16
+	m_RGB16 $1c $1d $1d
+
+paletteDataSongeTour: ; Songe : paletteData4ac0 en bleuté
+	m_RGB16 $15 $18 $15
+	m_RGB16 $0f $16 $12
+	m_RGB16 $08 $0e $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $10 $10 $10
+	m_RGB16 $0f $16 $12
+	m_RGB16 $08 $0e $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $15 $18 $15
+	m_RGB16 $10 $10 $10
+	m_RGB16 $0b $0b $0c
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $13 $15 $1a
+	m_RGB16 $0d $11 $16
+	m_RGB16 $07 $0a $0f
+	m_RGB16 $04 $04 $07
+
+	m_RGB16 $17 $1c $1d
+	m_RGB16 $09 $12 $1a
+	m_RGB16 $04 $0a $12
+	m_RGB16 $01 $02 $06
+
+	m_RGB16 $0d $11 $16
+	m_RGB16 $07 $0a $0f
+	m_RGB16 $06 $08 $0d
+	m_RGB16 $04 $04 $07
+
+paletteDataTour: ; Songe : paletteData50f0 en bleuté
+	m_RGB16 $0e $0a $13
+	m_RGB16 $13 $0e $18
+	m_RGB16 $0a $07 $0d
+	m_RGB16 $01 $01 $03
+
+	m_RGB16 $0f $0b $14
+	m_RGB16 $0b $08 $0e
+	m_RGB16 $06 $05 $0a
+	m_RGB16 $01 $01 $03
+
+	m_RGB16 $0e $0a $13
+	m_RGB16 $09 $06 $0c
+	m_RGB16 $05 $03 $07
+	m_RGB16 $01 $01 $03
+
+	m_RGB16 $18 $12 $1d
+	m_RGB16 $15 $0f $18
+	m_RGB16 $0b $07 $0d
+	m_RGB16 $01 $01 $03
+
+	m_RGB16 $18 $12 $1d
+	m_RGB16 $0a $09 $13
+	m_RGB16 $05 $05 $0b
+	m_RGB16 $01 $01 $03
+
+	m_RGB16 $18 $12 $1d
+	m_RGB16 $0c $05 $0d
+	m_RGB16 $05 $03 $07
+	m_RGB16 $01 $01 $03
+
+; BALLADE-SONGE-FIN
+
+; BALLADE-TITRE-DEBUT (tools/make_title.py)
+paletteDataTitle: ; écran titre de Gulls of Life
+	; ciel de la nuit, texte
+	m_RGB16 $02 $03 $09
+	m_RGB16 $05 $07 $10
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $10 $12 $19
+	; logo rose corail, contour prune
+	m_RGB16 $07 $0b $15
+	m_RGB16 $0a $03 $07
+	m_RGB16 $1e $0d $12
+	m_RGB16 $1f $1b $1d
+	; Marine en mouette
+	m_RGB16 $07 $0b $15
+	m_RGB16 $04 $03 $04
+	m_RGB16 $1b $05 $05
+	m_RGB16 $1f $1e $1b
+	; aube
+	m_RGB16 $1e $15 $0f
+	m_RGB16 $1d $0e $05
+	m_RGB16 $1f $1b $09
+	m_RGB16 $1f $1f $1a
+	; soleil levant
+	m_RGB16 $1e $15 $0f
+	m_RGB16 $1d $0e $05
+	m_RGB16 $1f $1b $09
+	m_RGB16 $1f $1f $1a
+	; mer
+	m_RGB16 $03 $07 $12
+	m_RGB16 $06 $0e $1a
+	m_RGB16 $0e $18 $1e
+	m_RGB16 $1f $1f $1f
+paletteDataTitleSpr: ; écran titre : sprites
+	; « PRESS START » (comme Ages, paletteData4058)
+	m_RGB16 $0c $12 $1f
+	m_RGB16 $00 $06 $0a
+	m_RGB16 $03 $10 $12
+	m_RGB16 $0a $18 $1c
+	; Marine en mouette
+	m_RGB16 $00 $00 $00
+	m_RGB16 $04 $03 $04
+	m_RGB16 $1b $05 $05
+	m_RGB16 $1f $1e $1b
+	; cœur
+	m_RGB16 $00 $00 $00
+	m_RGB16 $08 $01 $03
+	m_RGB16 $1d $05 $09
+	m_RGB16 $1f $1f $1f
+; BALLADE-TITRE-FIN
+
+; BALLADE: l'Ombre de Marine (PALH_OMBRE)
+paletteDataOmbre: ; (une ombre gris-noir : elle était violette)
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $10 $10 $12
+	m_RGB16 $05 $05 $07
+	m_RGB16 $00 $00 $00
+
+; BALLADE: Givrolin (PALH_GIVROLIN)
+paletteDataFantome: ; les fantômes du 4F de la Tour : blanc bleuté, contour bleu nuit
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1c $1f $1f
+	m_RGB16 $10 $16 $1f
+	m_RGB16 $04 $06 $10
+
+paletteDataPhoto: ; les photos de Cocolint : le sépia de l'album de LADX
+	m_RGB16 $1f $1b $16
+	m_RGB16 $14 $10 $0b
+	m_RGB16 $0e $0a $06
+	m_RGB16 $09 $05 $02
+
+paletteDataLabyrinthe: ; le Labyrinthe des Lynels : murs, rubis, gemme, gemme qui brille, porte, murs
+	m_RGB16 $00 $00 $00
+	m_RGB16 $03 $04 $14
+	m_RGB16 $08 $0c $1f
+	m_RGB16 $14 $18 $1f
+
+	m_RGB16 $00 $00 $00
+	m_RGB16 $02 $0a $02
+	m_RGB16 $06 $18 $04
+	m_RGB16 $16 $1f $10
+
+	m_RGB16 $00 $00 $00
+	m_RGB16 $0c $00 $02
+	m_RGB16 $1c $04 $06
+	m_RGB16 $1f $16 $14
+
+	m_RGB16 $00 $00 $00
+	m_RGB16 $16 $08 $0c
+	m_RGB16 $1f $14 $16
+	m_RGB16 $1f $1f $1f
+
+	m_RGB16 $00 $00 $00
+	m_RGB16 $10 $08 $10
+	m_RGB16 $1f $10 $18
+	m_RGB16 $1f $18 $1c
+
+	m_RGB16 $00 $00 $00
+	m_RGB16 $03 $04 $14
+	m_RGB16 $08 $0c $1f
+	m_RGB16 $14 $18 $1f
+
+paletteDataZelda: ; Zelda : contour noir, blonde (or), la peau et la robe claires
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $19 $04
+	m_RGB16 $1f $1a $14
+
+; BALLADE: la machine du Terrier, en grand (tools/make_rex.py) : le corps (BG 5) et les yeux (BG 1),
+; éteints quand elle est arrêtée, tout blanc quand elle est touchée
+paletteDataRexBody:
+	m_RGB16 $00 $00 $00
+	m_RGB16 $07 $04 $0c
+	m_RGB16 $0e $0b $16
+	m_RGB16 $17 $15 $1e
+paletteDataRexEyes:
+	m_RGB16 $00 $00 $00
+	m_RGB16 $07 $04 $0c
+	m_RGB16 $0e $0b $16
+	m_RGB16 $1f $1c $06
+paletteDataRexEyesOff:
+	m_RGB16 $00 $00 $00
+	m_RGB16 $07 $04 $0c
+	m_RGB16 $0e $0b $16
+	m_RGB16 $07 $04 $0c
+paletteDataRexHit:
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1f $1f $1f
+
+; BALLADE: la salle secrète (5:ef, tools/make_foule.py) : les palettes 2 à 4 du décor $2b, puis la foule :
+; le tapis, le noir, le bleu, le rouge ou l'orange, la crème
+paletteDataFoule: ; la veillée sur la plage (5:ef), les palettes 2 à 7 (tools/make_foule.py les vérifie)
+	; 2
+	m_RGB16 $09 $05 $11
+	m_RGB16 $19 $09 $0e
+	m_RGB16 $1f $10 $06
+	m_RGB16 $04 $02 $06
+	; 3
+	m_RGB16 $1f $10 $06
+	m_RGB16 $1f $19 $09
+	m_RGB16 $1f $1f $16
+	m_RGB16 $04 $02 $06
+	; 4
+	m_RGB16 $18 $10 $0d
+	m_RGB16 $13 $0c $0b
+	m_RGB16 $12 $0a $05
+	m_RGB16 $04 $02 $06
+	; 5
+	m_RGB16 $18 $10 $0d
+	m_RGB16 $00 $00 $00
+	m_RGB16 $03 $10 $1f
+	m_RGB16 $1f $1a $11
+	; 6
+	m_RGB16 $18 $10 $0d
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $01 $05
+	m_RGB16 $1f $1a $11
+	; 7
+	m_RGB16 $18 $10 $0d
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $0e $01
+	m_RGB16 $1f $1a $11
+
+paletteDataPassTree: ; l'Arbre-Passage : le vert des sprites (la palette 0), mais à lui (l'Anneau Caméléon
+	; recolore la palette 0 : la tunique de Link ; l'arbre devenait rose)
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $02 $15 $08
+	m_RGB16 $1f $1a $11
+
+paletteDataVolley: ; l'écran du volley (3:2c), les palettes 2 à 7 (tools/make_terrain_volley.py les vérifie)
+	; 2
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $08 $17 $06
+	m_RGB16 $01 $0c $05
+	; 3
+	m_RGB16 $1f $1b $11
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1a $14 $0b
+	m_RGB16 $05 $03 $04
+	; 4
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $08 $17 $06
+	m_RGB16 $01 $0c $05
+	m_RGB16 $0f $08 $03
+	; 5
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $03 $0b $19
+	m_RGB16 $0b $15 $1f
+	m_RGB16 $0f $08 $03
+	; 6
+	m_RGB16 $03 $0b $19
+	m_RGB16 $0b $15 $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $0f $08 $03
+	; 7
+	m_RGB16 $1f $1b $11
+	m_RGB16 $0f $08 $03
+	m_RGB16 $1a $14 $0b
+	m_RGB16 $1f $1f $1f
+
+paletteDataVolleyBall: ; le ballon de volley : bleu, rouge, blanc
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $02 $07 $18
+	m_RGB16 $1f $02 $04
+	m_RGB16 $1f $1f $1f
+
+paletteDataTarkin: ; Tarkin, les couleurs de Tarin dans Link's Awakening DX (PAL2 : noir, rouge, peau)
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $01 $05
+	m_RGB16 $1f $17 $11
+
+paletteDataTerrier: ; la machine possédée : noir, gris acier, la lueur cyan du fantôme
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $0e $0f $11
+	m_RGB16 $12 $1e $1f
+
+paletteDataLabyrintheSpr: ; les Lynels qui ont peur (bleu nuit, traits pâles) ; le Lynel rose
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1f $1a $1a
+	m_RGB16 $04 $06 $1c
+	m_RGB16 $10 $14 $1f
+
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $0c $16
+	m_RGB16 $1f $1a $11
+
+paletteDataGivrolin:
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $17 $1c $1f
+	m_RGB16 $09 $10 $19
+	m_RGB16 $02 $03 $09

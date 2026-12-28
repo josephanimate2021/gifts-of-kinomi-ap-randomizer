@@ -1104,6 +1104,7 @@ loadPaletteHeader:
 	pop hl
 	jr c,---
 
+	call balladeTunicPalette ; BALLADE: l'Anneau Caméléon (la WRAM 2 active)
 	pop bc
 	ld a,b
 	setrombank
@@ -1302,6 +1303,7 @@ loadGfxHeader:
 	push bc
 	ld a,:bank1Moveable.gfxHeaderTable
 	setrombank
+	call balladeLangGfxHeader ; BALLADE
 	ld a,e
 	ld hl,bank1Moveable.gfxHeaderTable
 	rst_addDoubleIndex
@@ -1344,6 +1346,26 @@ loadGfxHeader:
 	setrombank
 	ld a,c
 	ld ($ff00+R_SVBK),a
+	ret
+
+;;
+; BALLADE: menus en français. Si wActiveLanguage = 1, remplace le header e par sa variante
+; française (data/ages/gfxHeaders.s, balladeLangGfxHeaders ; la banque est déjà chargée).
+;
+; @param[in,out]	e	Index du gfx header
+balladeLangGfxHeader:
+	ld a,(wActiveLanguage)
+	dec a
+	ret nz
+	ld hl,bank1Moveable.balladeLangGfxHeaders
+-
+	ldi a,(hl)
+	or a
+	ret z
+	cp e
+	ldi a,(hl)
+	jr nz,-
+	ld e,a
 	ret
 
 ;;
@@ -2001,7 +2023,12 @@ vblankInterrupt:
 
 	; increment wVBlankChecker
 	inc (hl)
-	jr nz,++
+	jr z,+
+
+	; BALLADE: pas de file de copies cette fois (voir plus bas)
+	call balladeHudBasVblank
+	jr ++
++
 
 ; The following code will only run when the main loop is explicitly waiting for vblank.
 
@@ -2034,6 +2061,13 @@ vblankInterrupt:
 	ldh a,(<hVBlankFunctionQueueTail)
 	or a
 	call nz,runVBlankFunctions
+
+	; BALLADE: la barre d'état en bas (option), après la file de copies, qui peut remplir toute la
+	; vblank (équiper un objet : 1600 octets) : placée avant, elle retardait la dernière copie d'une
+	; ligne, qui débordait sur l'image : des traits et des cases noires partout jusqu'à la fermeture
+	; du menu, sur une vraie console, dans BGB et SameBoy, pas dans PyBoy
+	; (tools/test_bgb.py). Cause et remède trouvés par 999sian (oracles-disasm, PR 1).
+	call balladeHudBasVblank
 
 	call updateDirtyPalettes
 
@@ -2298,6 +2332,10 @@ updateDirtyPalettes:
 
 ;;
 lcdInterrupt:
+	; BALLADE: la barre d'état en bas (option)
+	ld a,(wBalladeHudBas)
+	or a
+	jp nz,balladeHudBasLcd
 	ldh a,(<hLcdInterruptBehaviour)
 	cp $02
 	jr nc,@behaviour2OrHigher
@@ -2728,6 +2766,7 @@ addSpritesToOam:
 ; @param	bc	Sprite offset
 ; @param	hl	OAM data
 addSpritesToOam_withOffset:
+	call balladeHudMenuSpriteY ; BALLADE
 	ldh a,(<hOamTail)
 	cp $a0
 	ret nc
@@ -3270,8 +3309,7 @@ _drawObjectTerrainEffects:
 _getObjectPositionOnScreen:
 	ldh a,(<hCameraX)
 	ld c,a
-	ldh a,(<hCameraY)
-	ld b,a
+	call balladeHudCameraY ; BALLADE (ldh a,(<hCameraY) / ld b,a)
 
 	; Object.yh
 	ldi a,(hl)
@@ -3322,8 +3360,7 @@ _getObjectPositionOnScreen:
 _label_00_152:
 	ldh a,(<hCameraX)
 	ld c,a
-	ldh a,(<hCameraY)
-	ld b,a
+	call balladeHudCameraY ; BALLADE (ldh a,(<hCameraY) / ld b,a)
 	ldi a,(hl)
 	sub b
 	add $10
@@ -3359,8 +3396,7 @@ _getObjectPositionOnScreen_duringScreenTransition:
 
 	; Read Object.yh
 	ld d,$00
-	ldi a,(hl)
-	add $10
+	call balladeHudLdiY ; BALLADE (ldi a,(hl) / add $10)
 	ld c,a
 	ld a,d
 	adc a
@@ -13895,6 +13931,244 @@ getSomariaBlockIndex:
 .endif
 
 
+
+;;
+; BALLADE: la barre d'état en bas de l'écran (option BALLADE_OPT_HUD_BAS), comme dans Link's
+; Awakening. L'essentiel est dans code/ages/balladeHudBas.s ; la banque 0 garde les points
+; d'accroche, l'ondulation rapide (une interruption par ligne) et les petites routines.
+;
+; Appelé par vblankInterrupt (garde hl et bc).
+balladeHudBasVblank:
+	ld a,:balladeHudBas.vblankBody
+	ld ($2222),a
+	call balladeHudBas.vblankBody
+
+;;
+; BALLADE: revient à la banque en cours, comme la fin de vblankInterrupt
+balladeHudRestoreBank:
+	push hl
+	ld hl,hFFB7
+	ldh a,(<hRomBank)
+	bit 0,(hl)
+	jr z,+
+	ldh a,(<hSoundDataBaseBank2)
++
+	ld ($2222),a
+	pop hl
+	ret
+
+;;
+; BALLADE: l'interruption d'affichage avec la barre en bas (voir balladeHudBas.s)
+balladeHudBasLcd:
+	push bc
+	ld a,($ff00+R_LY)
+	inc a
+	ld b,a
+	ld a,(wBalladeHudPhase)
+	cp BALLADE_HUD_PHASE_WAVE
+	jr nz,@wait
+
+	; Ondulation : SCX de la ligne b-1 (qui était la ligne b+$0f), puis la ligne suivante
+	ld a,b
+	cp $7f
+	ld a,BALLADE_HUD_PHASE_WAVE
+	jr nc,@far
+	ld a,b
+	add $0f
+	ld l,a
+	ld h,>wBigBuffer
+	ld a,(hl)
+	ld ($ff00+R_SCX),a
+	ld a,b
+	ld ($ff00+R_LYC),a
+	jp _lcdInterruptEnd
+
+@wait:
+	; Attendre la hblank, comme lcdInterrupt
+	ld c,a
+-
+	ld a,($ff00+R_STAT)
+	and $03
+	jr nz,-
+	ld a,c
+@far:
+	ld c,a
+	ld a,:balladeHudBas.runPhase
+	ld ($2222),a
+	ld a,c
+	call balladeHudBas.runPhase
+	call balladeHudRestoreBank
+	jp _lcdInterruptEnd
+
+;;
+; BALLADE: les sprites des menus (addSpritesToOam) 16 pixels plus haut dans l'inventaire avec la
+; barre en bas
+; @param	b	Décalage vertical, corrigé
+balladeHudMenuSpriteY:
+	ld a,(wBalladeHudBas)
+	cp $02
+	ret nz
+	ld a,b
+	sub $10
+	ld b,a
+	ret
+
+;;
+; BALLADE: la position verticale de la caméra pour placer les objets à l'écran ; 16 pixels plus
+; bas avec la barre en bas
+; @param[out]	b	Position verticale de la caméra
+balladeHudCameraY:
+	ld a,(wBalladeHudBas)
+	or a
+	ldh a,(<hCameraY)
+	jr z,+
+	add $10
++
+	ld b,a
+	ret
+
+;;
+; BALLADE: la position verticale d'un objet (ldi depuis hl), plus la hauteur de la barre si elle
+; est en haut
+; @param[out]	cflag	Retenue de l'addition
+balladeHudLdiY:
+	ld a,(wBalladeHudBas)
+	or a
+	ld c,$10
+	jr z,+
+	ld c,$00
++
+	ldi a,(hl)
+	add c
+	ret
+
+;;
+; BALLADE: position verticale des icônes A/B (wOam 0-3) sur la barre (updateStatusBar_body)
+; @param[out]	b	$10 en haut, $90 en bas
+balladeHudItemsY:
+	push af
+	ld b,$10
+	ld a,(wBalladeHudBas)
+	or a
+	jr z,+
+	ld b,$90
++
+	pop af
+	ret
+
+;;
+; BALLADE: descend les icônes A/B (wOam 0-3, écrites en haut) sur la barre du bas s'il le faut
+balladeHudFixItemsY:
+	ld a,(wBalladeHudBas)
+	or a
+	ret z
+	ld hl,wOam
+	ld de,$0004
+	ld b,e
+-
+	ld (hl),$90
+	add hl,de
+	dec b
+	jr nz,-
+	ret
+
+
 .include "code/debug.s"
+
+;;
+; BALLADE: un de nos anneaux en récompense, s'il n'est pas déjà eu. Il n'apparaît sur Link que
+; quand la voie est libre (balladeFin.ringGiver : plus de texte, plus d'autre objet en train d'être
+; ramassé) ; Link le brandit, son texte
+; (chez Tic et Tac, il brandissait le quart de cœur donné en même temps)
+;
+; @param	a	L'anneau
+; @param	bc	Son objet (TREASURE_OBJECT_RING_29-2d)
+; @param[out]	zflag	Set si l'anneau est donné
+balladeRingReward:
+	push bc
+	ld hl,wRingsObtained
+	call checkFlag
+	pop bc
+	jr z,+
+	or $ff
+	ret
++
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_BALLADE_CREUSE
+	inc l
+	ld (hl),$26
+	ld l,Interaction.var30
+	ld (hl),b
+	inc l
+	ld (hl),c
+	xor a
+	ret
+
+;;
+; BALLADE: l'Anneau Caméléon porté : la tunique de Link (couleur 2 de la palette 0 des sprites) prend
+; la couleur réglée dans le menu (wBalladeTunicRGB). À appeler avec la banque 2 de la WRAM active
+; (fin de loadPaletteHeader ; en sortant du menu, code/bank2.s).
+balladeTunicPalette:
+	push af
+	push bc
+	push hl
+	ld a,(wActiveRing)
+	cp BALLADE_CAMELEON_RING
+	jr nz,+
+	call balladeTunicColor
+	ld hl,w2TilesetSprPalettes+4
+	ld (hl),c
+	inc l
+	ld (hl),b
+	ldh a,(<hDirtySprPalettes)
+	or $01
+	ldh (<hDirtySprPalettes),a
++
+	pop hl
+	pop bc
+	pop af
+	ret
+
+;;
+; BALLADE: la couleur de la tunique en RGB16 (wBalladeTunicRGB ; le vert d'origine si elle n'est pas
+; encore choisie)
+;
+; @param[out]	bc	La couleur
+balladeTunicColor:
+	push de
+	push hl
+	ld hl,wBalladeTunicRGB
+	ld a,(hl)
+	cp $20
+	jr c,+
+	ld bc,BALLADE_TUNIC_GREEN
+	jr ++
++
+	ld c,a
+	inc hl
+	ld a,(hl)
+	ld e,a
+	and $07
+	swap a
+	add a
+	or c
+	ld c,a
+	ld a,e
+	srl a
+	srl a
+	srl a
+	ld b,a
+	inc hl
+	ld a,(hl)
+	add a
+	add a
+	or b
+	ld b,a
+++
+	pop hl
+	pop de
+	ret
+
 
 .ENDS

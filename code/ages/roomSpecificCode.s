@@ -36,13 +36,13 @@ roomSpecificCodeGroupTable:
 
 roomSpecificCodeGroup0Table:
 	.db $93 $00
-	.db $38 $06
-	.db $39 $08
-	.db $3a $09
+	;.db $38 $06 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $39 $08 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $3a $09 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $00
 roomSpecificCodeGroup1Table:
 	.db $81 $03
-	.db $38 $06
+	;.db $38 $06 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $97 $07
 	.db $0e $0a
 	.db $00
@@ -53,12 +53,12 @@ roomSpecificCodeGroup3Table:
 	.db $0f $0b
 	.db $00
 roomSpecificCodeGroup4Table:
-	.db $60 $01
-	.db $52 $02
+	;.db $60 $01 ; BALLADE: salle à nous (tools/check_ages.py)
+	;.db $52 $02 ; BALLADE: salle à nous (tools/check_ages.py)
 	.db $e6 $0c
 	.db $00
 roomSpecificCodeGroup5Table:
-	.db $d2 $04
+	;.db $d2 $04 ; BALLADE: salle à nous (tools/check_ages.py)
 roomSpecificCodeGroup6Table:
 roomSpecificCodeGroup7Table:
 	.db $00

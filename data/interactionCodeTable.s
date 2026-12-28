@@ -231,6 +231,13 @@ interactionCodeTable: ; $3b8b
 	.dw                        interactionDelete ; 0xe4
 	.dw    commonInteractions8.interactionCodee5 ; 0xe5
 	.dw agesInteractionsBank10.interactionCodee6 ; 0xe6
+	.dw agesInteractionsBank10.interactionCodee7 ; 0xe7 BALLADE: INTERAC_MARINE
+	.dw agesInteractionsBank10.interactionCodee8 ; 0xe8 BALLADE: INTERAC_BALLADE_NPC
+	.dw agesInteractionsBank10.interactionCodee9 ; 0xe9 BALLADE: INTERAC_BALLADE_DREAM_FX
+	.dw agesInteractionsBank10.interactionCodeea ; 0xea BALLADE: INTERAC_BALLADE_RHYTHM
+	.dw agesInteractionsBank10.interactionCodeeb ; 0xeb BALLADE: INTERAC_BALLADE_CREUSE
+	.dw agesInteractionsBank10.interactionCodeec ; 0xec BALLADE: INTERAC_BALLADE_DEBUG
+	.dw agesInteractionsBank10.interactionCodeed ; 0xed BALLADE: INTERAC_BALLADE_OBJECT
 
 .else; ROM_SEASONS
 

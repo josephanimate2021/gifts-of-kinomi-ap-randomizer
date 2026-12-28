@@ -31,27 +31,35 @@ dungeonDataTable:
 dungeonData00:
 	m_DungeonData >wGroup4RoomFlags, $04, dungeon00Layout, $01, $03, $00, $01, $00
 dungeonData01:
-	m_DungeonData >wGroup4RoomFlags, $24, dungeon01Layout, $01, $03, $03, $00, $00
+	; BALLADE: le Phare Éteint, sur un seul étage (tout en hauteur)
+	m_DungeonData >wGroup4RoomFlags, $24, dungeon01LayoutPhare, $01, $03, $01, $00, $00
 dungeonData02:
-	m_DungeonData >wGroup4RoomFlags, $46, dungeon02Layout, $02, $02, $01, $00, $00
+	; BALLADE: le Coffre à Jouets (dans le rêve de Lila), sur un seul étage
+	m_DungeonData >wGroup4RoomFlags, $39, dungeon02LayoutCoffre, $01, $03, $01, $00, $00
 dungeonData03:
-	m_DungeonData >wGroup4RoomFlags, $66, dungeon03Layout, $02, $02, $00, $00, $00
+	; BALLADE: le Récif Murmurant, sous la Lagune des Serments (B1 sous l'eau, 1F au sec)
+	m_DungeonData >wGroup5RoomFlags, $44, dungeon03LayoutRecif, $02, $02, $03, $00, $00
 dungeonData04:
-	m_DungeonData >wGroup4RoomFlags, $91, dungeon04Layout, $02, $02, $07, $00, $00
+	; BALLADE: la Forge Endormie, dans le cratère de Mont-Braise (un seul étage)
+	m_DungeonData >wGroup4RoomFlags, $bb, dungeon04LayoutForge, $01, $03, $01, $00, $00
 dungeonData05:
-	m_DungeonData >wGroup4RoomFlags, $bb, dungeon05Layout, $02, $02, $01, $00, $00
+	; BALLADE: la Cathédrale des Échos, au sommet de l'île des Échos (un seul étage, en croix)
+	m_DungeonData >wGroup5RoomFlags, $aa, dungeon05LayoutCathedrale, $01, $03, $01, $00, $00
 dungeonData06:
-	m_DungeonData >wGroup5RoomFlags, $26, dungeon06Layout, $01, $03, $07, $00, $00
+	; BALLADE: la Spirale Céleste, dans le Nid des Vents (un seul étage, en spirale)
+	m_DungeonData >wGroup4RoomFlags, $3c, dungeon06LayoutSpirale, $01, $03, $01, $00, $00
 dungeonData07:
-	m_DungeonData >wGroup5RoomFlags, $56, dungeon07Layout, $03, $03, $00, $00, $00
+	m_DungeonData >wGroup4RoomFlags, $55, dungeon07LayoutPalais, $01, $03, $01, $00, $00 ; BALLADE: le Palais Givré
 dungeonData08:
-	m_DungeonData >wGroup5RoomFlags, $aa, dungeon08Layout, $04, $00, $00, $00, $00
+	m_DungeonData >wGroup5RoomFlags, $c0, dungeon08LayoutTour, $07, $02, $7f, $00, $00 ; BALLADE: la Tour Sans-Nuit (B1-6F)
 dungeonData09:
-	m_DungeonData >wGroup4RoomFlags, $01, dungeon09Layout, $01, $03, $00, $00, $00
+	; BALLADE: la Fosse de Bulle (la plongée, vue de côté), sept salles l'une sous l'autre (1 m à 7 m)
+	m_DungeonData >wGroup5RoomFlags, $d0, dungeon09Layout, $01, $03, $00, $00, $00
 dungeonData0a:
 	m_DungeonData >wGroup5RoomFlags, $f4, dungeon0aLayout, $01, $03, $00, $00, $00
 dungeonData0b:
-	m_DungeonData >wGroup4RoomFlags, $ce, dungeon0bLayout, $02, $02, $00, $00, $00
+	; BALLADE: le Terrier des Serpents (story/salles/terrier.txt), un seul étage, en serpent
+	m_DungeonData >wGroup4RoomFlags, $d0, dungeon0bLayout, $01, $03, $01, $00, $00
 dungeonData0c:
 	m_DungeonData >wGroup5RoomFlags, $44, dungeon0cLayout, $02, $02, $00, $00, $00
 dungeonData0d:

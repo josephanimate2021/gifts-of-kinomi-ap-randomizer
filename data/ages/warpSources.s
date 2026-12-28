@@ -51,63 +51,66 @@ warpSourcesTable:
 	.dw group7WarpSources
 
 group0WarpSources:
-	m_StandardWarp $4 $38 $06 $0 $3
-	m_StandardWarp $8 $38 $06 $0 $3
-	m_StandardWarp $1 $48 $07 $0 $3
-	m_StandardWarp $2 $48 $07 $0 $3
-	m_PointerWarp     $48 warpSource7706
+	m_StandardWarp $0 $9a $4d $2 $4 ; BALLADE: Songe, porte de l'auberge -> 2:9e
+	m_StandardWarp $0 $7b $02 $4 $4 ; BALLADE: Songe, porte du Phare -> hall du phare (on se réveille en entrant)
+	;m_StandardWarp $4 $38 $06 $0 $3 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $8 $38 $06 $0 $3 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $1 $48 $07 $0 $3 ; BALLADE: salle à nous (0:48, le Nid dans le Songe)
+	;m_StandardWarp $2 $48 $07 $0 $3 ; BALLADE: salle à nous (0:48, le Nid dans le Songe)
+	;m_PointerWarp     $48 warpSource7706 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_PointerWarp     $8d warpSource7716
-	m_StandardWarp $0 $ba $04 $4 $4
-	m_StandardWarp $0 $03 $05 $4 $4
-	m_PointerWarp     $0a warpSource76aa
-	m_StandardWarp $0 $02 $18 $3 $4
-	m_StandardWarp $0 $04 $34 $3 $4
-	m_StandardWarp $0 $12 $35 $3 $4
-	m_StandardWarp $0 $14 $36 $3 $4
-	m_StandardWarp $0 $06 $2d $2 $4
-	m_PointerWarp     $09 warpSource769a
-	m_PointerWarp     $0b warpSource76b2
-	m_StandardWarp $0 $0c $09 $3 $4
-	m_PointerWarp     $1b warpSource76ce
-	m_PointerWarp     $1c warpSource76d6
+	;m_StandardWarp $0 $ba $04 $4 $4 ; BALLADE: l'Œil de l'Insomnis (0:b8-da, le Songe)
+	;m_StandardWarp $0 $03 $05 $4 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_PointerWarp     $0a warpSource76aa ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $02 $18 $3 $4 ; BALLADE: 0:02 = manège du Songe
+	;m_StandardWarp $0 $04 $34 $3 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $12 $35 $3 $4 ; BALLADE: 0:12 = boutique du Songe (fermée)
+	m_StandardWarp $0 $21 $4e $2 $4 ; BALLADE: Songe, porte de la maison de Lila -> 2:21
+	;m_StandardWarp $0 $14 $36 $3 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $06 $2d $2 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_PointerWarp     $09 warpSource769a ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $0b warpSource76b2 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $0c $09 $3 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $1b warpSource76ce ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $1c warpSource76d6 ; BALLADE: Mont-Braise (1:08-3c)
 	m_PointerWarp     $1d warpSource76de
-	m_StandardWarp $0 $27 $39 $2 $4
-	m_StandardWarp $0 $37 $3e $2 $4
+	;m_StandardWarp $0 $27 $39 $2 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $37 $3e $2 $4 ; BALLADE: la Lagune des Serments (1:04-37)
 	m_PointerWarp     $3d warpSource76f6
-	m_StandardWarp $0 $45 $3e $3 $4
-	m_PointerWarp     $47 warpSource76fe
+	;m_StandardWarp $0 $45 $3e $3 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_PointerWarp     $47 warpSource76fe ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $4d $09 $2 $4
-	m_StandardWarp $0 $53 $32 $2 $4
-	m_StandardWarp $0 $55 $3b $3 $4
-	m_StandardWarp $0 $56 $01 $2 $4
-	m_StandardWarp $0 $57 $3c $3 $4
-	m_StandardWarp $0 $58 $3b $2 $4
+	;m_StandardWarp $0 $53 $32 $2 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $55 $3b $3 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $56 $01 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $57 $3c $3 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $58 $3b $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $5d $37 $3 $4
-	m_StandardWarp $0 $66 $33 $2 $4
-	m_PointerWarp     $68 warpSource770e
-	m_StandardWarp $0 $76 $43 $4 $4
-	m_StandardWarp $0 $79 $18 $2 $4
-	m_StandardWarp $0 $7c $05 $2 $4
-	m_StandardWarp $0 $89 $17 $2 $4
-	m_StandardWarp $0 $a3 $38 $3 $4
+	;m_StandardWarp $0 $66 $33 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_PointerWarp     $68 warpSource770e ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $76 $43 $4 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $79 $18 $2 $4 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $0 $7c $05 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $89 $17 $2 $4 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $0 $a3 $38 $3 $4 ; BALLADE: l'île du Grand Sommeil (0:a0-d4, le Songe)
 	m_StandardWarp $0 $bd $31 $2 $4
 	m_StandardWarp $0 $c5 $27 $3 $4
 	m_StandardWarp $0 $cd $29 $2 $4
-	m_StandardWarp $0 $da $3a $3 $4
+	;m_StandardWarp $0 $da $3a $3 $4 ; BALLADE: l'Œil de l'Insomnis (0:b8-da, le Songe)
 	m_StandardWarp $0 $dd $08 $2 $4
-	m_StandardWarp $0 $3a $1a $3 $4
-	m_PointerWarp     $38 warpSource76e6
+	;m_StandardWarp $0 $3a $1a $3 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $38 warpSource76e6 ; BALLADE: Mont-Braise (1:08-3c)
 	m_StandardWarp $0 $e0 $14 $2 $4
 	m_PointerWarp     $e1 warpSource771e
 	m_StandardWarp $0 $e2 $13 $2 $4
 	m_StandardWarp $0 $f1 $3d $5 $4
 	m_PointerWarp     $0d warpSource76be
-	m_PointerWarp     $18 warpSource76c6
-	m_StandardWarp $0 $28 $1f $5 $4
-	m_StandardWarp $0 $2b $4e $5 $4
-	m_StandardWarp $0 $3c $05 $1 $4
-	m_StandardWarp $0 $5b $28 $5 $4
-	m_StandardWarp $0 $a0 $33 $5 $4
+	;m_PointerWarp     $18 warpSource76c6 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $28 $1f $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $2b $4e $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $3c $05 $1 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $5b $28 $5 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $a0 $33 $5 $4 ; BALLADE: l'île du Grand Sommeil (0:a0-d4, le Songe)
 	m_StandardWarp $0 $a5 $3e $5 $4
 	m_WarpListEndNoDefault
 
@@ -193,71 +196,100 @@ warpSource771e:
 
 
 group1WarpSources:
-	m_StandardWarp $0 $48 $01 $4 $4
+	;m_StandardWarp $0 $48 $01 $4 $4 ; BALLADE: (Ages : 1:48 -> Maku Road ; elle passait avant la Spirale Céleste)
 	m_StandardWarp $0 $83 $03 $4 $4
 	m_StandardWarp $0 $5c $02 $5 $4
-	m_StandardWarp $0 $38 $09 $4 $2
-	m_StandardWarp $4 $38 $03 $1 $3
-	m_StandardWarp $8 $38 $03 $1 $3
-	m_StandardWarp $1 $48 $04 $1 $3
-	m_StandardWarp $2 $48 $04 $1 $3
+	;m_StandardWarp $0 $38 $09 $4 $2 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $4 $38 $03 $1 $3 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $8 $38 $03 $1 $3 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $1 $48 $04 $1 $3 ; BALLADE: (Ages : 1:48 -> Maku Road ; elle passait avant la Spirale Céleste)
+	;m_StandardWarp $2 $48 $04 $1 $3 ; BALLADE: (Ages : 1:48 -> Maku Road ; elle passait avant la Spirale Céleste)
 	m_StandardWarp $0 $0e $00 $5 $4
 	m_StandardWarp $4 $0e $2a $0 $3
-	m_StandardWarp $0 $02 $13 $3 $4
-	m_StandardWarp $0 $05 $3f $5 $4
-	m_StandardWarp $0 $06 $41 $5 $4
-	m_StandardWarp $0 $07 $43 $5 $4
-	m_StandardWarp $0 $09 $62 $5 $4
-	m_PointerWarp     $0b warpSource7836
-	m_StandardWarp $0 $0c $0b $3 $4
+	;m_StandardWarp $0 $02 $13 $3 $4 ; BALLADE: 1:02 est le manège de Hameau-Grelot
+	;m_StandardWarp $0 $05 $3f $5 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $06 $41 $5 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $07 $43 $5 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $09 $62 $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $0b warpSource7836 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $0c $0b $3 $4 ; BALLADE: Mont-Braise (1:08-3c)
 	m_StandardWarp $0 $0d $47 $2 $4
-	m_StandardWarp $0 $04 $14 $3 $4
-	m_StandardWarp $0 $12 $15 $3 $4
-	m_StandardWarp $0 $13 $67 $5 $4
-	m_StandardWarp $0 $14 $16 $3 $4
-	m_StandardWarp $0 $18 $55 $5 $4
-	m_StandardWarp $0 $1c $07 $3 $4
+	;m_StandardWarp $0 $04 $14 $3 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	; BALLADE: Hameau-Grelot (1:00-33) : la boutique de Pépin, la maison de Lila, l'école, la grotte
+	m_StandardWarp $0 $12 $43 $3 $4 ; BALLADE: porte de la boutique de Pépin -> 3:20
+	m_StandardWarp $0 $21 $44 $3 $4 ; BALLADE: porte de la maison de Lila -> 3:21
+	m_StandardWarp $0 $22 $45 $3 $4 ; BALLADE: porte de l'école des Bonnets -> 3:22
+	m_StandardWarp $0 $32 $6d $5 $4 ; BALLADE: grotte de la Boîte -> 5:b0 (après la bombe)
+	; BALLADE: la Lagune des Serments (1:04-37) : la maison d'Héloïse et Gaspard, le club de plongée,
+	; la grotte des amoureux
+	m_StandardWarp $0 $06 $46 $3 $4 ; BALLADE: porte de la maison d'Héloïse et Gaspard -> 3:23
+	m_StandardWarp $0 $17 $47 $3 $4 ; BALLADE: porte du club de plongée -> 3:24
+	m_StandardWarp $0 $27 $6e $5 $4 ; BALLADE: grotte des amoureux -> 5:b1
+	m_StandardWarp $0 $36 $6f $5 $4 ; BALLADE: la bouche du visage de corail -> le Récif Murmurant (5:44)
+	; BALLADE: Mont-Braise (1:08-3c) : la mine abandonnée
+	m_StandardWarp $0 $28 $70 $5 $4 ; BALLADE: entrée de la mine abandonnée -> 5:b2
+	; BALLADE: l'île des Échos (1:40-74) : la cabane du fossoyeur
+	m_StandardWarp $0 $61 $48 $3 $4 ; BALLADE: porte de la cabane du fossoyeur -> 3:25
+	m_StandardWarp $0 $60 $51 $4 $4 ; BALLADE: l'escalier sous la tombe -> le Terrier des Serpents (4:d0)
+	m_StandardWarp $0 $5b $4d $3 $4 ; BALLADE: la porte de la maison de Marine (son île) -> 3:2a
+	m_StandardWarp $0 $42 $71 $5 $4 ; BALLADE: la grille ouverte -> la Cathédrale des Échos (5:aa)
+	m_StandardWarp $0 $48 $4f $4 $4 ; BALLADE: l'entrée du Nid -> la Spirale Céleste (4:3c)
+	; BALLADE: l'île du Grand Sommeil (1:a0-d4) : le veilleur, la famille, la chanteuse, le palais
+	m_StandardWarp $0 $c2 $4a $3 $4 ; BALLADE: porte de la maison du veilleur -> 3:27
+	m_StandardWarp $0 $b1 $4b $3 $4 ; BALLADE: porte de la maison de la famille -> 3:28
+	m_StandardWarp $0 $b3 $4c $3 $4 ; BALLADE: porte de la maison de la chanteuse -> 3:29
+	m_StandardWarp $0 $b2 $50 $4 $4 ; BALLADE: la porte dégelée -> le Palais Givré (4:55)
+	; BALLADE: l'Œil de l'Insomnis (1:b8-da) : la tour
+	m_StandardWarp $0 $c9 $73 $5 $4 ; BALLADE: la porte de la tour -> la Tour Sans-Nuit (5:c0)
+	m_StandardWarp $0 $0a $4e $4 $4 ; BALLADE: la bouche du grand visage du cratère -> la Forge Endormie (4:bb)
+	;m_StandardWarp $0 $13 $67 $5 $4 ; BALLADE: 1:13 est la plage aux châteaux de sable
+	;m_StandardWarp $0 $14 $16 $3 $4 ; BALLADE: la Lagune des Serments (1:04-37)
+	;m_StandardWarp $0 $18 $55 $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $1c $07 $3 $4 ; BALLADE: Mont-Braise (1:08-3c)
 	m_StandardWarp $0 $1d $31 $3 $4
-	m_StandardWarp $0 $23 $22 $3 $4
-	m_StandardWarp $0 $28 $2f $5 $4
-	m_StandardWarp $0 $2b $4c $5 $4
+	;m_StandardWarp $0 $23 $22 $3 $4 ; BALLADE: 1:23 est le jardin des toupies
+	;m_StandardWarp $0 $28 $2f $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_StandardWarp $0 $2b $4c $5 $4 ; BALLADE: Mont-Braise (1:08-3c)
 	m_StandardWarp $0 $2d $42 $2 $4
-	m_StandardWarp $0 $39 $28 $0 $8
-	m_PointerWarp     $3c warpSource783e
+	;m_StandardWarp $0 $39 $28 $0 $8 ; BALLADE: Mont-Braise (1:08-3c)
+	;m_PointerWarp     $3c warpSource783e ; BALLADE: Mont-Braise (1:08-3c)
 	m_StandardWarp $0 $3d $4b $2 $4
-	m_StandardWarp $0 $43 $20 $3 $4
-	m_StandardWarp $0 $45 $3f $3 $4
+	;m_StandardWarp $0 $43 $20 $3 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $45 $3f $3 $4 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $4d $33 $3 $4
-	m_StandardWarp $0 $51 $15 $2 $4
-	m_StandardWarp $0 $55 $07 $2 $4
-	m_StandardWarp $0 $56 $3d $2 $4
-	m_StandardWarp $0 $57 $06 $2 $4
-	m_PointerWarp     $58 warpSource7852
+	;m_StandardWarp $0 $51 $15 $2 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $55 $07 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $56 $3d $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $57 $06 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_PointerWarp     $58 warpSource7852 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $5a $3f $2 $4
-	m_StandardWarp $0 $66 $3d $3 $4
-	m_PointerWarp     $70 warpSource7862
-	m_StandardWarp $0 $71 $1e $5 $4
-	m_StandardWarp $0 $72 $1b $5 $4
-	m_StandardWarp $0 $74 $1a $5 $4
-	m_StandardWarp $0 $79 $02 $2 $4
+	;m_StandardWarp $0 $66 $3d $3 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_PointerWarp     $70 warpSource7862 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $71 $1e $5 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $72 $1b $5 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $74 $1a $5 $4 ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $79 $02 $2 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	m_StandardWarp $0 $9a $1a $3 $4 ; BALLADE: porte de l'auberge de Port-Veille -> 3:9e
+	m_StandardWarp $0 $9b $11 $3 $4 ; BALLADE: porte de la boutique de Port-Veille -> 3:5e
+	m_StandardWarp $0 $7b $02 $4 $4 ; BALLADE: porte du Phare Éteint (cap) -> hall du phare (4:24)
 	m_StandardWarp $0 $91 $19 $5 $4
-	m_StandardWarp $0 $a3 $39 $3 $4
+	;m_StandardWarp $0 $a3 $39 $3 $4 ; BALLADE: l'île du Grand Sommeil (1:a0-d4)
 	m_StandardWarp $0 $a5 $57 $5 $4
 	m_PointerWarp     $a7 warpSource785a
 	m_StandardWarp $0 $ad $30 $2 $4
-	m_StandardWarp $0 $ba $6b $5 $4
+	;m_StandardWarp $0 $ba $6b $5 $4 ; BALLADE: l'Œil de l'Insomnis (1:b8-da)
 	m_StandardWarp $0 $bb $5b $5 $4
 	m_StandardWarp $0 $bc $36 $5 $4
 	m_StandardWarp $0 $bd $2c $2 $4
 	m_StandardWarp $0 $c5 $28 $3 $4
 	m_StandardWarp $0 $cb $34 $5 $4
 	m_PointerWarp     $cd warpSource786a
-	m_StandardWarp $0 $d9 $51 $5 $4
-	m_StandardWarp $0 $da $38 $5 $4
+	;m_StandardWarp $0 $d9 $51 $5 $4 ; BALLADE: l'Œil de l'Insomnis (1:b8-da)
+	;m_StandardWarp $0 $da $38 $5 $4 ; BALLADE: l'Œil de l'Insomnis (1:b8-da)
 	m_StandardWarp $0 $db $39 $5 $4
 	m_StandardWarp $0 $dd $6a $5 $4
-	m_PointerWarp     $41 warpSource784a
-	m_StandardWarp $0 $27 $48 $1 $2
+	;m_PointerWarp     $41 warpSource784a ; BALLADE: l'île des Échos (1:40-74)
+	;m_StandardWarp $0 $27 $48 $1 $2 ; BALLADE: la Lagune des Serments (1:04-37)
 	m_StandardWarp $0 $e2 $19 $1 $2
 	m_StandardWarp $0 $e0 $42 $5 $2
 	m_WarpListEndNoDefault
@@ -322,8 +354,11 @@ group2WarpSources:
 	m_StandardWarp $4 $8e $48 $0 $3
 	m_StandardWarp $4 $8f $26 $1 $3
 	m_StandardWarp $0 $8f $52 $5 $2
-	m_StandardWarp $4 $9e $3e $0 $3
-	m_StandardWarp $0 $9e $3c $0 $4
+	; BALLADE: 2:9e devient l'auberge du Songe ; sa sortie ramène devant l'auberge du Songe (0:9a)
+	m_StandardWarp $4 $9e $4d $0 $3
+	; BALLADE: la maison de Lila du Songe (2:21) : sa sortie ramène devant sa porte (0:21)
+	m_StandardWarp $4 $21 $4e $0 $3
+	m_StandardWarp $8 $21 $4e $0 $3
 	m_StandardWarp $0 $9f $1d $2 $2
 	m_StandardWarp $4 $9f $0e $0 $3
 	m_StandardWarp $8 $9f $0f $0 $3
@@ -413,7 +448,8 @@ group3WarpSources:
 	m_StandardWarp $4 $3f $1b $0 $3
 	m_PointerWarp     $4e warpSource7ab6
 	m_StandardWarp $4 $4f $2b $0 $3
-	m_StandardWarp $4 $5e $20 $0 $3
+	m_StandardWarp $4 $5e $4b $1 $3 ; BALLADE: sorties de la boutique (porte de gauche, de droite)
+	m_StandardWarp $8 $5e $4b $1 $3 ; -> devant sa porte (1:9b)
 	m_StandardWarp $4 $5f $1e $0 $3
 	m_StandardWarp $4 $6e $08 $1 $3
 	m_StandardWarp $4 $6f $09 $1 $3
@@ -422,9 +458,38 @@ group3WarpSources:
 	m_StandardWarp $0 $8c $08 $7 $4
 	m_StandardWarp $4 $8e $09 $0 $3
 	m_StandardWarp $0 $8f $09 $7 $2
-	m_StandardWarp $4 $9e $29 $0 $3
-	m_StandardWarp $0 $9e $1c $3 $2
-	m_PointerWarp     $9f warpSource7abe
+	; BALLADE: 3:9e devient l'auberge de Port-Veille ; sa sortie ramène devant l'auberge (1:9a),
+	; et l'escalier de la maison de Nayru ne mène plus nulle part.
+	m_StandardWarp $4 $9e $49 $1 $3
+	; BALLADE: Hameau-Grelot : sorties de la boutique de Pépin, de la maison de Lila, de l'école
+	m_StandardWarp $4 $20 $4c $1 $3
+	m_StandardWarp $8 $20 $4c $1 $3
+	m_StandardWarp $4 $21 $4d $1 $3
+	m_StandardWarp $8 $21 $4d $1 $3
+	m_StandardWarp $4 $22 $4e $1 $3
+	m_StandardWarp $8 $22 $4e $1 $3
+	; BALLADE: la Lagune des Serments : sorties de la maison d'Héloïse et Gaspard, du club de plongée
+	m_StandardWarp $4 $23 $50 $1 $3
+	m_StandardWarp $8 $23 $50 $1 $3
+	m_StandardWarp $4 $24 $51 $1 $3
+	m_StandardWarp $8 $24 $51 $1 $3
+	; BALLADE: l'île des Échos : sortie de la cabane du fossoyeur
+	m_StandardWarp $4 $25 $56 $1 $3
+	m_StandardWarp $8 $25 $56 $1 $3
+	; BALLADE: l'île de Marine : sortie de sa maison
+	m_StandardWarp $4 $2a $5f $1 $3
+	m_StandardWarp $8 $2a $5f $1 $3
+	; BALLADE: l'île du Grand Sommeil : sorties des maisons du veilleur, de la famille, de la chanteuse
+	m_StandardWarp $4 $27 $59 $1 $3
+	m_StandardWarp $8 $27 $59 $1 $3
+	m_StandardWarp $4 $28 $5a $1 $3
+	m_StandardWarp $8 $28 $5a $1 $3
+	m_StandardWarp $4 $29 $5b $1 $3
+	m_StandardWarp $8 $29 $5b $1 $3
+	; BALLADE: la Cathédrale des Échos : la porte du souvenir (la maison de Marine) ramène au chœur
+	m_StandardWarp $4 $26 $72 $5 $3
+	m_StandardWarp $8 $26 $72 $5 $3
+	;m_PointerWarp     $9f warpSource7abe ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $a1 $60 $5 $4
 	m_StandardWarp $0 $ae $1d $3 $2
 	m_StandardWarp $4 $af $23 $1 $3
@@ -485,22 +550,26 @@ warpSource7ac6:
 	m_WarpListFallThrough
 
 group4WarpSources:
-	m_StandardWarp $4 $24 $01 $0 $3
-	m_StandardWarp $4 $46 $01 $1 $3
+	m_StandardWarp $4 $24 $4a $1 $3 ; BALLADE: sortie du Phare Éteint -> le cap (1:7b)
+	;m_StandardWarp $4 $46 $01 $1 $3 ; BALLADE: plus l'entrée du 2e donjon
+	m_StandardWarp $4 $39 $4f $2 $3 ; BALLADE: sortie du Coffre à Jouets -> le rêve de Lila (2:21)
+	m_StandardWarp $4 $3c $58 $1 $3 ; BALLADE: sortie de la Spirale Céleste -> devant l'entrée du Nid (1:48)
+	m_StandardWarp $4 $55 $5c $1 $3 ; BALLADE: sortie du Palais Givré -> devant la porte du palais (1:b2)
+	m_StandardWarp $4 $d0 $5e $1 $3 ; BALLADE: sortie du Terrier des Serpents -> devant la falaise (1:60)
 	m_StandardWarp $4 $66 $02 $0 $3
 	m_StandardWarp $4 $91 $03 $0 $3
-	m_StandardWarp $4 $bb $04 $0 $3
+	m_StandardWarp $4 $bb $55 $1 $3 ; BALLADE: sortie de la Forge Endormie -> devant la bouche du cratère (1:0a)
 	m_StandardWarp $4 $ce $05 $0 $3
 	m_StandardWarp $4 $04 $00 $0 $3
 	m_StandardWarp $4 $0d $00 $1 $3
 	m_StandardWarp $0 $09 $00 $6 $2
 	m_StandardWarp $0 $07 $1d $1 $4
 	m_StandardWarp $0 $01 $26 $0 $4
-	m_StandardWarp $0 $1b $01 $6 $2
-	m_StandardWarp $0 $32 $02 $6 $2
-	m_PointerWarp     $37 warpSource7b8e
-	m_StandardWarp $0 $47 $03 $6 $2
-	m_StandardWarp $0 $48 $04 $6 $2
+	;m_StandardWarp $0 $1b $01 $6 $2 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $32 $02 $6 $2 ; BALLADE: 4:32 est au Coffre à Jouets
+	;m_PointerWarp     $37 warpSource7b8e ; BALLADE: 4:37 est au Coffre à Jouets
+	;m_StandardWarp $0 $47 $03 $6 $2 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $48 $04 $6 $2 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $0 $6c $08 $6 $2
 	m_StandardWarp $0 $86 $07 $6 $2
 	m_StandardWarp $0 $99 $0f $6 $2
@@ -513,11 +582,11 @@ group4WarpSources:
 	m_PointerWarp     $a4 warpSource7c3e
 	m_StandardWarp $0 $c2 $11 $6 $2
 	m_StandardWarp $0 $c3 $12 $6 $2
-	m_StandardWarp $4 $d0 $46 $4 $3
+	;m_StandardWarp $4 $d0 $46 $4 $3 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_PointerWarp     $d0 warpSource7b96
 	m_PointerWarp     $d1 warpSource7bd2
 	m_PointerWarp     $d2 warpSource7c12
-	m_PointerWarp     $d3 warpSource7c1e
+	;m_PointerWarp     $d3 warpSource7c1e ; BALLADE: salle à nous (tools/check_warps.py)
 	m_StandardWarp $4 $e6 $3b $0 $3
 	m_StandardWarp $8 $e6 $3b $0 $3
 	m_StandardWarp $0 $e6 $15 $7 $2
@@ -607,15 +676,16 @@ group5WarpSources:
 	m_StandardWarp $4 $26 $06 $1 $3
 	m_StandardWarp $0 $20 $0e $7 $2
 	m_StandardWarp $0 $25 $0d $7 $2
-	m_StandardWarp $4 $44 $03 $3 $3
+	m_StandardWarp $4 $44 $53 $1 $3 ; BALLADE: sortie du Récif Murmurant -> devant la bouche (1:36)
 	m_StandardWarp $0 $33 $10 $7 $2
-	m_StandardWarp $0 $35 $0f $7 $2
+	;m_StandardWarp $0 $35 $0f $7 $2 ; BALLADE: le Récif Murmurant (donjon 3)
 	m_StandardWarp $4 $56 $00 $2 $3
 	m_StandardWarp $0 $4b $11 $7 $2
 	m_StandardWarp $0 $4c $12 $7 $2
 	m_StandardWarp $0 $4d $13 $7 $2
 	m_StandardWarp $0 $4e $14 $7 $2
-	m_StandardWarp $4 $aa $02 $1 $3
+	m_StandardWarp $4 $aa $57 $1 $3 ; BALLADE: sortie de la Cathédrale des Échos -> devant la grille (1:42)
+	m_StandardWarp $0 $7b $49 $3 $4 ; BALLADE: l'escalier du chœur -> le souvenir (3:26)
 	m_PointerWarp     $79 warpSource7e06
 	m_StandardWarp $0 $7e $1a $7 $2
 	m_StandardWarp $0 $84 $19 $7 $2
@@ -625,9 +695,10 @@ group5WarpSources:
 	m_StandardWarp $0 $8c $16 $7 $2
 	m_StandardWarp $0 $f1 $18 $5 $2
 	m_StandardWarp $0 $f4 $27 $0 $2
-	m_StandardWarp $0 $f5 $16 $5 $2
-	m_StandardWarp $0 $b0 $35 $1 $4
-	m_StandardWarp $0 $b2 $32 $1 $4
+	m_StandardWarp $0 $f5 $76 $5 $4 ; BALLADE: l'arène de Ganon (la Tour Sans-Nuit, 3F, 5:c7) -> 4F
+	m_StandardWarp $0 $b0 $4f $1 $4 ; BALLADE: grotte de la Boîte -> devant l'entrée (1:32)
+	m_StandardWarp $0 $b1 $52 $1 $4 ; BALLADE: grotte des amoureux -> devant l'entrée (1:27)
+	m_StandardWarp $0 $b2 $54 $1 $4 ; BALLADE: la mine abandonnée -> devant son entrée (1:28)
 	m_StandardWarp $0 $b3 $31 $1 $4
 	m_PointerWarp     $b4 warpSource7dba
 	m_StandardWarp $0 $b5 $30 $1 $4
@@ -636,29 +707,29 @@ group5WarpSources:
 	m_StandardWarp $0 $bb $2b $5 $2
 	m_PointerWarp     $bc warpSource7dce
 	m_StandardWarp $0 $be $36 $0 $4
-	m_StandardWarp $4 $c0 $19 $0 $3
-	m_PointerWarp     $c0 warpSource7dde
-	m_StandardWarp $0 $c1 $25 $5 $2
-	m_PointerWarp     $c2 warpSource7de6
-	m_StandardWarp $8 $c3 $1a $1 $3
-	m_StandardWarp $0 $c4 $32 $5 $2
-	m_StandardWarp $0 $c5 $56 $5 $2
-	m_StandardWarp $0 $c6 $30 $5 $2
-	m_StandardWarp $4 $c7 $40 $0 $3
-	m_StandardWarp $4 $cc $40 $1 $3
-	m_PointerWarp     $cc warpSource7dee
+	;m_StandardWarp $4 $c0 $19 $0 $3 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_PointerWarp     $c0 warpSource7dde ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $0 $c1 $25 $5 $2 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_PointerWarp     $c2 warpSource7de6 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $8 $c3 $1a $1 $3 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $0 $c4 $32 $5 $2 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $0 $c5 $56 $5 $2 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $0 $c6 $30 $5 $2 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $4 $c7 $40 $0 $3 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_StandardWarp $4 $cc $40 $1 $3 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
+	;m_PointerWarp     $cc warpSource7dee ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
 	m_StandardWarp $4 $cd $44 $1 $3
 	m_StandardWarp $8 $cd $45 $1 $3
 	m_PointerWarp     $cd warpSource7df6
 	m_StandardWarp $8 $cf $25 $0 $3
 	m_StandardWarp $0 $cf $4c $0 $4
-	m_StandardWarp $4 $d0 $42 $0 $3
-	m_StandardWarp $4 $d1 $0a $1 $3
-	m_StandardWarp $0 $d1 $44 $5 $2
-	m_StandardWarp $0 $d2 $47 $1 $2
-	m_StandardWarp $4 $d2 $0b $1 $3
-	m_StandardWarp $4 $d3 $0c $1 $3
-	m_StandardWarp $0 $d4 $40 $5 $2
+	;m_StandardWarp $4 $d0 $42 $0 $3 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $4 $d1 $0a $1 $3 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $0 $d1 $44 $5 $2 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $0 $d2 $47 $1 $2 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $4 $d2 $0b $1 $3 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $4 $d3 $0c $1 $3 ; BALLADE: la Fosse de Bulle (5:d0-d4)
+	;m_StandardWarp $0 $d4 $40 $5 $2 ; BALLADE: la Fosse de Bulle (5:d0-d4)
 	m_StandardWarp $4 $d8 $1f $0 $3
 	m_StandardWarp $4 $da $10 $0 $3
 	m_StandardWarp $8 $db $13 $0 $3
@@ -673,18 +744,18 @@ group5WarpSources:
 	m_StandardWarp $4 $e5 $0d $1 $3
 	m_StandardWarp $8 $e6 $0e $1 $3
 	m_StandardWarp $0 $e8 $21 $3 $2
-	m_StandardWarp $4 $e9 $43 $1 $3
-	m_StandardWarp $0 $ea $16 $2 $2
-	m_StandardWarp $4 $ea $21 $1 $3
-	m_StandardWarp $8 $ea $22 $1 $3
-	m_StandardWarp $4 $eb $15 $1 $3
-	m_StandardWarp $0 $eb $31 $5 $2
-	m_StandardWarp $4 $ec $37 $1 $3
-	m_StandardWarp $0 $ed $3f $0 $4
-	m_StandardWarp $4 $ee $17 $0 $3
-	m_StandardWarp $8 $ee $18 $0 $3
-	m_StandardWarp $0 $ee $0f $3 $2
-	m_StandardWarp $8 $ca $3c $1 $3
+	;m_StandardWarp $4 $e9 $43 $1 $3 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $0 $ea $16 $2 $2 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $4 $ea $21 $1 $3 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $8 $ea $22 $1 $3 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $4 $eb $15 $1 $3 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $0 $eb $31 $5 $2 ; BALLADE: salle à nous (reste d'Ages)
+	;m_StandardWarp $4 $ec $37 $1 $3 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $ed $3f $0 $4 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $4 $ee $17 $0 $3 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $8 $ee $18 $0 $3 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $0 $ee $0f $3 $2 ; BALLADE: salle à nous (tools/check_warps.py)
+	;m_StandardWarp $8 $ca $3c $1 $3 ; BALLADE: la Tour Sans-Nuit (5:c0-cc)
 	m_StandardWarp $0 $ab $5e $5 $2
 	m_StandardWarp $4 $ac $1c $2 $3
 	m_StandardWarp $0 $ac $5c $5 $2
@@ -696,6 +767,15 @@ group5WarpSources:
 	m_StandardWarp $4 $f7 $46 $1 $3
 	m_StandardWarp $4 $f9 $3b $1 $3
 	m_StandardWarp $0 $fb $07 $7 $2
+	; BALLADE: la Tour Sans-Nuit : la sortie (l'arche), les escaliers d'un étage à l'autre
+	m_StandardWarp $4 $c0 $5d $1 $3 ; BALLADE: sortie de la tour -> le parvis (1:c9)
+	m_StandardWarp $0 $c0 $79 $5 $4 ; BALLADE: 1F, l'escalier direct (Ganon vu sans l'épée) -> 6F
+	m_StandardWarp $0 $a1 $78 $5 $4 ; BALLADE: B1 -> 1F
+	m_StandardWarp $0 $c1 $74 $5 $4 ; BALLADE: 1F -> 2F
+	m_StandardWarp $0 $a2 $75 $5 $4 ; BALLADE: 2F -> 3F
+	m_StandardWarp $0 $a5 $76 $5 $4 ; BALLADE: 3F -> 4F
+	m_StandardWarp $0 $ca $77 $5 $4 ; BALLADE: 4F -> 5F
+	m_StandardWarp $0 $c4 $79 $5 $4 ; BALLADE: 5F (Dark Link) -> 6F
 	m_WarpListEndNoDefault
 
 warpSource7dba:
@@ -800,5 +880,5 @@ group7WarpSources:
 	m_StandardWarp $2 $75 $10 $5 $3
 	m_StandardWarp $1 $76 $14 $5 $3
 	m_StandardWarp $8 $76 $0f $5 $3
-	m_StandardWarp $4 $ef $44 $4 $3
+	;m_StandardWarp $4 $ef $44 $4 $3 ; BALLADE: salle à nous (tools/check_warps.py)
 	m_WarpListEndNoDefault

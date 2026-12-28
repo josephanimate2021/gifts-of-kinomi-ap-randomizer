@@ -88,6 +88,11 @@ checkUseItems:
 	or a
 	jp nz,checkShopInput
 
+.ifdef ROM_AGES
+	; BALLADE: les jeux du forain : la Pelle sert pour la forme ;
+	; c'est le jeu qui creuse (balladeMamono.s : A)
+.endif
+
 	; Set carry flag if in a spinner or bit 7 of wInAir is set.
 	ld a,(wcc95)
 	ld b,a
@@ -416,9 +421,9 @@ parentItemUpdate:
 	.dw parentItemCode_shooter		; ITEM_SHOOTER
 	.dw clearParentItem			; ITEM_10
 	.dw parentItemCode_harp			; ITEM_HARP
-	.dw clearParentItem			; ITEM_12
+	.dw parentItemCode_ocarina		; ITEM_12 BALLADE: l'Ocarina de Zelda
 	.dw parentItemCode_slingshot		; ITEM_SLINGSHOT
-	.dw clearParentItem			; ITEM_14
+	.dw parentItemCode_sablier		; ITEM_14 BALLADE: le Sablier
 	.dw parentItemCode_shovel		; ITEM_SHOVEL
 	.dw parentItemCode_bracelet		; ITEM_BRACELET
 	.dw parentItemCode_feather		; ITEM_FEATHER

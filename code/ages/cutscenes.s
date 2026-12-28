@@ -79,7 +79,7 @@ cutscene0e:
 	call refreshLoadedTreeGfx
 	ld a,(wWarpTransition2)
 	or a
-	jr nz,applyWarpTransition2
+	jp nz,applyWarpTransition2 ; BALLADE: (jr : trop loin, après nos cinématiques $22-$24)
 
 .ifdef REGION_JP
 	callab animationAndUniqueGfxData.updateAnimations
@@ -119,3 +119,22 @@ cutscene12:
 
 	call func_3ee4
 	jp func_5d41
+
+;;
+; BALLADE: CUTSCENE_BALLADE_PHOTOS : les photos de Cocolint (code/ages/cutscenes/photos.s) ; elle
+; finit par une téléportation sur place (retour à l'auberge)
+cutscene22:
+	ld a,(wWarpTransition2)
+	or a
+	jp nz,applyWarpTransition2
+	jpab balladePhotos.run
+
+;;
+; BALLADE: CUTSCENE_BALLADE_GENERIQUE : le générique qui défile (code/ages/cutscenes/generique.s) ;
+; il finit par une téléportation sur place (retour sur la plage)
+cutscene23:
+	ld a,(wWarpTransition2)
+	or a
+	jp nz,applyWarpTransition2
+	jpab balladeGenerique.run
+

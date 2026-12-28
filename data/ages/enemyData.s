@@ -108,7 +108,7 @@ enemyData:
 	/* 0x61 */ m_EnemyData $d0 $43 $2e $60
 	/* 0x62 */ m_EnemyData $6b $90 $2c $09
 	/* 0x63 */ m_EnemyData $78 $82 $01 $46
-	/* 0x64 */ m_EnemyData $d5 $b9 $1b $66
+	/* 0x64 */ m_EnemyData $d5 $b9 $1b $76 ; BALLADE: Dark Link, palette 7 (PALH_DARK_LINK)
 	/* 0x65 */ m_EnemyData $00 $00 $00 $00
 	/* 0x66 */ m_EnemyData $00 $00 $00 $00
 	/* 0x67 */ m_EnemyData $00 $00 $00 $00
@@ -121,7 +121,7 @@ enemyData:
 	/* 0x6e */ m_EnemyData $00 $00 $00 $00
 	/* 0x6f */ m_EnemyData $00 $00 $00 $00
 	/* 0x70 */ m_EnemyData $ad $ff $1c $50
-	/* 0x71 */ m_EnemyData $af $c4 $1d $20
+	/* 0x71 */ m_EnemyData $af $c4 $1d $60 ; BALLADE: palette 6 (PALH_OMBRE)
 	/* 0x72 */ m_EnemyData $b1 $c4 $1e $10
 	/* 0x73 */ m_EnemyData $b4 $c4 enemy73SubidData
 	/* 0x74 */ m_EnemyData $b7 $c5 $20 $30
@@ -172,6 +172,12 @@ enemy0dSubidData:
 	m_EnemySubidData $17 $20
 	m_EnemySubidData $1b $10
 	m_EnemySubidData $3f $30
+	; BALLADE: les Lynels du Labyrinthe (code/ages/balladePac.s) : rouge, rose (palette 7 des
+	; sprites, PALH_LABYRINTHE), bleu, orange
+	m_EnemySubidData $17 $20
+	m_EnemySubidData $17 $70
+	m_EnemySubidData $17 $10
+	m_EnemySubidData $17 $30
 	m_EnemySubidDataEnd
 
 enemy0eSubidData:
@@ -289,8 +295,8 @@ extraEnemyData:
 	.db $06 $06 $fa $09 ; 0x18
 	.db $06 $06 $f8 $09 ; 0x19
 	.db $06 $06 $fc $0a ; 0x1a
-	.db $06 $06 $f8 $0c ; 0x1b
-	.db $0a $0a $fe $0c ; 0x1c
+	.db $06 $06 $fe $1c ; 0x1b ; BALLADE: Dark Link (Link Mimic) : 28 coups (20, puis 8 en berserker), un demi-cœur par coup
+	.db $0a $0a $fe $18 ; 0x1c ; BALLADE: le Ghini géant (mini-boss du Phare) : 24 points de vie (12 dans Ages)
 	.db $0a $0a $fc $14 ; 0x1d
 	.db $06 $06 $fc $14 ; 0x1e
 	.db $08 $0a $fc $0c ; 0x1f
@@ -298,9 +304,9 @@ extraEnemyData:
 	.db $06 $06 $fe $12 ; 0x21
 	.db $0c $0c $fc $1e ; 0x22
 	.db $08 $08 $fa $12 ; 0x23
-	.db $06 $0c $fc $08 ; 0x24
+	.db $06 $0c $fc $18 ; 0x24 ; BALLADE: Jack (Pumpkin Head) : 24 points de vie (8 dans Ages)
 	.db $12 $0f $fc $04 ; 0x25
-	.db $09 $09 $fa $0c ; 0x26
+	.db $09 $09 $fa $08 ; 0x26 ; BALLADE: la Suie (Shadow Hag), mini-boss : 8 points de vie (12 dans Ages), 4 flammes
 	.db $06 $06 $f8 $14 ; 0x27
 	.db $0a $0a $fc $06 ; 0x28
 	.db $06 $06 $fa $14 ; 0x29

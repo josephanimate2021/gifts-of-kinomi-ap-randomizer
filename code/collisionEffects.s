@@ -488,6 +488,26 @@ collisionEffect03:
 collisionEffect04:
 	ld e,LINKDMG_0c
 ++
+.ifdef ROM_AGES
+	; BALLADE: le contre parfait : un ennemi (pas un projectile) qui touche Link juste après que
+	; l'épée est sortie (code/ages/balladeParry.s) ; une fois que Bulle l'a appris à Link (la Fosse)
+	ld a,(wGlobalFlags+(GLOBALFLAG_BALLADE_CONTRE>>3))
+	and 1<<(GLOBALFLAG_BALLADE_CONTRE&7)
+	jr z,@hit
+	ld a,(wcde3+1)
+	or a
+	jr z,@hit
+	ldh a,(<hActiveObjectType)
+	cp Enemy.start
+	jr nz,@hit
+	ld a,(wFrameCounter)
+	ld hl,wcde3
+	sub (hl)
+	cp BALLADE_PARRY_WINDOW
+	jr nc,@hit
+	jpab balladeParry.counter
+@hit:
+.endif
 	call applyDamageToLink_paramE
 	ld a,ENEMYDMG_1c
 	jp applyDamageToEnemyOrPart
@@ -1211,6 +1231,19 @@ applyDamageToEnemyOrPart:
 	ld c,Item.damage
 	ld a,(bc)
 	ld c,a
+.ifdef ROM_AGES
+	; BALLADE: Dark Link compte les coups : un seul point à chaque fois, quelle que soit l'épée
+	ld a,e
+	cp Enemy.health
+	jr nz,+
+	ld e,Enemy.id
+	ld a,(de)
+	ld e,Enemy.health
+	cp ENEMY_LINK_MIMIC
+	jr nz,+
+	ld c,-1
++
+.endif
 	ld a,(de)
 	add c
 	jr c,+

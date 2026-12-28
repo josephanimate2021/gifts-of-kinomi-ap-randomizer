@@ -59,6 +59,67 @@
 
 
 
+; BALLADE: nombre d'images où il faut garder Select enfoncé pour que Marine parle (un appui plus
+; court ouvre la carte)
+.define BALLADE_SELECT_HOLD_FRAMES 20
+; BALLADE: le noctambule : temps dehors dans le Songe avant de se réveiller (images, 60 par seconde ;
+; il commence en sortant de l'auberge ou en jouant de la Lanterne), et quand Marine prévient.
+; Trajet parfait de la porte de l'auberge du Songe à l'autre côté de la mer ouverte : 360 images
+; (6,0 s, mesuré par tools/test_noctambule.py) ; on laisse 1 seconde de marge.
+.define BALLADE_NOCTAMBULE_FRAMES 420
+.define BALLADE_NOCTAMBULE_WARNING 120
+
+; BALLADE: les options du jeu (code/ages/balladeOptions.s) : un octet chacune dans la banque 0,
+; après la signature « GULLSOPT » ($3fe0) ; tools/options.py les change dans une ROM ou un patch.
+; 0 = comme d'habitude.
+.define BALLADE_OPTIONS_ADDR		$3fe0
+.define BALLADE_OPT_HUD_BAS		$3ff0 ; 1 = la barre d'état en bas de l'écran
+
+; BALLADE: la barre d'état en bas (code/ages/balladeHudBas.s) : prochain événement de l'interruption
+; d'affichage (wBalladeHudPhase)
+.define BALLADE_HUD_PHASE_GAME		1
+.define BALLADE_HUD_PHASE_LCDC_A7	2
+.define BALLADE_HUD_PHASE_RING_TEXT	3
+.define BALLADE_HUD_PHASE_RING_END	4
+.define BALLADE_HUD_PHASE_WAVE		5
+.define BALLADE_HUD_PHASE_STATUS	6
+
+; BALLADE: amplitude de l'ondulation de l'écran dans le Songe (en pixels)
+.define BALLADE_DREAM_WAVE 2
+
+; BALLADE: boss de fin en rythme (prototype, INTERAC_BALLADE_RHYTHM), réglé tolérant :
+; fenêtre d'un coup juste (en images, avant ou après la note ; 12 = 0,2 s)
+.define BALLADE_RHYTHM_WINDOW 12
+; coups justes d'affilée pour que la harpe revienne, puis la basse
+.define BALLADE_RHYTHM_HARP 6
+.define BALLADE_RHYTHM_BASS 12
+; Marine chante à la fin d'un tour où notes justes - coups dans le vide >= ce nombre (sur 18)
+.define BALLADE_RHYTHM_GOAL 14
+; (deux de moins par tour raté, jamais moins que ce nombre)
+.define BALLADE_RHYTHM_GOAL_MIN 6
+; nombre de niveaux de musique (un bon tour = un niveau de plus ; après le dernier, Marine chante)
+.define BALLADE_RHYTHM_LEVELS 5
+; code secret de l'écran titre (Select tenu + Start) écrit en SRAM $bff1 : la partie suivante
+; commence dans la salle de test du boss en rythme (balladeRhythm.checkTestStart)
+.define BALLADE_RHYTHM_TEST_CODE $a5
+; menu de test caché (code/ages/balladeDebug.s) : HAUT tenu ce nombre d'images à l'écran titre
+; écrit BALLADE_DEBUG_CODE en SRAM $bff2 ; la partie suivante commence dans la salle du menu
+.define BALLADE_DEBUG_HOLD_FRAMES 300
+.define BALLADE_DEBUG_CODE $d7
+; Marine emporte une bombe (balladeMarine.bombCarrier) : images de vol (2 pixels par image)
+.define BALLADE_CARRY_FRAMES 40
+; le contre parfait (code/ages/balladeParry.s) : l'épée sortie moins de ce nombre d'images avant
+; qu'un ennemi touche Link (6 = un dixième de seconde : difficile, comme l'Issen d'Onimusha) ; un
+; boss perd ce nombre de points de vie
+.define BALLADE_PARRY_WINDOW 6
+.define BALLADE_PARRY_BOSS_DAMAGE 8
+
+; BALLADE: Dark Link (code/ages/balladeDarkLink.s) : sa vie se compte en coups d'épée (28 dans
+; extraEnemyData) ; les DARKLINK_BERSERK derniers, il est en berserker ; un contre parfait en vaut 4.
+.define DARKLINK_BERSERK 8
+.define DARKLINK_PARRY 4
+
+
 ; Define to help with building directory strings, maybe other stuff
 .ifdef ROM_SEASONS
 	.define GAME "seasons"

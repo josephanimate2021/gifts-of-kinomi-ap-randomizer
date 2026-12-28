@@ -103,6 +103,38 @@
 	GLOBALFLAG_4e				db ; $4e
 	GLOBALFLAG_4f				db ; $4f
 
+	; BALLADE: Gulls of Life
+	GLOBALFLAG_BALLADE_RAFT			db ; $50: le Bateau-Rondin est prêt (fin du chapitre 1)
+	GLOBALFLAG_BALLADE_ISLAND2		db ; $51: Marine a repéré Hameau-Grelot (on peut y aller)
+	GLOBALFLAG_BALLADE_ISLAND3		db ; $52: ... la Lagune des Serments
+	GLOBALFLAG_BALLADE_ISLAND4		db ; $53: ... Mont-Braise
+	GLOBALFLAG_BALLADE_ISLAND5		db ; $54: ... l'île des Échos
+	GLOBALFLAG_BALLADE_ISLAND6		db ; $55: ... le Nid des Vents
+	GLOBALFLAG_BALLADE_ISLAND7		db ; $56: ... l'île du Grand Sommeil
+	GLOBALFLAG_BALLADE_ISLAND8		db ; $57: ... l'Œil de l'Insomnis
+	GLOBALFLAG_BALLADE_MARINE_BOMB		db ; $58: Marine sait porter une bombe (Select en la tenant)
+	GLOBALFLAG_BALLADE_LILA_ASLEEP		db ; $59: Lila a retrouvé Sire Bouchon et dort (son rêve est ouvert)
+	GLOBALFLAG_BALLADE_SURF			db ; $5a: Bulle a donné sa planche de surf (on nage plus vite)
+	GLOBALFLAG_BALLADE_PHOTOS		db ; $5b: Marine a trouvé les photos de Cocolint (l'auberge)
+	GLOBALFLAG_BALLADE_QUIZ			db ; $5c: le quiz de Marine réussi (tout juste : le bisou)
+	GLOBALFLAG_BALLADE_FIN			db ; $5d: le jeu est fini (l'Insomnis battu, le générique vu) : l'après-jeu
+	GLOBALFLAG_BALLADE_SIFFLET		db ; $5e: le Sifflet de Marine (le 3e Songe des Héros) : elle rattrape Link quand il tombe
+	GLOBALFLAG_BALLADE_SONGE1		db ; $5f: le 1er Songe des Héros vu (la fée qui parle tout le temps)
+	GLOBALFLAG_BALLADE_SONGE2		db ; $60: le 2e Songe des Héros vu (les masques)
+	GLOBALFLAG_BALLADE_CONTRE		db ; $61: Bulle a appris le contre parfait à Link (code/ages/balladeParry.s)
+	GLOBALFLAG_BALLADE_CONTRE_PRET		db ; $62: Link est descendu à la 3e profondeur de la Fosse (Bulle le lui apprendra)
+	GLOBALFLAG_BALLADE_CACHE		db ; $63: Tic et Tac jouent à cache-cache (ils se cachent dans le Songe de l'île 2)
+	GLOBALFLAG_BALLADE_PHOTOS_HINT		db ; $64: Marine a demandé à revenir à l'auberge (les photos l'y attendent)
+	GLOBALFLAG_BALLADE_SYNCOPE		db ; $65: trop bas dans la Fosse, l'écran noir : Bulle a remonté Link (elle s'en moque au club)
+	GLOBALFLAG_BALLADE_ZELDA		db ; $66: Zelda, invitée au téléphone, est venue sur l'île de Marine
+	GLOBALFLAG_BALLADE_FORAIN_CREUSE	db ; $67: le démineur gagné en Difficile : le coffre à la bombe du forain s'ouvre
+	GLOBALFLAG_BALLADE_FORAIN_MAMONO	db ; $68: le Mamono gagné en Dur sans une égratignure : le coffre au monstre
+	GLOBALFLAG_BALLADE_FORAIN_LYNELS	db ; $69: le 2e Labyrinthe des Lynels gagné : le coffre au Lynel
+	GLOBALFLAG_BALLADE_PRISON		db ; $6a: la Tour Sans-Nuit, Link prisonnier (objets confisqués, Marine en cage : code/ages/balladePrison.s)
+	GLOBALFLAG_BALLADE_ASSOMME		db ; $6b: Link a été assommé à l'entrée de la tour (une seule fois)
+	GLOBALFLAG_BALLADE_LECON		db ; $6c: Zelda a déjà donné sa leçon de picross (ensuite, seulement si on la demande)
+	GLOBALFLAG_BALLADE_OCARINA		db ; $6d: Zelda a offert son ocarina (ses 20 picross finis) : la musique qu'on veut, partout
+
 .else; ROM_SEASONS
 
 	GLOBALFLAG_DATING_ROSA			db ; $0b

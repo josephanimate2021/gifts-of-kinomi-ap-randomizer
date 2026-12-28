@@ -16,12 +16,14 @@
 .include "include/musicMacros.s"
 
 .include {"{BUILD_DIR}/textDefines.s"}
+.include {"{BUILD_DIR}/textDefinesFr.s"} ; BALLADE: le texte français
 
 
 .BANK $00 SLOT 0
 .ORG 0
 
 	.include "code/bank0.s"
+	.include "code/ages/balladeOptions.s" ; BALLADE
 
 
 .BANK $01 SLOT 1
@@ -189,6 +191,215 @@ specialObjectLoadAnimationFrameToBuffer:
 
 	 m_section_superfree File_Management namespace fileManagement
 		.include "code/fileManagement.s"
+	.ends
+
+	 ; BALLADE: les photos de Cocolint (CUTSCENE_BALLADE_PHOTOS)
+	 m_section_superfree Ballade_Photos namespace balladePhotos
+		.include "code/ages/cutscenes/photos.s"
+	.ends
+
+	 ; BALLADE: le générique qui défile (CUTSCENE_BALLADE_GENERIQUE) ; ses cartes (tools/make_credits.py)
+	 m_section_superfree Ballade_Generique namespace balladeGenerique
+		.include "code/ages/cutscenes/generique.s"
+	.ends
+	 ; (alignées sur 16 octets : la copie DMA du GBC ignore les 4 bits bas de la source)
+	 m_section_superfree Ballade_GeneriqueTiles ALIGN $10
+		.include "code/ages/balladeCreditsTiles.s"
+	.ends
+	 m_section_superfree Ballade_GeneriqueFr ALIGN $10
+		.include "code/ages/balladeCreditsMapFr.s"
+	.ends
+	 m_section_superfree Ballade_GeneriqueEn ALIGN $10
+		.include "code/ages/balladeCreditsMapEn.s"
+	.ends
+	 m_section_superfree Ballade_GeneriqueFr2 ALIGN $10
+		.include "code/ages/balladeCreditsMapFr2.s"
+	.ends
+	 m_section_superfree Ballade_GeneriqueEn2 ALIGN $10
+		.include "code/ages/balladeCreditsMapEn2.s"
+	.ends
+	 ; la dernière image (tools/make_image_fin.py)
+	 m_section_superfree Ballade_ImageFin ALIGN $10
+		.include "code/ages/balladeImageFin.s"
+	.ends
+	 ; celle du second générique (tools/make_image_merci.py)
+	 m_section_superfree Ballade_ImageMerci ALIGN $10
+		.include "code/ages/balladeImageMerci.s"
+	.ends
+
+	 ; BALLADE: film d'ouverture (la banque 3 des cinématiques est pleine)
+	 m_section_superfree Ballade_Film namespace balladeFilm
+		.include "code/ages/cutscenes/film.s"
+	.ends
+
+	 ; BALLADE: Marine en mouette sur l'écran titre
+	 m_section_superfree Ballade_Title namespace balladeTitle
+		.include "code/ages/cutscenes/titleGull.s"
+	.ends
+
+	 ; BALLADE: longs scripts (la banque des scripts d'Ages est pleine)
+	 m_section_superfree Ballade_Scripts namespace balladeScripts
+		.include "scripts/ages/balladeLong.s"
+	.ends
+
+	 ; BALLADE: Marine parle depuis la tunique de Link (Select)
+	 m_section_superfree Ballade_Marine namespace balladeMarine
+		.include "code/ages/balladeMarine.s"
+	.ends
+
+	 ; BALLADE: le boss de fin en rythme (prototype, INTERAC_BALLADE_RHYTHM)
+	 m_section_superfree Ballade_Rhythm namespace balladeRhythm
+		.include "code/ages/balladeRhythm.s"
+	.ends
+
+	 ; BALLADE: le Creuse-Rubis du forain (INTERAC_BALLADE_CREUSE)
+	 m_section_superfree Ballade_Creuse namespace balladeCreuse
+		.include "code/ages/balladeCreuse.s"
+	.ends
+
+	 ; BALLADE: le Labyrinthe des Lynels, le 3e jeu du forain (INTERAC_BALLADE_CREUSE $01, les Lynels $03-$06)
+	 m_section_superfree Ballade_Pac namespace balladePac
+		.include "code/ages/balladePac.s"
+	.ends
+
+	 ; BALLADE: le Mamono du forain, dans son arène (INTERAC_BALLADE_CREUSE $02)
+	 m_section_superfree Ballade_Mamono namespace balladeMamono
+		.include "code/ages/balladeMamono.s"
+	.ends
+
+	 ; BALLADE: la carte au trésor (INTERAC_BALLADE_CREUSE $03, au rocher de la veuve)
+	 m_section_superfree Ballade_Tresor namespace balladeTresor
+		.include "code/ages/balladeTresor.s"
+	.ends
+
+	 ; BALLADE: les gardes de la Tour et la boîte en carton (INTERAC_BALLADE_CREUSE $04-$07)
+	 m_section_superfree Ballade_Gardes namespace balladeGardes
+		.include "code/ages/balladeGardes.s"
+	.ends
+
+	 ; BALLADE: l'étage dans le noir, le 4F de la Tour (INTERAC_BALLADE_CREUSE $29)
+	 m_section_superfree Ballade_Dark namespace balladeDark
+		.include "code/ages/balladeDark.s"
+	.ends
+	; (les yeux dans le noir : une tuile, à une adresse multiple de 16 pour la DMA)
+	.section Ballade_DarkGfx ALIGN 16 SUPERFREE
+darkEyesGfx:
+		.db $ff $ff $ff $ff $ff $ff $ff $f3 $ff $f3 $ff $f3 $ff $ff $ff $ff
+	.ends
+
+	 ; BALLADE: les énigmes de blocs des donjons (INTERAC_BALLADE_CREUSE $2a)
+	 m_section_superfree Ballade_Puzzles namespace balladePuzzles
+		.include "code/ages/balladePuzzles.s"
+	.ends
+
+	 ; BALLADE: la Tour Sans-Nuit, Link prisonnier (INTERAC_BALLADE_OBJECT $62-$65, INTERAC_MARINE $0a)
+	 m_section_superfree Ballade_Prison namespace balladePrison
+		.include "code/ages/balladePrison.s"
+	.ends
+
+	 ; BALLADE: le Terrier des Serpents (INTERAC_BALLADE_CREUSE $0a-$0f)
+	 m_section_superfree Ballade_Terrier namespace balladeTerrier
+		.include "code/ages/balladeTerrier.s"
+	.ends
+
+	 ; BALLADE: Dark Link (la Tour Sans-Nuit, 2F) : son duel (ENEMY_LINK_MIMIC)
+	 m_section_superfree Ballade_DarkLink namespace balladeDarkLink
+		.include "code/ages/balladeDarkLink.s"
+	.ends
+
+	 ; BALLADE: après la fin, sur la carte : ce qui reste à trouver
+	 m_section_superfree Ballade_MapMarks namespace balladeMapMarks
+		.include "code/ages/balladeMapMarks.s"
+	.ends
+
+	 ; BALLADE: pas d'une île à l'autre par les bords de l'écran
+	 m_section_superfree Ballade_Islands namespace balladeIslands
+		.include "code/ages/balladeIslands.s"
+	.ends
+
+	 ; BALLADE: le menu de voyage du Bateau-Rondin et des Arbres-Passages (tools/make_voyage.py)
+	 m_section_superfree Ballade_Voyage namespace balladeVoyage
+		.include "code/ages/balladeVoyage.s"
+	.ends
+	 m_section_superfree Ballade_VoyageGfx ALIGN $10
+		.include "code/ages/balladeVoyageGfx.s"
+	.ends
+
+	 ; BALLADE: la liste des musiques, sur l'île de Marine (tools/make_musiques.py) ; les noms : une banque par langue
+	 m_section_superfree Ballade_Musiques namespace balladeMusiques
+		.include "code/ages/balladeMusiques.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesGfx ALIGN $10
+		.include "code/ages/balladeMusiquesGfx.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesFr ALIGN $10
+		.include "code/ages/balladeMusiquesFr.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesEn ALIGN $10
+		.include "code/ages/balladeMusiquesEn.s"
+	.ends
+
+	 ; BALLADE: la salle secrète de l'île de Marine, quand tout le monde y est
+	 m_section_superfree Ballade_Foule namespace balladeFoule
+		.include "code/ages/balladeFoule.s"
+	.ends
+
+	 ; BALLADE: les picross de Zelda (tools/make_picross.py) ; les noms : une banque par langue
+	 m_section_superfree Ballade_Picross namespace balladePicross
+		.include "code/ages/balladePicross.s"
+	.ends
+	 m_section_superfree Ballade_PicrossGfx ALIGN $10
+		.include "code/ages/balladePicrossGfx.s"
+	.ends
+	 m_section_superfree Ballade_PicrossFr ALIGN $10
+		.include "code/ages/balladePicrossFr.s"
+	.ends
+	 m_section_superfree Ballade_PicrossEn ALIGN $10
+		.include "code/ages/balladePicrossEn.s"
+	.ends
+	 ; (la leçon de picross : tools/make_lecon.py)
+	 m_section_superfree Ballade_LeconGfx ALIGN $10
+		.include "code/ages/balladeLeconGfx.s"
+	.ends
+
+	 ; BALLADE: la progression vers le 100 % (le menu, 3e page, B)
+	 m_section_superfree Ballade_Tracker namespace balladeTracker
+		.include "code/ages/balladeTracker.s"
+	.ends
+
+	 ; BALLADE: la fin du jeu et l'après-jeu (INTERAC_BALLADE_CREUSE $10-$18)
+	 m_section_superfree Ballade_Fin namespace balladeFin
+		.include "code/ages/balladeFin.s"
+	.ends
+
+	 ; BALLADE: les Songes des Héros, au Nid des Vents (INTERAC_BALLADE_CREUSE $1c-$22)
+	 m_section_superfree Ballade_Songes namespace balladeSonges
+		.include "code/ages/balladeSonges.s"
+	.ends
+
+	 ; BALLADE: INTERAC_BALLADE_CREUSE : le code de chaque sous-type
+	 m_section_superfree Ballade_Dispatch namespace balladeDispatch
+		.include "code/ages/balladeDispatch.s"
+	.ends
+
+	 ; BALLADE: le menu de test caché (HAUT tenu 5 s à l'écran titre)
+	 m_section_superfree Ballade_Debug namespace balladeDebug
+		.include "code/ages/balladeDebug.s"
+	.ends
+
+	 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT)
+	 m_section_superfree Ballade_Objects namespace balladeObjects
+		.include "code/ages/balladeObjects.s"
+	.ends
+
+	 ; BALLADE: le contre parfait (comme dans Onimusha)
+	 m_section_superfree Ballade_Parry namespace balladeParry
+		.include "code/ages/balladeParry.s"
+	.ends
+
+	 ; BALLADE: la barre d'état en bas de l'écran (option, comme dans Link's Awakening)
+	 m_section_superfree Ballade_HudBas namespace balladeHudBas
+		.include "code/ages/balladeHudBas.s"
 	.ends
 
 	 ; This section can't be superfree, since it must be in the same bank as section
@@ -509,6 +720,7 @@ m_section_free Ages_Interactions_Bank0b NAMESPACE agesInteractionsBank0b
 	 m_section_free Scripts namespace mainScripts
 		.include "code/scripting.s"
 		.include "scripts/ages/scripts.s"
+		.include "scripts/ages/ballade.s" ; BALLADE
 	.ends
 
 
@@ -702,6 +914,13 @@ m_section_free Ages_Interactions_Bank10 NAMESPACE agesInteractionsBank10
 	.include "object_code/ages/interactions/timeportalSpawner.s"
 	.include "object_code/ages/interactions/knowItAllBird.s"
 	.include "object_code/ages/interactions/raft.s"
+	.include "object_code/ages/interactions/marine.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeNpc.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeDreamFx.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeRhythm.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeCreuse.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeDebug.s" ; BALLADE
+	.include "object_code/ages/interactions/balladeObject.s" ; BALLADE
 .ends
 
 
@@ -1092,26 +1311,9 @@ data_5951:
 ; In Seasons these sprites are located elsewhere
 
 titlescreenMakuSeedSprite:
-	.db $13
-	.db $48 $90 $62 $06
-	.db $42 $8e $68 $06
-	.db $51 $7a $56 $04
-	.db $50 $82 $74 $04
-	.db $58 $7a $6a $07
-	.db $58 $82 $6c $07
-	.db $58 $8a $6e $07
-	.db $54 $8a $54 $03
-	.db $54 $82 $52 $03
-	.db $54 $7a $50 $03
-	.db $64 $7a $70 $03
-	.db $64 $82 $72 $03
-	.db $64 $8a $70 $23
-	.db $40 $86 $66 $06
-	.db $40 $7f $64 $06
-	.db $41 $70 $60 $06
-	.db $55 $76 $5a $06
-	.db $44 $68 $5e $26
-	.db $74 $00 $46 $02
+	; BALLADE: pas de graine Bojo sur l'écran titre de Gulls of Life (ses 19 sprites sont enlevés : la
+	; banque était pleine)
+	.db $00
 
 titlescreenPressStartSprites:
 	.db $0a
@@ -1329,3 +1531,10 @@ oamData_7249:
 
 ; HACK-BASE: Expanded tileset data
 .include {"{GAME_DATA_DIR}/expandedTilesets.s"}
+
+
+; BALLADE: le texte français (deuxième langue, banques $71 et suivantes ; voir code/textbox.s)
+.include {"{BUILD_DIR}/textDataFR.s"}
+
+; BALLADE: les lettres resserrées des dialogues (police, largeurs, code)
+.include "code/ages/balladeTightText.s"

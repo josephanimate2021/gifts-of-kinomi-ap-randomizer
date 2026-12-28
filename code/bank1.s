@@ -333,10 +333,19 @@ screenTransitionState2:
 	; Check leftmost map boundary
 	ld a,e
 	and $0f
-	jr nz,@doneBoundaryChecks
+	jr nz,+
 	ld a,c
 	cp DIR_LEFT
 	ret z
++
+	; BALLADE: pas d'une île à l'autre par les bords (balladeIslands.s ; on passait de
+	; Hameau-Grelot à l'île des Échos, et partout à la nage)
+	push bc
+	callab balladeIslands.blockedCrossing
+	ld a,b
+	pop bc
+	or a
+	ret nz
 
 @doneBoundaryChecks:
 	; Skip hazard checks if underwater
@@ -378,12 +387,15 @@ screenTransitionState2:
 	jr c,@fail
 
 .ifdef ROM_AGES
-	ld a,TREASURE_MERMAID_SUIT
-	call checkTreasureObtained
-	ret c
+	; BALLADE: jamais de changement d'écran sur la mer profonde ($fc), même avec les Écailles de
+	; Sirène : les îles ne se rejoignent qu'en Bateau-Rondin, et de l'arène du forain (5:ea) on nageait
+	; jusque dans une salle d'Ages (tools/test_bords.py)
 	ld a,(wObjectTileIndex)
 	cp TILEINDEX_DEEP_WATER
 	jr z,@fail
+	ld a,TREASURE_MERMAID_SUIT
+	call checkTreasureObtained
+	ret c
 .endif
 
 	ld a,TREASURE_FLIPPERS
@@ -3288,8 +3300,14 @@ checkUpdateDungeonMinimap:
 	ret nz
 
 	bit TILESETFLAG_BIT_OUTDOORS,a
-	jr nz,@setMinimapRoom
-
+	jr z,+
+	; BALLADE: une salle « dehors » des groupes 4-5 (les Songes des Héros, les jeux du forain) : la
+	; carte reste sur la dernière case de l'archipel (sinon Link y est hors de la carte)
+	ld a,(wActiveGroup)
+	cp $04
+	ret nc
+	jr @setMinimapRoom
++
 	bit TILESETFLAG_BIT_DUNGEON,a
 	ret z
 
@@ -3340,6 +3358,12 @@ initializeGame:
 	ld a,PALH_0f
 	call loadPaletteHeader
 
+	; BALLADE: pas de boutique GBA chez nous : ce correctif déplaçait le point de retour quand on
+	; sauvegardait en 1:58 (la corniche du Nid des Vents) ou en 3:fe
+	.ifdef ROM_AGES
+		jr +++
+	.endif
+
 	; This code might be checking if you saved in the advance shop?
 	ldh a,(<hGameboyType)
 	rlca
@@ -3373,6 +3397,10 @@ initializeGame:
 	ld c,$03
 	call loadDeathRespawnBufferPreset
 +++
+	; BALLADE: code secret de l'écran titre -> la salle de test du boss en rythme
+	callab balladeRhythm.checkTestStart
+	; BALLADE: menu de test caché (HAUT tenu 5 s à l'écran titre) -> la salle du menu
+	callab balladeDebug.checkStart
 	ld a,(wFileIsLinkedGame)
 	ld (wIsLinkedGame),a
 	ld hl,wDeathRespawnBuffer
@@ -3487,8 +3515,25 @@ loadingRoom:
 	call clearScreenVariablesAndWramBank1
 	call clearStaticObjects
 	call stopTextThread
+.ifdef ROM_AGES
+	; BALLADE: en entrant dans une maison ou en en sortant (du groupe 1 au 3, du 0 au 2, et
+	; inversement), la musique continue si c'est la même (elle recommençait)
+	ld a,(wActiveGroup)
+	cp $04
+	jr nc,+
+	ld b,a
+	ld a,(wWarpDestGroup)
+	and $7f
+	cp $04
+	jr nc,+
+	xor b
+	cp $02
+	jr z,++
++
+.endif
 	ld a,$ff
 	ld (wActiveMusic),a
+++
 	call applyWarpDest
 
 ;;
@@ -3589,6 +3634,8 @@ standardGameState:
 	.dw cutscene1f
 	.dw cutscene20
 	.dw cutscene21
+	.dw cutscene22 ; BALLADE: les photos de Cocolint
+	.dw cutscene23 ; BALLADE: le générique qui défile
 .endif
 
 
@@ -3641,7 +3688,7 @@ cutscene01:
 	; Returns if a menu is being displayed
 
 .ifdef ROM_AGES
-	call updatePirateShip
+	;call updatePirateShip ; BALLADE: pas de bateau pirate d'Ages dans nos eaux
 	call updateAllObjects
 	call checkUpdateUnderwaterWaves
 	callab roomInitialization.func_02_7a3a
@@ -4188,6 +4235,8 @@ checkPlayRoomMusic:
 	ld a, MUS_SADNESS
 	ld (wActiveMusic2),a
 ++
+	; BALLADE: sur l'île de Marine, la musique choisie avec Zelda
+	callab balladeMusiques.roomMusic
 .endif
 
 	ld a,(wActiveMusic2)
@@ -4215,6 +4264,11 @@ checkDisplayEraOrSeasonInfo:
 	ld a,(wSentBackByStrangeForce)
 	dec a
 	ret z
+
+	; BALLADE: pas de soleil sur l'écran du volley (code/ages/balladeFin.s)
+	ld a,(wBalladeVolleyState)
+	or a
+	ret nz
 
 	ld a,(wTilesetFlags)
 	bit TILESETFLAG_BIT_LARGE_INDOORS,a
@@ -4452,9 +4506,9 @@ clearEyePuzzleVars:
 		.dw mapTransitionGroup7Data
 
 	mapTransitionGroup0Data:
-		.db $70 $00 ; ForestScrambler
-		.db $71 $00 ; ForestScrambler
-		.db $72 $00 ; ForestScrambler
+		;.db $70 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
+		;.db $71 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
+		;.db $72 $00 ; ForestScrambler ; BALLADE: salle à nous (tools/check_ages.py)
 		.db $80 $00 ; ForestScrambler
 		.db $81 $00 ; ForestScrambler
 		.db $82 $00 ; ForestScrambler

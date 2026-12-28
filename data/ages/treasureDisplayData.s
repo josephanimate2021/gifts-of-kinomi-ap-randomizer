@@ -87,9 +87,9 @@ treasureDisplayData_standard:
 	.db $00,                         $88, $00, $00, $00, $ff, <TX_0940 ; X TREASURE_SHOOTER (0x0f)
 	.db $00,                         $00, $00, $00, $00, $ff, <TX_0900 ; TREASURE_10 (0x10)
 	.db TREASURE_HARP,               $00, $00, $00, $00, $05, <TX_0941 ; X TREASURE_HARP (0x11)
-	.db $00,                         $00, $00, $00, $00, $ff, <TX_0900 ; TREASURE_12 (0x12)
+	.db $00,                         $a3, $05, $a4, $05, $ff, <TX_0942 ; TREASURE_12 (0x12) BALLADE: l'Ocarina de Zelda
 	.db $00,                         $07, $00, $07, $00, $ff, <TX_0900 ; TREASURE_SLINGSHOT (0x13)
-	.db $00,                         $00, $00, $00, $00, $ff, <TX_0900 ; TREASURE_14 (0x14)
+	.db $00,                         $a7, $03, $a8, $03, $ff, <TX_0943 ; TREASURE_14 (0x14) BALLADE: le Sablier
 	.db $00,                         $9b, $04, $00, $00, $ff, <TX_092a ; TREASURE_SHOVEL (0x15)
 	.db TREASURE_BRACELET,           $99, $05, $00, $00, $00, <TX_092b ; X TREASURE_BRACELET (0x16)
 	.db TREASURE_FEATHER,            $96, $04, $00, $00, $ff, <TX_092c ; X TREASURE_FEATHER (0x17)
@@ -200,7 +200,7 @@ treasureDisplayData_bracelet:
 treasureDisplayData_trade:
 	.db TREASURE_TRADEITEM, $c0, $05, $c1, $05, $ff, <TX_0909 ; Poe clock
 	.db TREASURE_TRADEITEM, $c2, $02, $c2, $22, $ff, <TX_090a ; Stationery
-	.db TREASURE_TRADEITEM, $c3, $00, $c4, $00, $ff, <TX_090b ; Stink bag
+	.db TREASURE_TRADEITEM, $c3, $05, $c4, $05, $ff, <TX_090b ; Stink bag ; BALLADE: le tableau de la mer (palette 5)
 	.db TREASURE_TRADEITEM, $c5, $03, $c6, $03, $ff, <TX_090c ; Tasty meat
 	.db TREASURE_TRADEITEM, $c7, $03, $c8, $03, $ff, <TX_090d ; Doggy mask
 	.db TREASURE_TRADEITEM, $c9, $01, $ca, $01, $ff, <TX_090e ; Dumbbell
@@ -222,7 +222,8 @@ treasureDisplayData_harp:
 	.db $00, $02, $04, $02, $00, $05, <TX_0941 ; No song?
 	.db $00, $a3, $00, $a4, $00, $05, <TX_0941 ; Tune of echoes
 	.db $00, $a7, $03, $a8, $03, $05, <TX_0941 ; Tune of currents
-	.db $00, $ab, $01, $ac, $01, $05, <TX_0941 ; Tune of ages
+	; BALLADE: la Lanterne des Songes (art/lanterne.txt), sans le petit symbole de l'air joué
+	.db $00, $ab, $01, $ac, $01, $ff, <TX_0941 ; Tune of ages
 
 treasureDisplayData_tuniNut:
 	.db TREASURE_TUNI_NUT, $f3, $05, $f4, $05, $ff, <TX_0957 ; Broken

@@ -67,6 +67,17 @@ loadTilesetData_body:
 	; HACK-BASE: Set wLayoutGroupOverride (usually $ff for no override)
 	ldh a,(<hFF8B)
 	ld (wLayoutGroupOverride),a
+
+	; BALLADE: l'écran du volley (3:2c, tools/make_terrain_volley.py) : le décor de l'île de Marine, avec
+	; ses couleurs à lui (le ciel, la mer, le sable, les palmiers)
+	ld a,(wActiveGroup)
+	cp $03
+	ret nz
+	ld a,(wActiveRoom)
+	cp $2c
+	ret nz
+	ld a,PALH_BALLADE_VOLLEY
+	ld (wTilesetPalette),a
 	ret
 
 ;;
@@ -75,16 +86,10 @@ loadTilesetData_body:
 ;
 ; @param[out]	a,b	The corrected group number
 getAdjustedRoomGroup:
+	; BALLADE: jamais d'échange de salle (ROOMFLAG_LAYOUTSWAP) : nos îles ne s'en servent pas, et les
+	; groupes 2 et 3 sont nos maisons ; une sauvegarde au drapeau $01 (la chanteuse) retrouve 1:b3
 	ld a,(wActiveGroup)
 	ld b,a
-	cp $02
-	ret nc
-	call getThisRoomFlags
-	rrca ; Check ROOMFLAG_LAYOUTSWAP
-	jr nc,+
-	set 1,b
-+
-	ld a,b
 	ret
 
 ;;
@@ -99,6 +104,10 @@ checkTilesetOverride:
 
 	call @checkJabuFlooded
 	ret c
+
+	; BALLADE: 0:16-0:37 sont le Songe de la Lagune (sans compagnon, Ages chargeait la disposition
+	; d'un autre groupe : de vieilles salles des Hauteurs de Nuun à la place des nôtres)
+	jr @@noChange
 
 	; Check for Nuun Highlands
 	ld a,(wActiveGroup)
@@ -161,6 +170,8 @@ checkTilesetOverride:
 	ret
 
 @checkJabuFlooded:
+	; BALLADE: le donjon 7 est le Palais Givré (pas le ventre de Jabu-Jabu et ses étages inondés)
+	jr @@noChange
 	ld a,(wDungeonIndex)
 	cp $07
 	jr nz,@@noChange

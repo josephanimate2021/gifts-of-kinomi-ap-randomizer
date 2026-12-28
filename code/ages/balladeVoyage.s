@@ -1,0 +1,396 @@
+; ==================================================================================================
+; BALLADE: le menu de voyage du Bateau-Rondin et des Arbres-Passages (MENU_BALLADE_VOYAGE, un menu du
+; jeu, comme Select).
+; Une ligne par île : son dessin, son numéro, son nom ; celles pas encore
+; repérées : « ? ». Après la fin, il y en a une 9e : la liste monte d'une ligne pour elle. Le ciel, la
+; mer, le cadre, la flèche rouge (« tu es ici ») : comme la carte.
+; Haut / Bas : l'île ; A : on y va ; B, Start ou Select : on reste.
+;
+; Ouvert par balladeObjects.raft : l'adresse haute de l'objet dans wcbaa+1 ; il donne le nombre d'îles
+; repérées (var38) et l'île où l'on est (var39) ; le menu met l'île choisie (0 = la Brume) dans var38,
+; ou $ff.
+; Les images : tools/make_voyage.py (balladeVoyageGfx.s, balladeVoyageData.s), art/voyage.txt.
+; ==================================================================================================
+.define voyageCursor wMenuUnionStart	; la ligne choisie : l'île (1 = la Brume)
+.define voyageKnown wMenuUnionStart+1	; le nombre d'îles repérées (2-9)
+.define voyageHere wMenuUnionStart+2	; l'île où l'on est (1-9)
+.define voyageScroll wMenuUnionStart+3	; 1 : la liste commence à la 2e île
+
+main:
+	; Ouvert par l'ocarina (balladeObjects.playOcarina ; pas d'objet) : la liste des musiques. Par Zelda
+	; (balladeFin.zeldaVisit), pas par le Bateau-Rondin : cette liste, ou ses picross (var38 ; + $80 : la
+	; liste, demandée depuis un picross)
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	cp FIRST_INTERACTION_INDEX
+	jr c,@music
+	ld h,a
+	ld l,Interaction.id
+	ld a,(hl)
+	cp INTERAC_BALLADE_CREUSE
+	jr nz,+
+	ld l,Interaction.var38
+	ld a,(hl)
+	or a
+	jr z,@music
+	rlca
+	jr c,@music
+	jpab balladePicross.main
+@music:
+	jpab balladeMusiques.main
++
+	call clearOam
+	ld a,(wMenuActiveState)
+	or a
+	jp nz,@choose
+
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.var38
+	ldi a,(hl)
+	ld (voyageKnown),a
+	ld a,(hl)
+	inc a
+	ld (voyageHere),a
+	ld (voyageCursor),a
+	call @scroll
+
+	call disableLcd
+	ld hl,voyageSprites
+	ld de,$8000
+	ldbc VOYAGE_SPRITE_BLOCKS-1, :voyageSprites
+	call queueDmaTransfer
+	ld hl,voyageTilesFr
+	ld a,(wActiveLanguage)
+	or a
+	jr nz,+
+	ld hl,voyageTilesEn
++
+	ld de,$8801
+	ldbc $7f, :voyageTilesFr
+	push hl
+	call queueDmaTransfer
+	pop hl
+	ld bc,$0800
+	add hl,bc
+	ld de,$9001
+	ldbc $7f, :voyageTilesFr
+	call queueDmaTransfer
+	call @drawList
+	call @loadPalettes
+	ld a,$15
+	call loadGfxRegisterStateIndex
+	xor a
+	ldh (<hCameraX),a
+	ldh (<hCameraY),a
+	ld (wScreenOffsetX),a
+	ld (wScreenOffsetY),a
+	ld hl,wMenuActiveState
+	inc (hl)
+	call @drawSprites
+	jp fastFadeinFromWhite
+
+@choose:
+	call @drawSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	call getInputWithAutofire
+	ld c,a
+	and BTN_B | BTN_START | BTN_SELECT
+	jr nz,@cancel
+	bit BTN_BIT_A,c
+	jr nz,@go
+	ld hl,voyageCursor
+	ld a,(voyageKnown)
+	ld b,a
+	bit BTN_BIT_DOWN,c
+	jr nz,@down
+	bit BTN_BIT_UP,c
+	ret z
+	dec (hl)
+	jr nz,@moved
+	ld (hl),b
+	jr @moved
+@down:
+	ld a,(hl)
+	cp b
+	jr c,+
+	ld (hl),$00
++
+	inc (hl)
+@moved:
+	ld a,SND_MENU_MOVE
+	call playSound
+	call @scroll
+	jp nz,@drawList
+	jp @drawAttributes
+
+@go:
+	ld a,(voyageCursor)
+	dec a
+	ld c,SND_SELECTITEM
+	jr @close
+
+@cancel:
+	ld a,$ff
+	ld c,SND_CLOSEMENU
+
+; @param	a	La réponse (var38 de l'objet)
+; @param	c	Le son
+@close:
+	ld b,a
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld hl,wcbaa+1
+	ld a,(hl)
+	ld (hl),$00
+	ld h,a
+	ld l,Interaction.var38
+	ld (hl),b
+	ld a,c
+	call playSound
+	ld hl,wMenuLoadState
+	inc (hl)
+	jp fastFadeoutToWhite
+
+;;
+; La liste monte pour la 9e île, et redescend pour la 1re
+; @param[out]	zflag	Elle n'a pas bougé
+@scroll:
+	ld hl,voyageScroll
+	ld a,(voyageCursor)
+	cp $09
+	ld c,$01
+	jr z,+
+	dec a
+	ld a,$00
+	ret nz
+	ld c,a
++
+	ld a,(hl)
+	ld (hl),c
+	xor c
+	ret
+
+;;
+; L'île d'une ligne de l'écran
+; @param	b	La ligne (0-8)
+; @param[out]	a	L'île (1-9), 0 : le titre
+@getIsland:
+	ld a,b
+	or a
+	ret z
+	ld a,(voyageScroll)
+	add b
+	ret
+
+;;
+@drawList:
+	call @drawMap
+	jp @drawAttributes
+
+;;
+; La carte (w4TileMap) : le titre, puis les îles ; les noms sont dans voyageMapFr / En
+@drawMap:
+	ld a,:w4TileMap
+	ld ($ff00+R_SVBK),a
+	ld de,w4TileMap
+	ld b,$00
+@@line:
+	push bc
+	push de
+	call @getIsland
+	or a
+	jr z,+
+	; l'île n : 2n - 1 (son nom) ou 2n (« ? »)
+	ld c,a
+	add a
+	dec a
+	ld b,a
+	ld a,(voyageKnown)
+	cp c
+	ld a,b
+	jr nc,+
+	inc a
++
+	; fois 40 (deux rangées de 20 tuiles)
+	ld l,a
+	ld h,$00
+	add hl,hl
+	add hl,hl
+	add hl,hl
+	ld d,h
+	ld e,l
+	add hl,hl
+	add hl,hl
+	add hl,de
+	ld de,voyageMapFr
+	ld a,(wActiveLanguage)
+	or a
+	jr nz,+
+	ld de,voyageMapEn
++
+	add hl,de
+	pop de
+	ld c,$02
+@@row:
+	ld b,20
+	call copyMemory
+	ld a,e
+	add 12
+	ld e,a
+	jr nc,+
+	inc d
++
+	dec c
+	jr nz,@@row
+	pop bc
+	inc b
+	ld a,b
+	cp $09
+	jr c,@@line
+	ret
+
+;;
+; Les palettes des lignes (w4AttributeMap), puis la carte et elles vont à l'écran
+@drawAttributes:
+	ld a,:w4AttributeMap
+	ld ($ff00+R_SVBK),a
+	ld hl,w4AttributeMap
+	ld b,$00
+@@line:
+	call @getIsland
+	ld c,a
+	or a
+	ld e,$08	; (le bit 3 : les tuiles de la banque 1)
+	jr z,@@fill
+	ld e,$0a
+	ld a,(voyageCursor)
+	cp c
+	jr z,@@fill
+	ld a,(voyageKnown)
+	cp c
+	ld e,$09
+	jr nc,@@fill
+	ld e,$0b
+@@fill:
+	ld c,64
+	ld a,e
+-
+	ldi (hl),a
+	dec c
+	jr nz,-
+	inc b
+	ld a,b
+	cp $09
+	jr c,@@line
+	ld a,UNCMP_GFXH_12
+	jp loadUncompressedGfxHeader
+
+;;
+; Les dessins des îles repérées ; celui de l'île choisie saute, dans son cadre (devant tout : le premier) ;
+; la flèche rouge, où l'on est ; une flèche, s'il y a une île de plus en bas ou en haut
+@drawSprites:
+	ld a,(voyageScroll)
+	ld b,a
+	ld a,(voyageCursor)
+	sub b
+	swap a
+	ld b,a
+	ld hl,voyage_cadre
+	call @@put
+	ld a,(voyageKnown)
+	cp $09
+	jr c,+
+	ld a,(wFrameCounter)
+	and $20
+	jr z,+
+	ld a,(voyageScroll)
+	or a
+	ldbc $80,$00
+	ld hl,voyage_suite
+	jr z,++
+	ld b,$10
+	ld hl,voyage_retour
+++
+	call addSpritesToOam_withOffset
++
+	ld b,$00
+@@line:
+	push bc
+	call @getIsland
+	ld c,a
+	or a
+	jr z,@@next
+	ld a,(voyageKnown)
+	cp c
+	jr c,@@next
+	ld a,b
+	swap a
+	ld b,a		; y = la ligne * 16
+	ld a,(voyageHere)
+	cp c
+	jr nz,+
+	ld a,(wFrameCounter)
+	and $20
+	ld hl,voyage_ici
+	call z,@@put
++
+	ld a,(voyageCursor)
+	cp c
+	jr nz,@@icon
+	ld a,(wFrameCounter)
+	rrca
+	rrca
+	and $07
+	ld hl,@hop
+	rst_addAToHl
+	ld a,b
+	sub (hl)
+	ld b,a
+@@icon:
+	ld a,c
+	dec a
+	ld hl,voyageIcons
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	call @@put
+@@next:
+	pop bc
+	inc b
+	ld a,b
+	cp $09
+	jr c,@@line
+	ret
+
+@@put:
+	push bc
+	ld c,$00
+	call addSpritesToOam_withOffset
+	pop bc
+	ret
+
+@hop:
+	.db 0 1 2 2 2 1 0 0
+
+;;
+; Les couleurs, dans les palettes « de base » (le fondu part de là)
+@loadPalettes:
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,voyageBgPalettes
+	ld de,w2TilesetBgPalettes
+	ld b,$20
+	call copyMemory
+	ld hl,voyageSpritePalettes
+	ld de,w2TilesetSprPalettes
+	ld b,$40
+	jp copyMemory
+
+.include "code/ages/balladeVoyageData.s"

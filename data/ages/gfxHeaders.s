@@ -30,7 +30,7 @@
 ; copy the data quickly enough to fit within vblank. If you need to draw stuff while the screen is
 ; on, see the "queueDmaTransfer" function or "data/{game}/uniqueGfxHeaders.s".
 
-.define NUM_GFX_HEADERS $bb
+.define NUM_GFX_HEADERS $d6 ; BALLADE: +2 (GFXH_FILM, GFXH_TITLE), +12 (menus en français), +8 (noms des donjons 1-8 en français), +3 (les photos de Cocolint), +2 (le Terrier et la Fosse en français)
 
 gfxHeaderTable:
 	.repeat NUM_GFX_HEADERS index COUNT
@@ -198,7 +198,7 @@ m_GfxHeaderStart $18, GFXH_DUNGEON_8_BLURB
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $19, GFXH_DUNGEON_9_BLURB
-	m_GfxHeader gfx_blurb_blacktowerturret, $8c00
+	m_GfxHeader gfx_blurb_fosse, $8c00 ; BALLADE: la Fosse de Bulle (tools/make_blurbs.py ; c'était « Black Tower Turret »)
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $1a, GFXH_DUNGEON_A_BLURB
@@ -206,7 +206,7 @@ m_GfxHeaderStart $1a, GFXH_DUNGEON_A_BLURB
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $1b, GFXH_DUNGEON_B_BLURB
-	m_GfxHeader gfx_blurb_heroscave, $8c00
+	m_GfxHeader gfx_blurb_terrier, $8c00 ; BALLADE: le Terrier des Serpents (tools/make_blurbs.py ; c'était « Ancient Tomb »)
 	m_GfxHeaderEnd
 
 m_GfxHeaderStart $1c, GFXH_DUNGEON_C_BLURB
@@ -969,4 +969,220 @@ m_GfxHeaderStart $b8, GFXH_TWINROVA_LAVA_LAYOUT
 
 m_GfxHeaderStart $b9, GFXH_TWINROVA_NORMAL_LAYOUT
 	m_GfxHeader oth_twinrova_normal_layout, wRoomLayout
+	m_GfxHeaderEnd
+
+; BALLADE: film d'ouverture (code/ages/cutscenes/film.s)
+m_GfxHeaderStart $bb, GFXH_FILM
+	m_GfxHeader spr_film, $8000
+	m_GfxHeader gfx_film_bg, $9000
+	m_GfxHeader map_film_bg, $9800
+	m_GfxHeader flg_film_bg, $9801
+	m_GfxHeaderEnd
+
+; BALLADE: l'écran titre de Gulls of Life (tools/make_title.py) ; « PRESS START » reste celui d'Ages
+m_GfxHeaderStart $bc, GFXH_TITLE
+	m_GfxHeader spr_title_gull, $8000
+	m_GfxHeader spr_titlescreen_sprites, $8380
+	m_GfxHeader gfx_title_bg, $8800
+	m_GfxHeader gfx_title_bg_2, $9000
+	m_GfxHeader map_title_bg, $9800
+	m_GfxHeader flg_title_bg, $9801
+	m_GfxHeaderEnd
+
+; BALLADE: menus en français (tools/make_menus_fr.py). Mêmes listes que les headers anglais, avec
+; les images *_fr ; loadGfxHeader les prend à leur place quand wActiveLanguage = 1
+; (balladeLangGfxHeader, code/bank0.s).
+m_GfxHeaderStart $bd, GFXH_FILE_MENU_WITH_MESSAGE_SPEED_FR
+	m_GfxHeader map_file_menu_message_speed, w4TileMap+$240
+	m_GfxHeader flg_file_menu_message_speed, w4AttributeMap+$240
+	; Fall through
+m_GfxHeaderStart $be, GFXH_FILE_MENU_FR
+	m_GfxHeader spr_din_1, $8001, $06
+	m_GfxHeader spr_nayru_1, $8061, $04
+	m_GfxHeader gfx_messagespeed_fr, $9200
+	m_GfxHeader gfx_pickafile_2_fr, $8801
+	m_GfxHeader gfx_copy_fr, $8a01
+	m_GfxHeader gfx_erase_fr, $8aa1
+	m_GfxHeader map_file_menu_top, w4TileMap
+	m_GfxHeader flg_file_menu_top, w4AttributeMap
+	m_GfxHeader map_file_menu_middle, w4TileMap+$0a0
+	m_GfxHeader flg_file_menu_middle, w4AttributeMap+$0a0
+	m_GfxHeader map_file_menu_bottom, w4TileMap+$1e0
+	m_GfxHeader flg_file_menu_bottom, w4AttributeMap+$1e0
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $bf, GFXH_FILE_MENU_COPY_FR
+	m_GfxHeader gfx_copywhatwhere_fr, $8801
+	m_GfxHeader gfx_quit_2_fr, $8a01
+	m_GfxHeader gfx_copy_fr, $8aa1
+	m_GfxHeader map_file_menu_top, w4TileMap
+	m_GfxHeader flg_file_menu_top, w4AttributeMap
+	m_GfxHeader map_file_menu_copy, w4TileMap+$0a0
+	m_GfxHeader flg_file_menu_copy, w4AttributeMap+$0a0
+	m_GfxHeader map_file_menu_bottom, w4TileMap+$1e0
+	m_GfxHeader flg_file_menu_bottom, w4AttributeMap+$1e0
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c0, GFXH_FILE_MENU_ERASE_FR
+	m_GfxHeader gfx_pickafile_fr, $8801
+	m_GfxHeader gfx_quit_2_fr, $8a01
+	m_GfxHeader gfx_erase_fr, $8aa1
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c1, GFXH_NAME_ENTRY_FR
+	m_GfxHeader gfx_name_fr, $8801
+	m_GfxHeader map_name_entry_top, w4TileMap
+	m_GfxHeader flg_name_entry_top, w4AttributeMap
+	m_GfxHeader map_name_entry_middle, w4TileMap+$0a0
+	m_GfxHeader flg_name_entry_middle, w4AttributeMap+$0a0
+	m_GfxHeader map_name_entry_bottom, w4TileMap+$1e0
+	m_GfxHeader flg_name_entry_bottom, w4AttributeMap+$1e0
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c2, GFXH_NEW_FILE_OPTIONS_FR
+	m_GfxHeader gfx_newfilescreen_fr, $8801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c3, GFXH_SAVE_MENU_GFX_FR
+	m_GfxHeader gfx_savescreen_fr, $8801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c4, GFXH_GAME_OVER_GFX_FR
+	m_GfxHeader gfx_gameover_fr, $8801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c5, GFXH_QUIT_GFX_FR
+	m_GfxHeader gfx_quit_fr, $8a01
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c6, GFXH_DONE_FR
+	m_GfxHeader gfx_done_fr, $8801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $c7, GFXH_ERROR_TEXT_FR
+	m_GfxHeader gfx_error_fr, $8801
+	m_GfxHeaderEnd
+
+; Inventaire : bouton « SAUV »
+m_GfxHeaderStart $c8, GFXH_INVENTORY_SCREEN_FR
+	m_GfxHeader gfx_inventory_hud_1, $8000
+	m_GfxHeader spr_present_past_symbols, $8300
+	m_GfxHeader spr_quest_items_5, $8400
+	m_GfxHeader spr_map_compass_keys_bookofseals, $8600
+	m_GfxHeader gfx_save_fr, $8600
+	m_GfxHeader gfx_blank, $8800
+	m_GfxHeader gfx_rings, $8a00
+	m_GfxHeader gfx_inventory_hud_2, $8e00
+	m_GfxHeader spr_item_icons_1_spr, $8001
+	m_GfxHeader spr_item_icons_2, $8201
+	m_GfxHeader spr_item_icons_3, $8401
+	m_GfxHeader spr_essences, $8601
+	m_GfxHeader spr_quest_items_1, $8801
+	m_GfxHeader spr_quest_items_2, $8a01
+	m_GfxHeader spr_quest_items_3, $8c01
+	m_GfxHeader spr_quest_items_4, $8e01
+	m_GfxHeader map_inventory_textbar, w4TileMap+$1e0
+	m_GfxHeader flg_inventory_textbar, w4AttributeMap+$1e0
+	m_GfxHeader map_inventory_screen_1, w4TileMap+$040
+	m_GfxHeader flg_inventory_screen_1, w4AttributeMap+$040
+	m_GfxHeaderEnd
+
+; Carte d'un donjon : le nom du Phare Éteint en français (tools/make_blurbs.py)
+m_GfxHeaderStart $c9, GFXH_DUNGEON_1_BLURB_FR
+	m_GfxHeader gfx_blurb_d1_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui du Coffre à Jouets
+m_GfxHeaderStart $ca, GFXH_DUNGEON_2_BLURB_FR
+	m_GfxHeader gfx_blurb_d2_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui du Récif Murmurant
+m_GfxHeaderStart $cb, GFXH_DUNGEON_3_BLURB_FR
+	m_GfxHeader gfx_blurb_d3_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui de la Forge Endormie
+m_GfxHeaderStart $cc, GFXH_DUNGEON_4_BLURB_FR
+	m_GfxHeader gfx_blurb_d4_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui de la Cathédrale des Échos
+m_GfxHeaderStart $cd, GFXH_DUNGEON_5_BLURB_FR
+	m_GfxHeader gfx_blurb_d5_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui de la Spirale Céleste
+m_GfxHeaderStart $ce, GFXH_DUNGEON_6_BLURB_FR
+	m_GfxHeader gfx_blurb_d6_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui du Palais Givré
+m_GfxHeaderStart $cf, GFXH_DUNGEON_7_BLURB_FR
+	m_GfxHeader gfx_blurb_d7_fr, $8c00
+	m_GfxHeaderEnd
+
+; ... et celui de la Tour Sans-Nuit
+m_GfxHeaderStart $d0, GFXH_DUNGEON_8_BLURB_FR
+	m_GfxHeader gfx_blurb_d8_fr, $8c00
+	m_GfxHeaderEnd
+
+; Anglais -> français (liste terminée par $00)
+balladeLangGfxHeaders:
+	.db GFXH_FILE_MENU_WITH_MESSAGE_SPEED,	GFXH_FILE_MENU_WITH_MESSAGE_SPEED_FR
+	.db GFXH_FILE_MENU,			GFXH_FILE_MENU_FR
+	.db GFXH_FILE_MENU_COPY,		GFXH_FILE_MENU_COPY_FR
+	.db GFXH_FILE_MENU_ERASE,		GFXH_FILE_MENU_ERASE_FR
+	.db GFXH_NAME_ENTRY,			GFXH_NAME_ENTRY_FR
+	.db GFXH_NEW_FILE_OPTIONS,		GFXH_NEW_FILE_OPTIONS_FR
+	.db GFXH_SAVE_MENU_GFX,			GFXH_SAVE_MENU_GFX_FR
+	.db GFXH_GAME_OVER_GFX,			GFXH_GAME_OVER_GFX_FR
+	.db GFXH_QUIT_GFX,			GFXH_QUIT_GFX_FR
+	.db GFXH_DONE,				GFXH_DONE_FR
+	.db GFXH_ERROR_TEXT,			GFXH_ERROR_TEXT_FR
+	.db GFXH_INVENTORY_SCREEN,		GFXH_INVENTORY_SCREEN_FR
+	.db GFXH_DUNGEON_1_BLURB,		GFXH_DUNGEON_1_BLURB_FR
+	.db GFXH_DUNGEON_2_BLURB,		GFXH_DUNGEON_2_BLURB_FR
+	.db GFXH_DUNGEON_3_BLURB,		GFXH_DUNGEON_3_BLURB_FR
+	.db GFXH_DUNGEON_4_BLURB,		GFXH_DUNGEON_4_BLURB_FR
+	.db GFXH_DUNGEON_5_BLURB,		GFXH_DUNGEON_5_BLURB_FR
+	.db GFXH_DUNGEON_6_BLURB,		GFXH_DUNGEON_6_BLURB_FR
+	.db GFXH_DUNGEON_7_BLURB,		GFXH_DUNGEON_7_BLURB_FR
+	.db GFXH_DUNGEON_8_BLURB,		GFXH_DUNGEON_8_BLURB_FR
+	.db GFXH_DUNGEON_B_BLURB,		GFXH_DUNGEON_B_BLURB_FR
+	.db GFXH_DUNGEON_9_BLURB,		GFXH_DUNGEON_9_BLURB_FR
+	.db $00
+
+; BALLADE: les photos de Cocolint (code/ages/cutscenes/photos.s, tools/make_photos.py) : les tuiles en
+; $8800 et $9100 (mode signé ; $9000-$90ff et $9400-$97ff restent au jeu : le fond et les lettres
+; de la boîte de texte), la carte et ses attributs
+m_GfxHeaderStart $d1, GFXH_PHOTO_1
+	m_GfxHeader gfx_photo_1, $8800
+	m_GfxHeader gfx_photo_1b, $9100
+	m_GfxHeader map_photo_1, $9800
+	m_GfxHeader flg_photo_1, $9801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $d2, GFXH_PHOTO_2
+	m_GfxHeader gfx_photo_2, $8800
+	m_GfxHeader gfx_photo_2b, $9100
+	m_GfxHeader map_photo_2, $9800
+	m_GfxHeader flg_photo_2, $9801
+	m_GfxHeaderEnd
+
+m_GfxHeaderStart $d3, GFXH_PHOTO_3
+	m_GfxHeader gfx_photo_3, $8800
+	m_GfxHeader gfx_photo_3b, $9100
+	m_GfxHeader map_photo_3, $9800
+	m_GfxHeader flg_photo_3, $9801
+	m_GfxHeaderEnd
+
+; Carte d'un donjon : le nom du Terrier des Serpents en français (tools/make_blurbs.py)
+m_GfxHeaderStart $d4, GFXH_DUNGEON_B_BLURB_FR
+	m_GfxHeader gfx_blurb_terrier_fr, $8c00
+	m_GfxHeaderEnd
+
+; Et celui de la Fosse de Bulle
+m_GfxHeaderStart $d5, GFXH_DUNGEON_9_BLURB_FR
+	m_GfxHeader gfx_blurb_fosse_fr, $8c00
 	m_GfxHeaderEnd

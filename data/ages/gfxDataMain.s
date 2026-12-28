@@ -516,3 +516,73 @@
 	m_GfxData flg_secret_list_menu ; $0e2a57
 	m_GfxData oth_twinrova_lava_layout ; $0e2aa2
 	m_GfxData oth_twinrova_normal_layout ; $0e2ad7
+
+	; BALLADE
+	m_GfxData spr_marine_gull
+	m_GfxData spr_marine_human
+	m_GfxData spr_ballade_objects
+	m_GfxData spr_ballade_gardes
+	m_GfxData spr_ballade_terrier
+	m_GfxData spr_ballade_rex
+	m_GfxData spr_ballade_ile
+	m_GfxData spr_ballade_grelot
+	m_GfxData spr_ballade_braise
+	m_GfxData spr_ballade_miroir
+	m_GfxData spr_ballade_tarkin
+	m_GfxData spr_ballade_pnj_1
+	m_GfxData spr_ballade_pnj_2
+	m_GfxData spr_ballade_pnj_3
+	m_GfxData spr_ballade_pnj_4
+	m_GfxData spr_ballade_moulin
+	m_GfxData spr_ballade_forain
+	m_GfxData spr_ballade_volley
+	m_GfxData spr_film
+	m_GfxData gfx_film_bg
+	m_GfxData map_film_bg
+	m_GfxData flg_film_bg
+	; BALLADE: les photos de Cocolint (tools/make_photos.py)
+	m_GfxData gfx_photo_1
+	m_GfxData gfx_photo_1b
+	m_GfxData map_photo_1
+	m_GfxData flg_photo_1
+	m_GfxData gfx_photo_2
+	m_GfxData gfx_photo_2b
+	m_GfxData map_photo_2
+	m_GfxData flg_photo_2
+	m_GfxData gfx_photo_3
+	m_GfxData gfx_photo_3b
+	m_GfxData map_photo_3
+	m_GfxData flg_photo_3
+	m_GfxData spr_title_gull
+	m_GfxData gfx_title_bg
+	m_GfxData gfx_title_bg_2
+	m_GfxData map_title_bg
+	m_GfxData flg_title_bg
+	; BALLADE: menus en français (tools/make_menus_fr.py)
+	m_GfxData gfx_pickafile_fr
+	m_GfxData gfx_pickafile_2_fr
+	m_GfxData gfx_gameover_fr
+	m_GfxData gfx_done_fr
+	m_GfxData gfx_error_fr
+	m_GfxData gfx_copywhatwhere_fr
+	m_GfxData gfx_savescreen_fr
+	m_GfxData gfx_newfilescreen_fr
+	m_GfxData gfx_copy_fr
+	m_GfxData gfx_erase_fr
+	m_GfxData gfx_quit_2_fr
+	m_GfxData gfx_quit_fr
+	m_GfxData gfx_name_fr
+	m_GfxData gfx_messagespeed_fr
+	m_GfxData gfx_save_fr
+	m_GfxData gfx_blurb_d1_fr
+	m_GfxData gfx_blurb_d2_fr
+	m_GfxData gfx_blurb_d3_fr
+	m_GfxData gfx_blurb_d4_fr
+	m_GfxData gfx_blurb_d5_fr
+	m_GfxData gfx_blurb_d6_fr
+	m_GfxData gfx_blurb_d7_fr
+	m_GfxData gfx_blurb_d8_fr
+	m_GfxData gfx_blurb_terrier
+	m_GfxData gfx_blurb_terrier_fr
+	m_GfxData gfx_blurb_fosse
+	m_GfxData gfx_blurb_fosse_fr

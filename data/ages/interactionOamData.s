@@ -309,6 +309,129 @@ interactionOamData5020e:
 	.db $08 $00 $00 $00
 	.db $08 $08 $02 $00
 
+; BALLADE: un seul sprite (un point du regard d'un garde)
+interactionOamDataBalladeTurn:
+	.db $02
+	.db $08 $00 $02 $60
+	.db $08 $08 $00 $60
+
+interactionOamDataBalladeOne:
+	.db $01
+	.db $08 $04 $00 $00
+
+; BALLADE: l'Insomnis à terre (32 x 16 : spr_ballade_braise images 5-6) ; B : il respire (un pixel
+; plus bas)
+interactionOamDataBalladeInsomnisA:
+	.db $04
+	.db $08 $f8 $00 $00
+	.db $08 $00 $02 $00
+	.db $08 $08 $04 $00
+	.db $08 $10 $06 $00
+interactionOamDataBalladeInsomnisB:
+	.db $04
+	.db $09 $f8 $00 $00
+	.db $09 $00 $02 $00
+	.db $09 $08 $04 $00
+	.db $09 $10 $06 $00
+
+; BALLADE: une grande image de 32 x 32 (le boss du Terrier) : quatre carrés de 16 x 16 (haut
+; gauche, haut droite, bas gauche, bas droite)
+interactionOamDataBalladeBig:
+	.db $08
+	.db $00 $f8 $00 $00
+	.db $00 $00 $02 $00
+	.db $00 $08 $04 $00
+	.db $00 $10 $06 $00
+	.db $10 $f8 $08 $00
+	.db $10 $00 $0a $00
+	.db $10 $08 $0c $00
+	.db $10 $10 $0e $00
+
+; BALLADE: les moulins (spr_ballade_moulin) : la même grande image, ses tuiles $10-$1f (les ailes en x)
+interactionOamDataBalladeBigB:
+	.db $08
+	.db $00 $f8 $10 $00
+	.db $00 $00 $12 $00
+	.db $00 $08 $14 $00
+	.db $00 $10 $16 $00
+	.db $10 $f8 $18 $00
+	.db $10 $00 $1a $00
+	.db $10 $08 $1c $00
+	.db $10 $10 $1e $00
+
+; BALLADE: les icônes des coffres du forain (spr_ballade_forain : 0 la bombe, palette 3 ; 1 le Moblin
+; masqué et 2 le Lynel, leurs vrais sprites, palette 2 comme dans le jeu : interactionData), une case
+; au-dessus du coffre
+interactionOamDataBalladeCoffreBombe:
+	.db $02
+	.db $f8 $00 $00 $00
+	.db $f8 $08 $02 $00
+interactionOamDataBalladeCoffreMonstre:
+	.db $02
+	.db $f8 $00 $04 $00
+	.db $f8 $08 $06 $00
+interactionOamDataBalladeCoffreLynel:
+	.db $02
+	.db $f8 $00 $08 $00
+	.db $f8 $08 $0a $00
+
+; BALLADE: le boss du Terrier qui marche (spr_ballade_rex, art/rex.txt) : le haut (avec blindage
+; tuiles $00-$07, sans $08-$0f) sur les pattes (pas A $10-$17, pas B $18-$1f)
+; avec blindage, pas A
+interactionOamDataRexA:
+	.db $08
+	.db $00 $f8 $00 $00
+	.db $00 $00 $02 $00
+	.db $00 $08 $04 $00
+	.db $00 $10 $06 $00
+	.db $10 $f8 $10 $00
+	.db $10 $00 $12 $00
+	.db $10 $08 $14 $00
+	.db $10 $10 $16 $00
+; avec blindage, pas B
+interactionOamDataRexB:
+	.db $08
+	.db $00 $f8 $00 $00
+	.db $00 $00 $02 $00
+	.db $00 $08 $04 $00
+	.db $00 $10 $06 $00
+	.db $10 $f8 $18 $00
+	.db $10 $00 $1a $00
+	.db $10 $08 $1c $00
+	.db $10 $10 $1e $00
+; sans blindage, pas A
+interactionOamDataRexHurtA:
+	.db $08
+	.db $00 $f8 $08 $00
+	.db $00 $00 $0a $00
+	.db $00 $08 $0c $00
+	.db $00 $10 $0e $00
+	.db $10 $f8 $10 $00
+	.db $10 $00 $12 $00
+	.db $10 $08 $14 $00
+	.db $10 $10 $16 $00
+; sans blindage, pas B
+; BALLADE: les quatre cibles du boss du Terrier en rythme (spr_ballade_rex image 7 : $1c la flèche
+; vers le haut, $1e vers la gauche) : gauche, bas (retournée), haut, droite (retournée), 16 pixels
+; d'écart
+interactionOamDataBalladeDanseCibles:
+	.db $04
+	.db $08 $ec $1e $00
+	.db $08 $fc $1c $40
+	.db $08 $0c $1c $00
+	.db $08 $1c $1e $20
+
+interactionOamDataRexHurtB:
+	.db $08
+	.db $00 $f8 $08 $00
+	.db $00 $00 $0a $00
+	.db $00 $08 $0c $00
+	.db $00 $10 $0e $00
+	.db $10 $f8 $18 $00
+	.db $10 $00 $1a $00
+	.db $10 $08 $1c $00
+	.db $10 $10 $1e $00
+
 interactionOamData50217:
 	.db $02
 	.db $08 $00 $00 $03

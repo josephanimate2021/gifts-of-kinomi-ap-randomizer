@@ -139,11 +139,15 @@ wMainStack:		dsb $60
 wMainStackTop:		.db	; $c110
 wThread0Stack: 		dsb $70
 wThread0StackTop: 	.db	; $c180
-wThread1Stack: 		dsb $a0
-wThread1StackTop: 	.db	; $c220
-wThread2Stack: 		dsb $50
-wThread2StackTop: 	.db	; $c270
-wThread3Stack: 		dsb $50
+; BALLADE: les fils des textes (2) et des couleurs (3) avaient $50 octets chacun. Quand le son et l'affichage les
+; interrompent en même temps, avec la barre en bas en plus (balladeHudBasVblank), il en faut 92 et 86 au pire
+; (mesurés) : le premier débordait sur la pile du jeu (1), qui plantait. On leur donne $20 et $10 de plus, pris au
+; jeu : s'il va plus bas que $c180, il tombe sur la pile du fil 0, qui ne sert que pendant l'intro.
+wThread1Stack: 		dsb $70
+wThread1StackTop: 	.db	; $c1f0
+wThread2Stack: 		dsb $70
+wThread2StackTop: 	.db	; $c260
+wThread3Stack: 		dsb $60
 wThread3StackTop: 	.db	; $c2c0
 
 wc2c0:
@@ -311,7 +315,17 @@ wPuddleAnimationPointer: ; $c4ba
 ; every 16 frames.
 	dw
 
-; $c4bb-$c4bf unused?
+; BALLADE: le volley contre Marine (code/ages/balladeFin.s) : le x de Marine sur le terrain
+wBalladeVolleyMarineX: ; $c4bc
+	db
+; la hauteur du saut de Marine, la hauteur du ballon
+wBalladeVolleyMarineJump: ; $c4bd
+	db
+wBalladeVolleyBallHeight: ; $c4be
+	db
+; Marine suit Link sur son île (1), avec son épée
+wBalladeMarineFollow: ; $c4bf
+	db
 
 .ENDS
 
@@ -335,7 +349,121 @@ wObjectsToDraw: ; $c500
 ; Must be aligned to $100 bytes.
 	dsb $80
 
-; $c580-$c5af unused?
+; BALLADE: le Mamono du forain, dans son arène (5:ea, code/ages/balladeMamono.s) : le niveau et
+; l'expérience de Link, les monstres placés (au premier coup de pelle), les monstres qui restent,
+; l'état (0 rien, 1 en jeu, 2 fini), le monstre montré (compteur, son emplacement d'ennemi, sa case),
+; les emplacements des cinq ennemis modèles (niveaux 1 à 5), la case du premier coup, du travail.
+; Les niveaux cachés des 104 cases : $cfc0-$cff3 (un demi-octet par case, voir balladeMamono.s).
+wBalladeMamonoLevel: ; $c580
+	db
+wBalladeMamonoXp: ; $c581
+	db
+wBalladeMamonoPlaced: ; $c582
+	db
+wBalladeMamonoLeft: ; $c583
+	db
+wBalladeMamonoState: ; $c584
+	db
+wBalladeMamonoShow: ; $c585
+	db
+wBalladeMamonoShowSlot: ; $c586
+	db
+wBalladeMamonoSlots: ; $c587
+	dsb 5
+wBalladeMamonoFirst: ; $c58c
+	db
+wBalladeMamonoTmp: ; $c58d
+	dsb 3
+; le jeu choisi chez le forain (0 Creuse-Rubis, 1 Mamono)
+wBalladeCreuseMode: ; $c590
+	db
+; Mamono : la case du monstre montré (position YX, numéro)
+wBalladeMamonoShowPos: ; $c591
+	db
+wBalladeMamonoShowIndex: ; $c592
+	db
+; BALLADE: la barre d'état en bas (code/ages/balladeHudBas.s) : 1 si elle est en bas pendant cette
+; image (2 dans un menu), 0 sinon ; le prochain événement de l'interruption d'affichage
+wBalladeHudBas: ; $c593
+	db
+wBalladeHudPhase: ; $c594
+	db
+; BALLADE: le Sifflet de Marine (code/ages/balladeMarine.s) : Link tombe et elle le rattrape (0 rien,
+; 1 il vient de tomber, 2 elle arrive en volant, 3 elle l'a rattrapé : il réapparaît sans dégâts)
+wBalladeCatch: ; $c595
+	db
+; BALLADE: les Songes des Héros (code/ages/balladeSonges.s) : les masques essayés (un bit chacun),
+; le masque que Link porte (1 à 3, 0 aucun)
+wBalladeSongesMasks: ; $c596
+	db
+wBalladeSongesWorn: ; $c597
+	db
+; (libre)
+wBalladeUnused98: ; $c598
+	db
+; BALLADE: le Mamono (code/ages/balladeMamono.s) : Link a été blessé (pas de « perfect »), des
+; cases vides à faire découvrir leurs voisines, la case regardée, les cases qu'on peut encore
+; découvrir à cette image
+wBalladeMamonoHurt: ; $c599
+	db
+wBalladeMamonoFlood: ; $c59a
+	db
+wBalladeMamonoScan: ; $c59b
+	db
+wBalladeMamonoBudget: ; $c59c
+	db
+; BALLADE: Link vient d'arriver par l'Arbre-Passage (balladeObjects.s) : l'arbre dit l'île et son nom
+wBalladeTreeArrival: ; $c59d
+	db
+; BALLADE: le bip des cœurs (balladeMarine.kissCheck) : depuis combien de bips (toutes les 64
+; images) Link ne fait rien
+wBalladeBeepIdle: ; $c59e
+	db
+; BALLADE: le réglage de la couleur de la tunique dans le menu (l'Anneau Caméléon) : 0 rien, 1-3 la
+; couleur réglée (rouge, vert, bleu)
+wBalladeTunicEdit: ; $c59f
+	db
+
+; BALLADE: le Labyrinthe des Lynels (code/ages/balladePac.s) : l'état (0 rien, 1 en jeu, 2 gagné,
+; 3 perdu, 4 on rentre), les rubis qui restent, la peur des Lynels (images / 2), les Lynels mangés
+; d'affilée, un Lynel a attrapé Link, les compteurs « gemme » et « tout le monde à l'enclos » (chaque
+; Lynel compare au sien)
+wBalladePacState: ; $c5a0
+	db
+wBalladePacLeft: ; $c5a1
+	db
+wBalladePacPower: ; $c5a2
+	db
+wBalladePacCombo: ; $c5a3
+	db
+wBalladePacCaught: ; $c5a4
+	db
+wBalladePacPowerGen: ; $c5a5
+	db
+wBalladePacResetGen: ; $c5a6
+	db
+
+; BALLADE: les gardes de la Tour (code/ages/balladeGardes.s) : la boîte en carton que Link porte (son
+; emplacement), 0 sinon
+wBalladeBox: ; $c5a7
+	db
+
+; BALLADE: le Terrier des Serpents (code/ages/balladeTerrier.s) : un objet à créer (sous-type, y, x)
+wBalladeTerrierTmp: ; $c5a8
+	dsb 3
+
+; BALLADE: la fin du jeu (code/ages/balladeFin.s) : l'épilogue (1 à venir, sur la plage du
+; réveil ; 2 Zelda s'endort ; pendant le duo de la tour : 5 la mouette chante, 6 Zelda aussi, 7 la
+; mouette redevient Marine, 4 Marine humaine chante) ; le volley contre Marine (l'état, le score
+; de Link et de Marine, qui sert : 1 Link)
+wBalladeEpilogue: ; $c5ab
+	db
+wBalladeVolleyState: ; $c5ac
+	db
+wBalladeVolleyScore: ; $c5ad
+	dsb 2
+wBalladeVolleyServe: ; $c5af
+	db
 
 .ENDS
 
@@ -358,7 +486,30 @@ wSavefileString: ; $c5b2
 ; Ages:    "Z21216-0"
 	dsb 8
 
-; $c5ba-$c5bf unused?
+; BALLADE: pendant les jeux du forain, Link n'a que la Pelle ou son épée (code/ages/balladeCreuse.s,
+; setShovelLoadout) : 0 rien, 1 la Pelle, 2 l'épée ; ses objets d'avant (A, B) sont gardés ici, dans la
+; sauvegarde : ils reviennent en changeant de salle, même après un Game Over
+wBalladeLoadout: ; $c5ba
+	db
+wBalladeLoadoutA: ; $c5bb
+	db
+wBalladeLoadoutB: ; $c5bc
+	db
+
+; BALLADE: 1 pendant un réveil (balladeMarine.switchDream) : à l'arrivée, wakeSpot cherche une case
+; libre (Link ne se réveille plus dans un mur)
+wBalladeWake: ; $c5bd
+	db
+
+; BALLADE: la musique choisie avec Zelda sur l'île de Marine (code/ages/balladeMusiques.s) : elle
+; remplace celle de l'île tant qu'on y reste ; 0 : aucune
+wBalladeSong: ; $c5be
+	db
+
+; BALLADE: les picross de Zelda (code/ages/balladePicross.s) : combien de grilles finies ; 20 et plus :
+; toutes, on les refait (39 + 1 : retour à 20)
+wBalladePicross: ; $c5bf
+	db
 
 .ENDS
 
@@ -369,10 +520,17 @@ wUnappraisedRings: ; $c5c0
 ; List of unappraised rings. each byte always seems to have bit 6 set, indicating that the
 ; ring is unappraised. It probably gets unset the moment you appraise it, but only for
 ; a moment because then it disappears from this list.
-	dsb $40
+; BALLADE: plus utilisée (les anneaux sont identifiés d'office) ; ses 3 derniers octets gardent la
+; couleur de la tunique
+	dsb $3d
 
-wUnappraisedRingsEnd: ; $c600
+wUnappraisedRingsEnd: ; $c5fd
 	.db
+
+; BALLADE: la couleur de la tunique de Link avec l'Anneau Caméléon : rouge, vert, bleu (0-31 ; $ff :
+; pas encore choisie, le vert d'origine). Réglée dans le menu (code/bank2.s balladeTunicEditor).
+wBalladeTunicRGB: ; $c5fd
+	dsb 3
 
 ; ==================================================================================================
 ; C6xx block: deals largely with inventory, also global flags
@@ -758,9 +916,13 @@ wPirateBellState: ; -/$c6bd
 	db
 .endif
 
-wUnusedc6c4:
-; Used to have satchel/shooter selected seeds here
-	dsb 2
+; BALLADE: (Used to have satchel/shooter selected seeds here.) Le Terrier des Serpents
+; (code/ages/balladeTerrier.s) : les âmes absorbées par le gantelet ; bit 0 le Gantelet des âmes,
+; bit 1 le Bracelet des Âmes (le boss battu), bits 2-3 les textes de l'entrée et de l'arène dits
+wBalladeSouls: ; $c6c4
+	db
+wBalladeSoulState: ; $c6c5
+	db
 
 wRingBoxContents: ; $c6c6/$c6c0
 	dsb 5
@@ -1468,6 +1630,7 @@ wOpenedMenuType: ; $cbcb
 ;  $08: ring linking
 ;  $09: fake reset
 ;  $0a: farore's secret list
+;  $0b: BALLADE: l'écran de la progression
 	db
 
 wMenuLoadState: ; $cbcc
@@ -2803,7 +2966,62 @@ wcde3: ; $cde3
 ; are given back to Link during credits cutscene state 3
 	dw
 
-; $cde5-$cdff unused?
+; BALLADE: durée d'appui sur Select (court = carte, maintenu = Marine parle ; $ff = Marine a
+; déjà parlé pendant cet appui)
+wBalladeSelectTimer: ; $cde5
+	db
+
+; BALLADE: le noctambule : temps qui reste dans le Songe, en images (0 = pas dans le Songe).
+; Voir INTERAC_BALLADE_DREAM_FX.
+wBalladeNoctambule: ; $cde6
+	dw
+
+; BALLADE: secondes du noctambule affichées dans la barre d'état (0 = rien)
+wBalladeNoctambuleShown: ; $cde8
+	db
+
+; BALLADE: boss de fin en rythme (INTERAC_BALLADE_RHYTHM) : horloge comptée par le moteur son
+; (un pas par appel de updateSound, remise à zéro quand le boss lance son morceau)
+wBalladeRhythmClock: ; $cde9
+	dw
+
+; BALLADE: boss en rythme : notes réussies (au total) ; étape (0 = rien, 1 = le combat en rythme,
+; 2 = Marine chante, 3 = le boss est vaincu). Lues aussi par tools/test_rythme.py.
+wBalladeRhythmHits: ; $cdeb
+	db
+wBalladeRhythmStage: ; $cdec
+	db
+
+; BALLADE: boss en rythme lancé par le code secret de l'écran titre (Select tenu + Start) : on
+; revient au titre après le boss. wBalladeRhythmSpawn garde le vrai point de départ du fichier
+; (wDeathRespawnBuffer, 6 octets), rendu en arrivant dans la salle de test.
+wBalladeRhythmTest: ; $cded
+	db
+wBalladeRhythmSpawn: ; $cdee
+	dsb 6
+
+; BALLADE: le tour du village à la fin du chapitre 1 (INTERAC_MARINE $05) : l'étape en cours
+; (0 = rien, 1 la place, 2 la plage, 3 l'auberge, 4 le port)
+wBalladeEnding: ; $cdf4
+	db
+
+; BALLADE: le Creuse-Rubis du forain (code/ages/balladeCreuse.s) : l'état (0 rien, 1 en jeu), le
+; niveau (0-2), les bombes et les cases creusées (24 bits
+; chacun, à la suite), les cases sûres qui restent
+wBalladeCreuseState: ; $cdf5
+	db
+wBalladeCreuseLevel: ; $cdf6
+	db
+wBalladeCreuseMines: ; $cdf7
+	dsb 3
+wBalladeCreuseDug: ; $cdfa
+	dsb 3
+wBalladeCreuseLeft: ; $cdfd
+	db
+
+; BALLADE: menu de test caché : images où HAUT est tenu à l'écran titre (code/ages/balladeDebug.s)
+wBalladeDebugHold: ; $cdfe
+	dw
 
 .endif ; ROM_AGES
 .ENDS
@@ -3412,7 +3630,8 @@ w2Filler4:			dsb $50
 ; Each $40 bytes is one floor
 w2DungeonLayout:	dsb $100	; $dc00
 
-w2Filler2: dsb $100
+; BALLADE: les étages 5 à 8 (la Prison en a 7) ; clearDungeonLayout efface aussi cette page
+w2DungeonLayoutTop:	dsb $100	; $dd00
 
 w2GbaModePaletteData:	dsb $80		; $de00
 
@@ -3556,6 +3775,15 @@ w4GfxBuf2:			dsb $200	; $de00
 
 ; Also used for seasons intro scene
 w5NameEntryCharacterGfx:	dsb $800 ; $d000
+
+; BALLADE: la grille du picross en cours (code/ages/balladePicross.s) : l'octet y*16+x : 0 vide,
+; 1 noircie, 2 une croix ; $f0 : son numéro (1-20), 0 : aucune. (Elle était en banque 2, $dd00 : le
+; plan d'un donjon l'effaçait dès qu'on y entrait.)
+w5BalladePicross:	dsb $100 ; $d800
+
+; BALLADE: la petite grille de la leçon de picross, pareil (elle ne touche pas à celle en cours) ; elle ne
+; sert que pendant la leçon
+w5BalladeLecon:		dsb $100 ; $d900
 
 .ENDS
 
@@ -3749,8 +3977,21 @@ w7TextTableAddr: ; $d0f0
 w7TextTableBank: ; $d0f2
 	db
 
-w7d0f3: ; $d0f3
-	dsb $d
+; BALLADE: lettres resserrées (code/ages/balladeTightText.s)
+w7TightText: ; $d0f3
+; 1 pour une boîte de dialogue, 0 pour le texte de l'inventaire
+	db
+w7TightPen: ; $d0f4
+; Position du prochain caractère dans la ligne (pixels)
+	db
+w7TightInk: ; $d0f5
+; Position après le dernier caractère qui n'est pas une espace (juste après w7TightPen)
+	db
+w7TightChar: ; $d0f6
+	db
+
+w7d0f7: ; $d0f7
+	dsb $9
 
 w7TextboxAttributes: ; $d100
 ; This goes with w7TextboxMap, so it should be the same size.

@@ -308,6 +308,17 @@ interaction7f_subid00:
 	call interactionDecCounter1
 	ret nz
 
+.ifdef ROM_AGES
+	; BALLADE: la 8e essence (Dark Link, dans la Tour Sans-Nuit) : Link reste dans la tour
+	; (code/ages/balladePrison.s)
+	ld a,(wDungeonIndex)
+	cp $08
+	jr nz,+
+	callab balladePrison.essenceDone
+	jp interactionDelete
++
+.endif
+
 	; Warp Link outta there
 	ld l,Interaction.var03
 	ld a,(hl)
@@ -325,7 +336,13 @@ interaction7f_subid00:
 	ld a,$83
 	ld (wWarpTransition2),a
 
+.ifdef ROM_AGES
+	; BALLADE: pas de scène de l'arbre Mojo après : la musique de l'île doit reprendre à
+	; l'arrivée (0 voulait dire « pas de musique » jusqu'à ce qu'une scène la relance)
+	ld a,$ff
+.else
 	xor a
+.endif
 	ld (wActiveMusic),a
 
 	jp clearStaticObjects
@@ -338,12 +355,20 @@ interaction7f_subid00:
 ;   b3: wWarpTransition
 @essenceWarps:
 .ifdef ROM_AGES
-	.db $80, $8d, $26, TRANSITION_DEST_SET_RESPAWN
-	.db $81, $83, $25, TRANSITION_DEST_SET_RESPAWN
-	.db $80, $ba, $55, TRANSITION_DEST_SET_RESPAWN
-	.db $80, $03, $35, TRANSITION_DEST_X_SHIFTED
-	.db $80, $0a, $17, TRANSITION_DEST_SET_RESPAWN
-	.db $83, $0f, $16, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: le Phare Éteint ramène sur le cap (1:7b), où Marine conclut le chapitre
+	.db $81, $7b, $44, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: le Coffre à Jouets ramène chez Lila (3:21) : on se réveille
+	.db $83, $21, $46, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: le Récif Murmurant ramène sur la plage des bouteilles (1:35), où Marine attend
+	.db $81, $35, $34, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: la Forge Endormie ramène au village goron (1:2a)
+	.db $81, $2a, $55, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: la Cathédrale des Échos ramène sur la place du silence (1:62)
+	.db $81, $62, $55, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: la Spirale Céleste ramène au village des plumes (1:67)
+	.db $81, $67, $44, TRANSITION_DEST_SET_RESPAWN
+	; BALLADE: le Palais Givré ramène au village gelé (1:b1)
+	.db $81, $b1, $44, TRANSITION_DEST_SET_RESPAWN
 	.db $82, $90, $45, TRANSITION_DEST_X_SHIFTED
 	.db $81, $5c, $15, TRANSITION_DEST_X_SHIFTED
 .else

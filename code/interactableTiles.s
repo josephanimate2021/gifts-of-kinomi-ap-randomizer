@@ -109,6 +109,12 @@ nextToChestTile:
 	jr ++
 +
 	call getChestData
+.ifdef ROM_AGES
+	; BALLADE: après la fin, un objet déjà eu devient des rubis (code/ages/balladeFin.s)
+	push de
+	callab balladeFin.postGameChest
+	pop de
+.endif
 ++
 	ld a,b
 	or a
@@ -202,7 +208,7 @@ nextToSignTile:
 
 	; When there's no match, show some default text
 @noMatch:
-	ld bc,TX_0901
+	ld bc,TX_2e08 ; BALLADE: (TX_0901 est devenu le nom du premier couplet)
 @showText:
 	call showText
 	scf
@@ -890,6 +896,23 @@ checkTileAfterNext:
 	and $0f
 	ret nz
 
+.ifdef ROM_AGES
+	; BALLADE: dans un donjon, jamais dans l'ouverture d'une porte : Link serait enfermé
+	ld a,(wActiveGroup)
+	cp $04
+	jr c,+
+	ld a,c
+	cp $a0
+	ret nc
+	and $f0
+	ret z
+	ld a,c
+	and $0f
+	ret z
+	cp $0e
+	ret nc
++
+.endif
 	scf
 	ret
 

@@ -44,9 +44,9 @@ treasureObjectData:
 	/* $0f */ m_TreasureSubid   $38, $01, $2e, $21, TREASURE_OBJECT_SHOOTER_00
 	/* $10 */ m_TreasureSubid   $00, $00, $ff, $00, TREASURE_OBJECT_10_00
 	/* $11 */ m_TreasurePointer treasureObjectData11
-	/* $12 */ m_TreasureSubid   $00, $00, $ff, $00, TREASURE_OBJECT_12_00
+	/* $12 */ m_TreasureSubid   $0a, $00, $72, $69, TREASURE_OBJECT_12_00 ; BALLADE: l'Ocarina de Zelda
 	/* $13 */ m_TreasurePointer treasureObjectData13
-	/* $14 */ m_TreasureSubid   $00, $00, $ff, $00, TREASURE_OBJECT_14_00
+	/* $14 */ m_TreasureSubid   $0a, $00, $67, $6a, TREASURE_OBJECT_14_00 ; BALLADE: le Sablier
 	/* $15 */ m_TreasurePointer treasureObjectData15
 	/* $16 */ m_TreasurePointer treasureObjectData16
 	/* $17 */ m_TreasurePointer treasureObjectData17
@@ -159,6 +159,7 @@ treasureObjectData06:
 	m_TreasureSubid $10, $01, $22, $1c, TREASURE_OBJECT_BOOMERANG_01
 	m_TreasureSubid $02, $01, $22, $1c, TREASURE_OBJECT_BOOMERANG_02
 	m_TreasureSubid $38, $02, <TX_00_GET_MAGICBOOMERANG, $7f, TREASURE_OBJECT_BOOMERANG_03
+	m_TreasureSubid $38, $01, $22, $1c, TREASURE_OBJECT_BOOMERANG_04 ; BALLADE: le Boomerang-Toupie, dans un coffre
 
 treasureObjectData0a:
 	m_BeginTreasureSubids TREASURE_SWITCH_HOOK
@@ -181,11 +182,13 @@ treasureObjectData0e:
 	m_TreasureSubid $0a, $0b, $3b, $23, TREASURE_OBJECT_FLUTE_00
 	m_TreasureSubid $0a, $0c, $3b, $23, TREASURE_OBJECT_FLUTE_01
 	m_TreasureSubid $0a, $0d, $3b, $23, TREASURE_OBJECT_FLUTE_02
+	m_TreasureSubid $38, $00, $3b, $23, TREASURE_OBJECT_FLUTE_03 ; BALLADE: la Clochette d'Aube, dans un coffre (la flûte étrange)
 
 treasureObjectData11:
 	m_BeginTreasureSubids TREASURE_HARP
 	m_TreasureSubid $0a, $00, $71, $68, TREASURE_OBJECT_HARP_00
 	m_TreasureSubid $0a, $01, $78, $68, TREASURE_OBJECT_HARP_01
+	m_TreasureSubid $38, $03, $71, $68, TREASURE_OBJECT_HARP_02 ; BALLADE: la Lanterne des Songes, dans un coffre (joue l'air des Âges)
 
 treasureObjectData13:
 	m_BeginTreasureSubids TREASURE_SLINGSHOT
@@ -330,6 +333,12 @@ treasureObjectData2d:
 	m_TreasureSubid $38, $12, $54, $0e, TREASURE_OBJECT_RING_26
 	m_TreasureSubid $38, $08, $54, $0e, TREASURE_OBJECT_RING_27
 	m_TreasureSubid $38, $2c, $54, $0e, TREASURE_OBJECT_RING_28
+	; BALLADE: nos anneaux, en récompense (bank0.balladeRingReward) : sur Link, chacun son texte
+	m_TreasureSubid $0a, POWER_RING_L1, $57, $0e, TREASURE_OBJECT_RING_29
+	m_TreasureSubid $0a, ARMOR_RING_L1, $58, $0e, TREASURE_OBJECT_RING_2a
+	m_TreasureSubid $0a, CHARGE_RING, $59, $0e, TREASURE_OBJECT_RING_2b
+	m_TreasureSubid $0a, BALLADE_CAMELEON_RING, $55, $0e, TREASURE_OBJECT_RING_2c
+	m_TreasureSubid $0a, BALLADE_EASTER_RING, $56, $0e, TREASURE_OBJECT_RING_2d
 
 treasureObjectData2e:
 	m_BeginTreasureSubids TREASURE_FLIPPERS
@@ -376,6 +385,7 @@ treasureObjectData41:
 	m_TreasureSubid $0a, $09, $63, $79, TREASURE_OBJECT_TRADEITEM_09
 	m_TreasureSubid $0a, $0a, $64, $7a, TREASURE_OBJECT_TRADEITEM_0a
 	m_TreasureSubid $0a, $0b, $65, $7b, TREASURE_OBJECT_TRADEITEM_0b
+	m_TreasureSubid $38, $00, $5a, $70, TREASURE_OBJECT_TRADEITEM_0c ; BALLADE: Sire Bouchon, dans un coffre
 
 treasureObjectData45:
 	m_BeginTreasureSubids TREASURE_OLD_MERMAID_KEY

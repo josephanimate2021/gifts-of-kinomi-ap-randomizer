@@ -86,6 +86,11 @@ ganon_state_uninitialized:
 	ld l,Enemy.zh
 	dec (hl)
 
+.ifdef ROM_AGES
+	; BALLADE: Ganon se bat dans la salle de la Tour (5:c7), là où Link est entré ;
+	; pas d'arène de Twinrova (5:f5)
+	ld hl,w1Link.enabled
+.else
 	ld hl,w1Link.yh
 	ld (hl),$88
 	ld l,<w1Link.xh
@@ -93,6 +98,7 @@ ganon_state_uninitialized:
 	ld l,<w1Link.direction
 	ld (hl),DIR_UP
 	ld l,<w1Link.enabled
+.endif
 	ld (hl),$03
 
 	; Load extra graphics for ganon
@@ -131,6 +137,11 @@ ganon_state_uninitialized:
 	ld a,h
 	ld (de),a
 
+.ifdef ROM_AGES
+	; BALLADE: la salle reste celle de la Tour (ses murs violets, son escalier : balladeObjects) ;
+	; ses images à lui, chargées tout de suite (sans le rechargement de la salle d'Ages)
+	call reloadObjectGfx
+.else
 	call disableLcd
 	ld a,<ROOM_TWINROVA_FIGHT
 	ld (wActiveRoom),a
@@ -143,6 +154,7 @@ ganon_state_uninitialized:
 	call func_131f
 	call resetCamera
 	call loadCommonGraphics
+.endif
 
 .ifdef ROM_AGES
 	ld a,PALH_8b
@@ -151,10 +163,12 @@ ganon_state_uninitialized:
 .endif
 	call loadPaletteHeader
 .ifdef ROM_AGES
-	ld a,PALH_b1
+	; BALLADE: dans la salle de la Tour, telle quelle (pas d'écran de résurrection)
+	ldh a,(<hActiveObject)
+	ld d,a
+	jp objectSetVisible83
 .else
 	ld a,PALH_SEASONS_b1
-.endif
 	ld (wExtraBgPaletteHeader),a
 	ld a,GFXH_GANON_REVIVAL
 	call loadGfxHeader
@@ -166,10 +180,18 @@ ganon_state_uninitialized:
 	call objectSetVisible83
 
 	jp fadeinFromWhite
+.endif
 
 
 ; Spawning ENEMY_GANON_REVIVAL_CUTSCENE
 ganon_state1:
+.ifdef ROM_AGES
+	; BALLADE: pas de résurrection (ENEMY_GANON_REVIVAL_CUTSCENE n'existe plus) : le signal tout de
+	; suite (Ganon, au 3e étage de la Tour Sans-Nuit)
+	ld e,Enemy.counter1
+	ld a,$01
+	ld (de),a
+.else
 	call getFreeEnemySlot_uncounted
 	ret nz
 	ld (hl),ENEMY_GANON_REVIVAL_CUTSCENE
@@ -177,6 +199,7 @@ ganon_state1:
 	ld (hl),Enemy.start
 	inc l
 	ld (hl),d
+.endif
 
 	call ecom_incState
 	ld l,Enemy.counter2
@@ -1091,6 +1114,10 @@ ganon_stateE_substate2:
 	xor a
 	ld (wExtraBgPaletteHeader),a
 	call ganon_setTileReplacementMode
+.ifdef ROM_AGES
+	; BALLADE: l'écran est blanc : Link au milieu de la salle, pour la scène de fin
+	callab balladeFin.centerLink
+.endif
 	ld a,$02
 	jp fadeinFromWhiteWithDelay
 

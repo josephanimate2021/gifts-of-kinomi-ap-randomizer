@@ -109,4 +109,6 @@
 	MENU_RING_LINK		db ; $08
 	MENU_FAKE_RESET		db ; $09
 	MENU_FARORES_SECRETS	db ; $0a
+	MENU_BALLADE_PROGRESS	db ; $0b BALLADE: l'écran de la progression
+	MENU_BALLADE_VOYAGE	db ; $0c BALLADE: le menu de voyage (code/ages/balladeVoyage.s)
 .ende

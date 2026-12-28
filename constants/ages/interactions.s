@@ -1395,3 +1395,54 @@
 ; @subid_01{Raft outside Rafton's house}
 ; @subid_02{Raft created when SPECIALOBJECT_RAFT is dismounted}
 .define INTERAC_RAFT $e6
+
+;;
+; BALLADE: Marine, changée en mouette. Ses animations sont celles du perroquet
+; (INTERAC_KNOW_IT_ALL_BIRD) : 0/1 posée, 2/3 en vol (gauche / droite).
+; @subid_00{Sur la plage, au réveil de Link (chapitre 1) ; elle finit dans la tunique de Link}
+; @subid_01{Invisible : dans le Songe, demande à Link s'il veut se réveiller (Select)}
+; @subid_02{Invisible : après le Phare, sur fond noir, Marine parle puis « À suivre... »}
+; @subid_03{Invisible : à l'auberge, A devant le lit -> « Dormir un peu ? » (oui : Link s'endort)}
+; @subid_06{Elle sort de la tunique et emporte au loin la bombe que Link tient (Select)}
+.define INTERAC_MARINE $e7
+
+;;
+; BALLADE: habitants de nos îles. L'apparence dépend du sous-type (sprites de villageois d'Ages,
+; animations communes des villageois) ; le script aussi (scripts/ages/ballade.s).
+; @subid_00{L'aubergiste de Port-Veille}
+; @subid_01{Le vieux pêcheur}
+; @subid_02{Un garçon qui ne joue plus}
+; @subid_03{Un autre enfant}
+; @subid_04{La dame insomniaque}
+; @subid_05{Le vieux qui compte les moutons}
+; @subid_06{L'ado qui rêve d'être marin}
+; @subid_07{Marine humaine, dans le Songe}
+.define INTERAC_BALLADE_NPC $e8
+
+;;
+; BALLADE: dans chaque salle du Songe, l'écran ondule doucement, comme sous l'eau.
+.define INTERAC_BALLADE_DREAM_FX $e9
+
+;;
+; BALLADE: prototype du boss de fin en rythme (code/ages/balladeRhythm.s). Invisible : il ne reste
+; qu'un métronome ; chaque coup d'épée (A) en rythme fait entendre une note de la Ballade.
+; @subid_00{Salle de test (4:4a) : donne l'épée sur A et commence aussitôt}
+.define INTERAC_BALLADE_RHYTHM $ea
+
+;;
+; BALLADE: le Creuse-Rubis, le mini-jeu du forain (code/ages/balladeCreuse.s). Invisible : il
+; surveille le champ de sable de la salle 1:ac.
+.define INTERAC_BALLADE_CREUSE $eb
+
+;;
+; BALLADE: le menu de test caché (code/ages/balladeDebug.s), dans la salle 3:9f. Invisible : des
+; boîtes de choix (langue, île, moment), puis Link part avec les objets et drapeaux de l'histoire.
+.define INTERAC_BALLADE_DEBUG $ec
+
+;;
+; BALLADE: les objets de nos îles (code/ages/balladeObjects.s ; images art/objets.txt).
+; @subid_00{Le Bateau-Rondin, au ponton de chaque île : A -> on choisit l'île où aller}
+; @subid_01{Invisible : Marine parle la première fois qu'on entre dans la salle}
+; @subid_02{Invisible : parties de la v1.0/1.1 sauvées après le chapitre 1 : Marine lit le vent}
+; @subid_03{Le grelot de la grotte de la Boîte : une bombe le fait sonner, un pont apparaît}
+.define INTERAC_BALLADE_OBJECT $ed

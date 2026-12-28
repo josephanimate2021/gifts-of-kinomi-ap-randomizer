@@ -230,6 +230,13 @@ interactionAnimationTable:
 	.dw interactione4Animations
 	.dw interactione5Animations
 	.dw interactione6Animations
+	.dw interactione7Animations ; BALLADE
+	.dw interactione8Animations ; BALLADE
+	.dw interactione4Animations ; BALLADE: $e9 (rien à afficher)
+	.dw interactiona0Animations ; BALLADE: $ea (les notes du boss en rythme)
+	.dw interactionebAnimations ; BALLADE: $eb (la boîte en carton, le regard des gardes)
+	.dw interactione4Animations ; BALLADE: $ec (rien à afficher)
+	.dw interactionedAnimations ; BALLADE: $ed, les objets (images fixes des villageois, Bulle)
 
 interactionOamDataTable: ; 0x59a23
 	.dw interaction00OamDataPointers
@@ -463,6 +470,13 @@ interactionOamDataTable: ; 0x59a23
 	.dw interactione4OamDataPointers
 	.dw interactione5OamDataPointers
 	.dw interactione6OamDataPointers
+	.dw interactione7OamDataPointers ; BALLADE
+	.dw interactione8OamDataPointers ; BALLADE
+	.dw interactione4OamDataPointers ; BALLADE: $e9
+	.dw interactiona0OamDataPointers ; BALLADE: $ea
+	.dw interactionebOamDataPointers ; BALLADE: $eb
+	.dw interactione4OamDataPointers ; BALLADE: $ec
+	.dw interactionedOamDataPointers ; BALLADE: $ed
 
 interaction00Animations:
 interaction01Animations:
@@ -683,6 +697,7 @@ interaction39Animations:
 	.dw interactionAnimation5a5ec
 interaction2eAnimations:
 interaction3aAnimations:
+interactione8Animations: ; BALLADE: habitants = animations des villageois
 interaction3bAnimations:
 interaction3cAnimations:
 interaction3dAnimations:
@@ -718,6 +733,32 @@ interactionc4Animations:
 	.dw interactionAnimation5a663
 	.dw interactionAnimation5a3d5
 	.dw interactionAnimation5a3be
+
+; BALLADE: $ed, les objets : les animations des villageois, plus la $0e (Bulle : la Zora d'Ages en
+; entier, 3 sprites de large ; avec les cadres des villageois, il lui manquait le bout de la tête)
+; et la $0f (l'Insomnis à terre, 32 x 16)
+interactionedAnimations:
+	.dw interactionAnimation5a468
+	.dw interactionAnimation5a5a6
+	.dw interactionAnimation5a60c
+	.dw interactionAnimation5a653
+	.dw interactionAnimation5a61c
+	.dw interactionAnimation5a62a
+	.dw interactionAnimation5a3ee
+	.dw interactionAnimation5a71b
+	.dw interactionAnimation5a743
+	.dw interactionAnimation5a763
+	.dw interactionAnimation5a3da
+	.dw interactionAnimation5a663
+	.dw interactionAnimation5a3d5
+	.dw interactionAnimation5a3be
+	.dw interactionAnimationBalladeBulle
+	.dw interactionAnimationBalladeInsomnis
+	.dw interactionAnimationBalladeMoulin ; $10 (posée par le code : les moulins arrêtés)
+	.dw interactionAnimationBalladeMoulinTourne ; $11 (ils tournent)
+	.dw interactionAnimationBalladeCoffreBombe ; $12 les icônes des coffres du forain : la bombe
+	.dw interactionAnimationBalladeCoffreMonstre ; $13 le Moblin masqué (son vrai sprite)
+	.dw interactionAnimationBalladeCoffreLynel ; $14 le Lynel (son vrai sprite)
 interaction3eAnimations:
 	.dw interactionAnimation5a6ae
 interaction30Animations:
@@ -766,6 +807,51 @@ interaction4bAnimations:
 	.dw interactionAnimation5a3e9
 interaction4cAnimations:
 interactione3Animations:
+interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite, 2 une grande image (32 x 32), 3-4 le boss du Terrier qui marche (avec, sans blindage), 5 une image retournée (Marine humaine vers la droite), 6 les quatre cibles du boss en rythme, 7 une image la tête en bas (le ballon de volley)
+	.dw interactionAnimationBalladeTwo
+	.dw interactionAnimationBalladeOne
+	.dw interactionAnimationBalladeBig
+	.dw interactionAnimationRexWalk
+	.dw interactionAnimationRexHurt
+	.dw interactionAnimationBalladeMirror
+	.dw interactionAnimationBalladeDanseCibles
+	.dw interactionAnimationBalladeTurn
+
+interactionAnimationBalladeTwo:
+	.db $7f $00 $00
+	m_AnimationLoop interactionAnimationBalladeTwo
+
+interactionAnimationBalladeOne:
+	.db $7f $02 $00
+	m_AnimationLoop interactionAnimationBalladeOne
+
+interactionAnimationBalladeBig:
+	.db $7f $04 $00
+	m_AnimationLoop interactionAnimationBalladeBig
+
+interactionAnimationBalladeDanseCibles:
+	.db $7f $10 $00
+	m_AnimationLoop interactionAnimationBalladeDanseCibles
+
+interactionAnimationBalladeTurn:
+	.db $7f $12 $00
+	m_AnimationLoop interactionAnimationBalladeTurn
+
+interactionAnimationBalladeMirror:
+	.db $7f $0e $00
+	m_AnimationLoop interactionAnimationBalladeMirror
+
+interactionAnimationRexWalk:
+	.db $10 $06 $00
+	.db $10 $08 $00
+	m_AnimationLoop interactionAnimationRexWalk
+
+interactionAnimationRexHurt:
+	.db $0a $0a $00
+	.db $0a $0c $00
+	m_AnimationLoop interactionAnimationRexHurt
+
+interactione7Animations: ; BALLADE: Marine = animations du perroquet
 	.dw interactionAnimation5a460
 	.dw interactionAnimation5a596
 	.dw interactionAnimation5a604
@@ -1998,6 +2084,41 @@ interactionAnimation5a60c:
 	.db $10 $08 $00
 	.db $10 $0a $00
 	m_AnimationLoop interactionAnimation5a60c
+
+; BALLADE: Bulle, comme la Zora d'Ages (interactionAnimation5a60c avec ses cadres à elle)
+interactionAnimationBalladeBulle:
+	.db $10 $1a $00
+	.db $10 $1c $00
+	m_AnimationLoop interactionAnimationBalladeBulle
+
+; BALLADE: les moulins du Nid des Vents : arrêtés, puis qui tournent
+interactionAnimationBalladeMoulin:
+	.db $7f $22 $00 ; (pas $ff : c'est la marque de la boucle)
+	m_AnimationLoop interactionAnimationBalladeMoulin
+interactionAnimationBalladeMoulinTourne:
+	.db $10 $22 $00
+	.db $10 $24 $00
+	m_AnimationLoop interactionAnimationBalladeMoulinTourne
+; BALLADE: les icônes des coffres du forain (une seule image ; le coffre, en dessous, est une brique)
+interactionAnimationBalladeCoffreBombe:
+	.db $7f $26 $00
+	m_AnimationLoop interactionAnimationBalladeCoffreBombe
+interactionAnimationBalladeCoffreMonstre:
+	.db $7f $28 $00
+	m_AnimationLoop interactionAnimationBalladeCoffreMonstre
+interactionAnimationBalladeCoffreLynel:
+	.db $7f $2a $00
+	m_AnimationLoop interactionAnimationBalladeCoffreLynel
+
+; BALLADE: l'Insomnis à terre : il respire mal (agonisant)
+interactionAnimationBalladeInsomnis:
+	.db $30 $1e $00
+	.db $14 $20 $00
+	.db $06 $1e $00
+	.db $0a $20 $00
+	.db $24 $1e $00
+	.db $20 $20 $00
+	m_AnimationLoop interactionAnimationBalladeInsomnis
 
 interactionAnimation5a614:
 	.db $18 $08 $00
@@ -3489,6 +3610,19 @@ interaction4bOamDataPointers: ; 0x5b00c
 
 interaction4cOamDataPointers: ; 0x5b024
 interactione3OamDataPointers: ; 0x5b024
+interactionebOamDataPointers: ; BALLADE: les gardes de la Tour, le Terrier des Serpents
+	.dw interactionOamData5020e
+	.dw interactionOamDataBalladeOne
+	.dw interactionOamDataBalladeBig
+	.dw interactionOamDataRexA
+	.dw interactionOamDataRexB
+	.dw interactionOamDataRexHurtA
+	.dw interactionOamDataRexHurtB
+	.dw interactionOamData502a7 ; (une image retournée)
+	.dw interactionOamDataBalladeDanseCibles
+	.dw interactionOamDataBalladeTurn
+
+interactione7OamDataPointers: ; BALLADE
 	.dw interactionOamData5020e
 	.dw interactionOamData502f8
 	.dw interactionOamData502a7
@@ -3500,6 +3634,7 @@ interactione3OamDataPointers: ; 0x5b024
 
 interaction2eOamDataPointers: ; 0x5b034
 interaction3aOamDataPointers: ; 0x5b034
+interactione8OamDataPointers: ; BALLADE
 interaction3bOamDataPointers: ; 0x5b034
 interaction3cOamDataPointers: ; 0x5b034
 interaction3dOamDataPointers: ; 0x5b034
@@ -3522,6 +3657,32 @@ interactionbfOamDataPointers: ; 0x5b034
 	.dw interactionOamData5040f
 	.dw interactionOamData50445
 	.dw interactionOamData50538
+
+; BALLADE: $ed, les objets : les cadres des villageois, plus ceux de la Zora d'Ages (3 sprites :
+; Bulle, interactionAnimationBalladeBulle)
+interactionedOamDataPointers:
+	.dw interactionOamData502f8
+	.dw interactionOamData50325
+	.dw interactionOamData50388
+	.dw interactionOamData503d0
+	.dw interactionOamData5020e
+	.dw interactionOamData502a7
+	.dw interactionOamData5037f
+	.dw interactionOamData503b5
+	.dw interactionOamData503f4
+	.dw interactionOamData50433
+	.dw interactionOamData5040f
+	.dw interactionOamData50445
+	.dw interactionOamData50538
+	.dw interactionOamData50f3f ; $1a
+	.dw interactionOamData50f4c ; $1c
+	.dw interactionOamDataBalladeInsomnisA ; $1e
+	.dw interactionOamDataBalladeInsomnisB ; $20
+	.dw interactionOamDataBalladeBig ; $22 (les moulins, ailes en +)
+	.dw interactionOamDataBalladeBigB ; $24 (ailes en x)
+	.dw interactionOamDataBalladeCoffreBombe ; $26 les icônes des coffres du forain
+	.dw interactionOamDataBalladeCoffreMonstre ; $28
+	.dw interactionOamDataBalladeCoffreLynel ; $2a
 
 interaction48OamDataPointers: ; 0x5b04e
 	.dw interactionOamData50dfa

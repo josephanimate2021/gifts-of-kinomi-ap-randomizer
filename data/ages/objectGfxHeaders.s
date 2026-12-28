@@ -229,3 +229,24 @@ objectGfxHeaderTable:
 
 	; CROSSITEMS: Extra object gfx headers
 	/* $e0 */ m_ObjectGfxHeader spr_hyperslingshot_inventory
+
+	; BALLADE
+	/* $e1 */ m_ObjectGfxHeader spr_marine_gull
+	/* $e2 */ m_ObjectGfxHeader spr_marine_human
+	/* $e3 */ m_ObjectGfxHeader spr_ballade_objects
+	/* $e4 */ m_ObjectGfxHeader spr_ballade_gardes ; les gardes de la Tour, la boîte (art/gardes.txt)
+	/* $e5 */ m_ObjectGfxHeader spr_ballade_terrier ; le Terrier des Serpents (art/terrier.txt)
+	/* $e6 */ m_ObjectGfxHeader spr_ballade_rex ; son boss (art/rex.txt)
+	/* $e7 */ m_ObjectGfxHeader spr_ballade_ile ; l'île de Marine (art/ile_marine.txt)
+	/* $e8 */ m_ObjectGfxHeader spr_ballade_grelot ; Hameau-Grelot, le Songe (art/grelot.txt)
+	/* $e9 */ m_ObjectGfxHeader spr_ballade_braise ; Mont-Braise, les trois couleurs (art/braise.txt)
+	/* $ea */ m_ObjectGfxHeader spr_ballade_miroir ; le miroir de Marine, la porte tournante de DX (art/miroir.txt)
+	/* $eb */ m_ObjectGfxHeader spr_ballade_tarkin ; Tarkin, son sprite de DX (tools/make_tarkin.py)
+	; les habitants, des PNJ de DX, seulement des humains (tools/make_pnj_dx.py) : deux par feuille (tuiles $00, $10)
+	/* $ec */ m_ObjectGfxHeader spr_ballade_pnj_1 ; deux enfants de Mabe
+	/* $ed */ m_ObjectGfxHeader spr_ballade_pnj_2 ; le marchand, Papahl
+	/* $ee */ m_ObjectGfxHeader spr_ballade_pnj_3 ; Madame Miaou-Miaou, l'homme du Jeu Branché
+	/* $ef */ m_ObjectGfxHeader spr_ballade_pnj_4 ; Grand-mère Ulrira, Richard
+	/* $f0 */ m_ObjectGfxHeader spr_ballade_moulin ; les moulins du Nid des Vents (art/moulin.txt)
+	/* $f1 */ m_ObjectGfxHeader spr_ballade_forain ; les coffres du forain et leurs icônes (art/forain.txt)
+	/* $f2 */ m_ObjectGfxHeader spr_ballade_volley ; le volley : le ballon, les chiffres, le cœur (art/volley.txt)

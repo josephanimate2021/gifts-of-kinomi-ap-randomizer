@@ -22,6 +22,87 @@ parseObjectData:
 	call generateRandomBuffer
 
 .ifdef ROM_AGES
+	; BALLADE: en quittant un jeu du forain, Link retrouve ses objets (code/ages/balladeCreuse.s)
+	ld a,(wBalladeLoadout)
+	or a
+	jr z,+
+	callab balladeCreuse.restoreLoadout
++
+	; BALLADE: un réveil (balladeMarine.switchDream) : jamais dans un mur
+	ld a,(wBalladeWake)
+	or a
+	jr z,+
+	callab balladeMarine.wakeSpot
++
+	; BALLADE: après la fin, Marine suit Link partout (code/ages/balladeFin.s)
+	ld a,(wBalladeMarineFollow)
+	or a
+	jr z,+
+	callab balladeFin.followRoomLoad
++
+	; BALLADE: dans une maison du Songe (groupe 2), le temps du noctambule se recharge : en
+	; ressortant, Link a de nouveau tout son temps (INTERAC_BALLADE_DREAM_FX le recompte à zéro)
+	ld a,(wActiveGroup)
+	cp $02
+	jr nz,+
+	xor a
+	ld (wBalladeNoctambule),a
+	ld (wBalladeNoctambule+1),a
++
+	; BALLADE: dans un donjon, la carte et la boussole d'office ; leurs coffres donnent des
+	; rubis (balladeFin.postGameChest). Nos donjons n'affichent pas leur nom par
+	; INTERAC_DUNGEON_STUFF $00 : balladeFin.resetDungeon n'y passe pas
+	ld a,(wDungeonIndex)
+	cp $10
+	jr nc,+
+	push af
+	ld hl,wDungeonCompasses
+	call setFlag
+	pop af
+	ld hl,wDungeonMaps
+	call setFlag
++
+	; BALLADE: la boîte à anneaux de 5 places, d'office ; les anneaux non identifiés d'avant
+	; (il n'y a pas de Vasu) s'effacent
+	ld a,(wRingBoxLevel)
+	cp $03
+	jr z,+
+	ld a,$03
+	ld (wRingBoxLevel),a
+	ld a,$01
+	ld (wObtainedRingBox),a
+	ld a,GLOBALFLAG_OBTAINED_RING_BOX
+	call setGlobalFlag
++
+	ld a,(wNumUnappraisedRingsBcd)
+	or a
+	jr z,+
+	ld hl,wUnappraisedRings
+	ld b,wUnappraisedRingsEnd-wUnappraisedRings
+	ld a,$ff
+	call fillMemory
+	xor a
+	ld (wNumUnappraisedRingsBcd),a
++
+	; BALLADE: les parties finies avant la v1.4 n'avaient pas le huitième couplet (Marine le chante à
+	; Zelda, à la fin : balladeFin.towerEnding) : il est dans l'inventaire
+	ld a,GLOBALFLAG_BALLADE_FIN
+	call checkGlobalFlag
+	jr z,+
+	ld hl,wEssencesObtained
+	set 7,(hl)
++
+	; BALLADE: plus de Carnet des Rêves : retiré
+	; des parties qui l'avaient (et de l'inventaire) ; sauf si c'est l'ocarina de Zelda, qui a sa place
+	ld a,GLOBALFLAG_BALLADE_OCARINA
+	call checkGlobalFlag
+	jr nz,+
+	ld a,TREASURE_12
+	call checkTreasureObtained
+	jr nc,+
+	ld a,TREASURE_12
+	call loseTreasure
++
 	callab getObjectDataAddress
 .else; ROM_SEASONS
 	ld a,(wActiveGroup)

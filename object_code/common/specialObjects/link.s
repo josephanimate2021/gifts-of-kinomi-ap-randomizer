@@ -939,6 +939,10 @@ warpTransition6:
 ; Warp is completed; create a time portal if necessary, restore control to Link
 
 	; Check if a time portal should be created
+.ifdef ROM_AGES
+	; BALLADE: pas de portail (le sablier) : la Lanterne des Songes marche partout dehors
+	jr ++
+.endif
 	ld a,(wLinkTimeWarpTile)
 	or a
 	jr nz,++
@@ -1433,7 +1437,11 @@ linkState02:
 
 	ld a,(wActiveTileType)
 	cp TILETYPE_WARPHOLE
+.ifdef ROM_AGES
+	jr nz,@fellInHole
+.else
 	jr nz,@respawn
+.endif
 
 .ifdef ROM_AGES
 	; Check if the current room is the moblin keep with the crumbling floors
@@ -1459,6 +1467,14 @@ linkState02:
 	; This function call will only work in dungeons.
 	jpab bank1.initiateFallDownHoleWarp
 
+.ifdef ROM_AGES
+; BALLADE: tombé dans un trou (pas un passage vers l'étage du dessous) : avec le Sifflet de Marine,
+; elle vient le rattraper (code/ages/balladeMarine.s)
+@fellInHole:
+	push de
+	callab balladeMarine.checkSifflet
+	pop de
+.endif
 @respawn:
 	call specialObjectSetCoordinatesToRespawnYX
 	ld l,SpecialObject.substate
@@ -1496,6 +1512,24 @@ linkState02:
 
 	; Counter has reached 0; make Link reappear, apply damage
 
+.ifdef ROM_AGES
+	; BALLADE: le Sifflet de Marine : on attend qu'elle arrive en volant ; Link réapparaît sous
+	; elle, sans dégâts (code/ages/balladeMarine.s)
+	ld a,(wBalladeCatch)
+	or a
+	jr z,++
+	cp $03
+	jr z,++
+	push de
+	callab balladeMarine.siffletUpdate
+	pop de
+	ld h,d
+	ld l,SpecialObject.counter1
+	ld (hl),$01
+	ret
+++
+.endif
+
 	xor a
 	ld (wLinkInAir),a
 	ld (wLinkSwimmingState),a
@@ -1506,12 +1540,30 @@ linkState02:
 	jr nz,+
 	sra a
 +
+.ifdef ROM_AGES
+	; BALLADE: rattrapé par Marine : pas de dégâts
+	ld b,a
+	ld a,(wBalladeCatch)
+	cp $03
+	ld a,b
+	jr nz,+
+	xor a
+	ld (wBalladeCatch),a
++
+.endif
 	call itemIncSubstate
 
 	ld l,SpecialObject.damageToApply
 	ld (hl),a
 	ld l,SpecialObject.invincibilityCounter
 	ld (hl),$3c
+.ifdef ROM_AGES
+	; BALLADE: rattrapé par Marine (pas de dégâts) : il ne clignote pas
+	or a
+	jr nz,+
+	ld (hl),a
++
+.endif
 
 	ld l,SpecialObject.counter1
 	ld (hl),$10
@@ -1549,7 +1601,7 @@ linkState02:
 	ld a,(de)
 	rlca
 	jp nc,specialObjectAnimate
-	jr @respawn
+	jp @respawn ; BALLADE: jp (le Sifflet de Marine a éloigné @respawn)
 
 .ifdef ROM_AGES
 ;;
@@ -2159,6 +2211,12 @@ linkState05:
 	jp brightenRoom
 
 @animParameter4:
+.ifdef ROM_AGES
+	; BALLADE: après le sommeil, Link se retrouve dans le Songe
+	callab balladeMarine.enterDreamFromBed
+	ld a,LINK_STATE_NORMAL
+	jp linkSetState
+.endif
 	ld bc,-$180
 	call objectSetSpeedZ
 
@@ -3236,15 +3294,36 @@ linkUpdateDrowning:
 	ld a,LINK_STATE_RESPAWNING
 	jp linkSetState
 
+.ifdef ROM_AGES
+;;
+; BALLADE: la vitesse de nage : la planche de surf de Bulle (GLOBALFLAG_BALLADE_SURF), sinon l'anneau
+; du nageur, sinon la vitesse normale
+linkGetSwimmingSpeed:
+	ld a,GLOBALFLAG_BALLADE_SURF
+	call checkGlobalFlag
+	ld a,SPEED_120
+	ret nz
+	ld a,SWIMMERS_RING
+	call cpActiveRing
+	ld a,SPEED_e0
+	ret z
+	ld a,SPEED_80
+	ret
+.endif
+
 ;;
 ; Sets Link's speed, speedTmp, var12, and var35 variables.
 linkSetSwimmingSpeed:
+.ifdef ROM_AGES
+	call linkGetSwimmingSpeed
+.else
 	ld a,SWIMMERS_RING
 	call cpActiveRing
 	ld a,SPEED_e0
 	jr z,+
 	ld a,SPEED_80
 +
+.endif
 	; Set speed, speedTmp to specified value
 	ld h,d
 	ld l,SpecialObject.speed
@@ -3264,12 +3343,16 @@ linkSetSwimmingSpeed:
 ; Sets the speedTmp variable in the same way as the above function, but doesn't touch any
 ; other variables.
 linkSetSwimmingSpeedTmp:
+.ifdef ROM_AGES
+	call linkGetSwimmingSpeed
+.else
 	ld a,SWIMMERS_RING
 	call cpActiveRing
 	ld a,SPEED_e0
 	jr z,+
 	ld a,SPEED_80
 +
+.endif
 	ld e,SpecialObject.speedTmp
 	ld (de),a
 	ret
@@ -3392,7 +3475,12 @@ linkUpdateDiving:
 	ld b,>wRoomLayout
 	ld a,(bc)
 	cp TILEINDEX_DEEP_WATER
-	jp z,checkForUnderwaterTransition@levelDown
+	jr nz,@checkInput
+	; BALLADE: dehors, plonger ne mène nulle part (le « dessous » d'Ages, le groupe 3, ce sont nos
+	; maisons : Link finissait chez le veilleur) ; seulement dans un donjon (le Récif)
+	ld a,(wTilesetFlags)
+	and TILESETFLAG_DUNGEON
+	jp nz,checkForUnderwaterTransition@levelDown
 .endif
 
 @checkInput:
@@ -3563,12 +3651,20 @@ linkUpdateVelocity:
 @mermaidSuit:
 	ld c,$98
 	call updateLinkSpeed_withParam
+.ifdef ROM_AGES
+	; BALLADE: la planche de surf de Bulle : on file sur l'eau (plus vite que l'anneau du nageur)
+	ld a,GLOBALFLAG_BALLADE_SURF
+	call checkGlobalFlag
+	ld a,SPEED_200
+	jr nz,@setSwimSpeed
+.endif
 	ld a,(wActiveRing)
 	cp SWIMMERS_RING
 	jr nz,+
 
-	ld e,SpecialObject.speedTmp
 	ld a,SPEED_160
+@setSwimSpeed:
+	ld e,SpecialObject.speedTmp
 	ld (de),a
 +
 	ld h,d
@@ -3579,6 +3675,23 @@ linkUpdateVelocity:
 	ld a,(wGameKeysJustPressed)
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
 	jr nz,@directionButtonPressed
+.ifdef ROM_AGES
+	; BALLADE: aux Écailles de Sirène, garder la direction appuyée suffit pour nager (repris d'Oracle
+	; combiné, OPT_HOLD_SWIM). Le compteur s'arrête à 0 au
+	; lieu de repartir à 4 : sinon Link freine cinq images au relâché, et tapoter ne marche plus.
+	ld a,(wGameKeysPressed)
+	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
+	jr z,+
+	ld l,SpecialObject.var3e
+	ld a,(hl)
+	dec a
+	cp $04
+	jr c,@keepSwimming
+	xor a
+@keepSwimming:
+	ld (hl),a
+	jr ++
+.endif
 +
 	ld l,SpecialObject.var3e
 	dec (hl)
@@ -5026,14 +5139,83 @@ linkPullIntoHole:
 ; LINK_STATE_SLEEPING.
 ; The only bed that this works for is the one in Nayru's house.
 checkLinkPushingAgainstBed:
+.ifndef ROM_AGES
 	ld hl,wInformativeTextsShown
 	bit 1,(hl)
 	ret nz
+.endif
 
 	ld a,(wActiveGroup)
 	cp $03
 	ret nz
 
+.ifdef ROM_AGES
+	; BALLADE: A tout contre le lit (à gauche de ses deux cases, ou juste en dessous) :
+	; « Dormir un peu ? » (INTERAC_MARINE $03, qui endort Link)
+	ld a,(wActiveRoom)
+	cp <ROOM_AGES_39e
+	jr z,+
+	; la maison de Lila (3:21, même disposition), quand elle dort : on rejoint son rêve
+	cp $21
+	jr nz,@notA
+	ld a,GLOBALFLAG_BALLADE_LILA_ASLEEP
+	call checkGlobalFlag
+	jr z,@notA
++
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld a,(wActiveTilePos)
+	ld b,a
+	ld e,SpecialObject.direction
+	ld a,(de)
+	ld c,a
+	ld hl,@bedSpots
+@nextSpot:
+	ldi a,(hl)
+	or a
+	jr z,@notA
+	cp b
+	ldi a,(hl)
+	jr nz,@nextSpot
+	cp c
+	jr nz,@nextSpot
+	ld a,(wGameKeysJustPressed)
+	and BTN_A
+	jr nz,@askSleep
+	; Chez Lila : aussi en poussant contre le lit une demi-seconde (on n'y arrivait pas avec
+	; A : l'épée sur A). L'auberge : le lit d'Ages, plus bas (90 images)
+	ld a,(wActiveRoom)
+	cp $21
+	jr nz,@notA
+	call checkLinkPushingAgainstWall
+	ld hl,wLinkPushingAgainstBedCounter
+	jr nz,+
+	ld (hl),$00
+	ret
++
+	inc (hl)
+	ld a,(hl)
+	cp 30
+	ret c
+	ld (hl),$00
+@askSleep:
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_MARINE
+	inc l
+	ld (hl),$03
+	ret
+
+; Case de Link, et la direction où il regarde
+@bedSpots:
+	.db $17, DIR_RIGHT
+	.db $27, DIR_RIGHT
+	.db $38, DIR_UP
+	.db $00
+
+@notA:
+.endif
 	; Check link is in the room with the bed, and is next to it
 .ifdef ROM_AGES
 	ldbc <ROOM_AGES_39e, $17

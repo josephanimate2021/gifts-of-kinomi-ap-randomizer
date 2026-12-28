@@ -2,81 +2,81 @@
 ; constants/common/music.s.
 soundPointers:
 	/* 0x00 */ m_soundPointer musNone
-	/* 0x01 */ m_soundPointer musTitlescreen
+	/* 0x01 */ m_soundPointer musBalladeTitre ; BALLADE: la Ballade tout en douceur, avec les mouettes
 	/* 0x02 */ m_soundPointer musMinigame
 	/* 0x03 */ m_soundPointer musOverworld
 	/* 0x04 */ m_soundPointer musOverworldPast
 	/* 0x05 */ m_soundPointer musCrescent
 	/* 0x06 */ m_soundPointer musEssence
 	/* 0x07 */ m_soundPointer musAmbiPalace
-	/* 0x08 */ m_soundPointer musNayru
+	/* 0x08 */ m_soundPointer musBalladePicross ; BALLADE: la berceuse de Zelda, toute douce, son picross (au lieu de Nayru)
 	/* 0x09 */ m_soundPointer musGameover
-	/* 0x0a */ m_soundPointer musLynnaCity
-	/* 0x0b */ m_soundPointer musLynnaVillage
-	/* 0x0c */ m_soundPointer musZoraVillage
+	/* 0x0a */ m_soundPointer musBalladeQuiz ; BALLADE: le quiz de Marine, façon « Qui veut gagner des millions » (au lieu de la ville de Lynna)
+	/* 0x0b */ m_soundPointer musBalladeGerudo ; BALLADE: la Vallée Gerudo au violon (Taylor Davis), le forain (au lieu du village de Lynna)
+	/* 0x0c */ m_soundPointer musBalladeLynels ; BALLADE: le Labyrinthe des Lynels (Euro-Mir), au lieu du village zora
 	/* 0x0d */ m_soundPointer musEssenceRoom
 	/* 0x0e */ m_soundPointer musIndoors
 	/* 0x0f */ m_soundPointer musFairyFountain
 	/* 0x10 */ m_soundPointer musGetEssence
 	/* 0x11 */ m_soundPointer musFileSelect
 	/* 0x12 */ m_soundPointer musMakuPath
-	/* 0x13 */ m_soundPointer musSpiritsGrave
-	/* 0x14 */ m_soundPointer musWingDungeon
-	/* 0x15 */ m_soundPointer musMoonlitGrotto
-	/* 0x16 */ m_soundPointer musSkullDungeon
-	/* 0x17 */ m_soundPointer musCrownDungeon
-	/* 0x18 */ m_soundPointer musMermaidsCave
-	/* 0x19 */ m_soundPointer musJabuJabusBelly
-	/* 0x1a */ m_soundPointer musAncientTomb
+	/* 0x13 */ m_soundPointer musBalladeEchos ; BALLADE: l'île des Échos (au lieu du Tombeau des Esprits)
+	/* 0x14 */ m_soundPointer musBalladeSpirale ; BALLADE: la Spirale Céleste (au lieu du Donjon des Ailes)
+	/* 0x15 */ m_soundPointer musBalladeNid ; BALLADE: le Nid des Vents (au lieu de la Grotte Lunaire)
+	/* 0x16 */ m_soundPointer musBalladePalais ; BALLADE: le Palais Givré (au lieu du Donjon du Crâne)
+	/* 0x17 */ m_soundPointer musBalladeForge ; BALLADE: la Forge Endormie (au lieu du Donjon de la Couronne)
+	/* 0x18 */ m_soundPointer musBalladeRecif ; BALLADE: le Récif Murmurant (au lieu de la Grotte des Sirènes)
+	/* 0x19 */ m_soundPointer musBalladeTarkin ; BALLADE: la maison de Tarkin, le village des Mouettes de LADX (au lieu de Jabu-Jabu)
+	/* 0x1a */ m_soundPointer musBalladeCathedrale ; BALLADE: la Cathédrale des Échos (au lieu du Tombeau Ancien)
 	/* 0x1b */ m_soundPointer musFinalDungeon
-	/* 0x1c */ m_soundPointer musOnoxCastle
-	/* 0x1d */ m_soundPointer musRoomOfRites
+	/* 0x1c */ m_soundPointer musBalladeSommeil ; BALLADE: l'île du Grand Sommeil (au lieu du Château d'Onox)
+	/* 0x1d */ m_soundPointer musBalladeGenerique ; BALLADE: le générique de fin, au lieu de la Salle des Rites
 	/* 0x1e */ m_soundPointer musMakuTree
 	/* 0x1f */ m_soundPointer musSadness
 	/* 0x20 */ m_soundPointer musTriumphant
 	/* 0x21 */ m_soundPointer musDisaster
 	/* 0x22 */ m_soundPointer musUnderwater
 	/* 0x23 */ m_soundPointer musPirates
-	/* 0x24 */ m_soundPointer musSymmetryPresent
-	/* 0x25 */ m_soundPointer musSymmetryPast
-	/* 0x26 */ m_soundPointer musTokayHouse
-	/* 0x27 */ m_soundPointer musRosaDate
+	/* 0x24 */ m_soundPointer musBalladeFete ; BALLADE: la fête, dans la salle secrète (au lieu de Symétrie, présent)
+	/* 0x25 */ m_soundPointer musBalladeLagune ; BALLADE: la Lagune des Serments (au lieu de Symétrie, passé)
+	/* 0x26 */ m_soundPointer musBalladeBraise ; BALLADE: Mont-Braise (au lieu de la maison des Tokays)
+	/* 0x27 */ m_soundPointer musBalladeCorons ; BALLADE: Les Corons (music/corons.txt)
 	/* 0x28 */ m_soundPointer musBlackTower
-	/* 0x29 */ m_soundPointer musCredits1
-	/* 0x2a */ m_soundPointer musCredits2
-	/* 0x2b */ m_soundPointer musMapleTheme
-	/* 0x2c */ m_soundPointer musMapleGame
-	/* 0x2d */ m_soundPointer musMiniboss
-	/* 0x2e */ m_soundPointer musBoss
+	/* 0x29 */ m_soundPointer musBalladeGenerique2 ; BALLADE: le second générique, la vraie fin (au lieu du 1er générique d'Ages)
+	/* 0x2a */ m_soundPointer musBalladeDuo ; BALLADE: le duo Marine / Zelda en haut de la tour (au lieu du 2e générique)
+	/* 0x2b */ m_soundPointer musBalladeTempetes ; BALLADE: le Chant des Tempêtes (les moulins du Nid des Vents ; au lieu du thème de Maple)
+	/* 0x2c */ m_soundPointer musBalladeZelda2 ; BALLADE: le duel contre Dark Link, le thème du Temple de Zelda II (au lieu du jeu de Maple)
+	/* 0x2d */ m_soundPointer musBalladeMiniboss ; BALLADE: (au lieu de musMiniboss)
+	/* 0x2e */ m_soundPointer musBalladeTheme ; BALLADE: le thème du jeu contre les boss (au lieu de musBoss)
 	/* 0x2f */ m_soundPointer musLadxSideview
 	/* 0x30 */ m_soundPointer musFairyForest
 	/* 0x31 */ m_soundPointer musCrazyDance
 	/* 0x32 */ m_soundPointer musFinalBoss
-	/* 0x33 */ m_soundPointer musTwinrova
+	/* 0x33 */ m_soundPointer musBalladeLorule ; BALLADE: Lorule Castle, la 5e manche du boss en rythme du Terrier (au lieu de Twinrova, qu'on ne combat plus)
 	/* 0x34 */ m_soundPointer musGanon
 	/* 0x35 */ m_soundPointer musRalph
 	/* 0x36 */ m_soundPointer musCave
-	/* 0x37 */ m_soundPointer mus37
-	/* 0x38 */ m_soundPointer musZeldaSaved
+	/* 0x37 */ m_soundPointer musBalladeRythme4 ; BALLADE: boss en rythme, niveau 4
+	/* 0x38 */ m_soundPointer musBalladeBerceuse ; BALLADE: la berceuse de Zelda (au lieu de « Zelda sauvée »)
 	/* 0x39 */ m_soundPointer musGreatMoblin
-	/* 0x3a */ m_soundPointer mus3a
-	/* 0x3b */ m_soundPointer mus3b
-	/* 0x3c */ m_soundPointer musSyrup
-	/* 0x3d */ m_soundPointer mus3d
+	/* 0x3a */ m_soundPointer musBalladeRythme5 ; BALLADE: boss en rythme, niveau 5
+	/* 0x3b */ m_soundPointer musBalladeCoffre ; BALLADE: le Coffre à Jouets (donjon 2)
+	/* 0x3c */ m_soundPointer musBalladeDeesse ; BALLADE: la Ballade de la Déesse, la 2e manche du boss en rythme du Terrier (au lieu de la boutique de Sirop)
+	/* 0x3d */ m_soundPointer musBalladeGrelot ; BALLADE: Hameau-Grelot (île 2)
 	/* 0x3e */ m_soundPointer musGoronCave
 	/* 0x3f */ m_soundPointer musIntro1
 	/* 0x40 */ m_soundPointer musIntro2
-	/* 0x41 */ m_soundPointer mus41
-	/* 0x42 */ m_soundPointer mus42
-	/* 0x43 */ m_soundPointer mus43
-	/* 0x44 */ m_soundPointer mus44
-	/* 0x45 */ m_soundPointer mus45
+	/* 0x41 */ m_soundPointer musBalladePhare ; BALLADE: le Phare Éteint
+	/* 0x42 */ m_soundPointer musBalladeIle ; BALLADE: l'île de la Brume
+	/* 0x43 */ m_soundPointer musBalladeAuberge ; BALLADE: l'auberge
+	/* 0x44 */ m_soundPointer musBalladeTheme ; BALLADE: le thème du jeu
+	/* 0x45 */ m_soundPointer musBalladeBoss ; BALLADE: le Veilleur Creux (pour un autre boss)
 	/* 0x46 */ m_soundPointer musBlackTowerEntrance
-	/* 0x47 */ m_soundPointer mus47
-	/* 0x48 */ m_soundPointer mus48
-	/* 0x49 */ m_soundPointer mus49
+	/* 0x47 */ m_soundPointer musBalladeRythme ; BALLADE: le boss de fin en rythme (prototype)
+	/* 0x48 */ m_soundPointer musBalladeRythmeFin ; BALLADE: sa fin, Marine chante
+	/* 0x49 */ m_soundPointer musBalladeRythme2 ; BALLADE: boss en rythme, niveau 2
 	/* 0x4a */ m_soundPointer musPrecredits
-	/* 0x4b */ m_soundPointer mus4b
+	/* 0x4b */ m_soundPointer musBalladeRythme3 ; BALLADE: boss en rythme, niveau 3
 
 	/* 0x4c */ m_soundPointer sndGetItem
 	/* 0x4d */ m_soundPointer sndSolvePuzzle
@@ -153,7 +153,7 @@ soundPointers:
 	/* 0x94 */ m_soundPointer snd94
 	/* 0x95 */ m_soundPointer sndWarpStart
 	/* 0x96 */ m_soundPointer sndGhost
-	/* 0x97 */ m_soundPointer snd97
+	/* 0x97 */ m_soundPointer sndBalladeBravo ; BALLADE: les bravos de la salle secrète
 	/* 0x98 */ m_soundPointer sndPoof
 	/* 0x99 */ m_soundPointer sndBaseball
 	/* 0x9a */ m_soundPointer sndBecomeBaby
@@ -216,7 +216,7 @@ soundPointers:
 	/* 0xd3 */ m_soundPointer sndWind
 	/* 0xd4 */ m_soundPointer sndTimewarpCompleted
 	/* 0xd5 */ m_soundPointer sndd5
-	/* 0xd6 */ m_soundPointer sndd6
+	/* 0xd6 */ m_soundPointer sndBalladeGull ; BALLADE: cri de mouette
 	/* 0xd7 */ m_soundPointer sndd7
 	/* 0xd8 */ m_soundPointer sndd8
 	/* 0xd9 */ m_soundPointer sndd9

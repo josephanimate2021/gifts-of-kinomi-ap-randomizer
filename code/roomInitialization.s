@@ -86,6 +86,10 @@ loadRememberedCompanion:
 checkAndSpawnMaple:
 	xor a
 	ld (wIsMaplePresent),a
+.ifdef ROM_AGES
+	; BALLADE: plus de Maple dans Gulls of Life (elle ne sert à rien)
+	ret
+.endif
 	ld a,(wcc85)
 	or a
 	ret nz
@@ -687,11 +691,7 @@ calculateRoomStateModifier:
 	jr z,+
 	inc b
 +
-	call getThisRoomFlags
-	and ROOMFLAG_LAYOUTSWAP
-	jr z,+
-	inc b
-+
+	; BALLADE: pas d'échange de salle par le drapeau $01 (voir tilesets.getAdjustedRoomGroup)
 	ld a,b
 	ld (wRoomStateModifier),a
 	ret

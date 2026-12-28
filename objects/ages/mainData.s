@@ -1,84 +1,50 @@
-group0Map08ObjectData:
 group0Map0eObjectData:
 group0Map0fObjectData:
-group0Map1cObjectData:
 group0Map1eObjectData:
 group0Map1fObjectData:
-group0Map23ObjectData:
-group0Map28ObjectData:
 group0Map2dObjectData:
 group0Map2eObjectData:
 group0Map2fObjectData:
 group0Map3eObjectData:
 group0Map3fObjectData:
-group0Map47ObjectData:
 group0Map4aObjectData:
 group0Map4eObjectData:
 group0Map4fObjectData:
-group0Map52ObjectData:
-group0Map53ObjectData:
 group0Map5eObjectData:
 group0Map5fObjectData:
-group0Map61ObjectData:
 group0Map69ObjectData:
 group0Map6eObjectData:
 group0Map6fObjectData:
-group0Map75ObjectData:
-group0Map76ObjectData:
 group0Map7dObjectData:
 group0Map7eObjectData:
 group0Map7fObjectData:
 group0Map85ObjectData:
 group0Map87ObjectData:
-group0Map8aObjectData:
-group0Map8cObjectData:
 group0Map8eObjectData:
 group0Map8fObjectData:
 group0Map93ObjectData:
 group0Map95ObjectData:
 group0Map96ObjectData:
 group0Map97ObjectData:
-group0Map9aObjectData:
-group0Map9bObjectData:
-group0Map9cObjectData:
 group0Map9dObjectData:
 group0Map9eObjectData:
 group0Map9fObjectData:
-group0Mapa1ObjectData:
-group0Mapa2ObjectData:
-group0Mapa3ObjectData:
-group0Mapa4ObjectData:
 group0Mapa5ObjectData:
 group0Mapa6ObjectData:
 group0MapaeObjectData:
 group0MapafObjectData:
-group0Mapb0ObjectData:
-group0Mapb1ObjectData:
-group0Mapb2ObjectData:
-group0Mapb3ObjectData:
-group0Mapb4ObjectData:
 group0Mapb5ObjectData:
 group0Mapb6ObjectData:
 group0Mapb7ObjectData:
 group0MapbeObjectData:
 group0MapbfObjectData:
-group0Mapc0ObjectData:
-group0Mapc2ObjectData:
-group0Mapc3ObjectData:
-group0Mapc4ObjectData:
 group0Mapc5ObjectData:
 group0Mapc6ObjectData:
 group0Mapc7ObjectData:
 group0MapceObjectData:
 group0MapcfObjectData:
-group0Mapd0ObjectData:
-group0Mapd1ObjectData:
-group0Mapd2ObjectData:
-group0Mapd3ObjectData:
-group0Mapd4ObjectData:
 group0Mapd5ObjectData:
 group0Mapd6ObjectData:
-group0Mapd9ObjectData:
 group0MapdcObjectData:
 group0MapdeObjectData:
 group0MapdfObjectData:
@@ -114,99 +80,52 @@ group0MapfcObjectData:
 group0MapfdObjectData:
 group0MapfeObjectData:
 group0MapffObjectData:
-group1Map00ObjectData:
-group1Map0bObjectData:
-group1Map0cObjectData:
 group1Map0dObjectData:
 group1Map0fObjectData:
-group1Map18ObjectData:
-group1Map1cObjectData:
 group1Map1eObjectData:
 group1Map1fObjectData:
-group1Map29ObjectData:
-group1Map2aObjectData:
-group1Map2bObjectData:
 group1Map2eObjectData:
 group1Map2fObjectData:
-group1Map30ObjectData:
-group1Map3aObjectData:
-group1Map3cObjectData:
 group1Map3eObjectData:
 group1Map3fObjectData:
-group1Map40ObjectData:
 group1Map4aObjectData:
 group1Map4eObjectData:
 group1Map4fObjectData:
-group1Map50ObjectData:
-group1Map52ObjectData:
-group1Map56ObjectData:
 group1Map59ObjectData:
 group1Map5aObjectData:
 group1Map5eObjectData:
 group1Map5fObjectData:
 group1Map69ObjectData:
 group1Map6aObjectData:
-group1Map6cObjectData:
 group1Map6eObjectData:
 group1Map6fObjectData:
-group1Map7aObjectData:
 group1Map7eObjectData:
 group1Map7fObjectData:
 group1Map85ObjectData:
 group1Map87ObjectData:
 group1Map88ObjectData:
-group1Map89ObjectData:
-group1Map8aObjectData:
-group1Map8bObjectData:
 group1Map8dObjectData:
 group1Map8eObjectData:
 group1Map8fObjectData:
 group1Map98ObjectData:
-group1Map99ObjectData:
-group1Map9aObjectData:
-group1Map9bObjectData:
-group1Map9cObjectData:
 group1Map9dObjectData:
 group1Map9eObjectData:
 group1Map9fObjectData:
-group1Mapa0ObjectData:
-group1Mapa1ObjectData:
-group1Mapa2ObjectData:
-group1Mapa3ObjectData:
-group1Mapa4ObjectData:
 group1Mapa6ObjectData:
 group1MapaeObjectData:
 group1MapafObjectData:
-group1Mapb0ObjectData:
-group1Mapb1ObjectData:
-group1Mapb2ObjectData:
-group1Mapb3ObjectData:
-group1Mapb4ObjectData:
 group1Mapb5ObjectData:
 group1Mapb6ObjectData:
 group1Mapb7ObjectData:
-group1Mapb8ObjectData:
-group1Mapb9ObjectData:
 group1MapbeObjectData:
 group1MapbfObjectData:
-group1Mapc0ObjectData:
-group1Mapc2ObjectData:
-group1Mapc3ObjectData:
-group1Mapc4ObjectData:
 group1Mapc5ObjectData:
 group1Mapc6ObjectData:
 group1Mapc7ObjectData:
-group1Mapc8ObjectData:
-group1Mapc9ObjectData:
 group1MapceObjectData:
 group1MapcfObjectData:
-group1Mapd1ObjectData:
-group1Mapd2ObjectData:
-group1Mapd3ObjectData:
-group1Mapd4ObjectData:
 group1Mapd5ObjectData:
 group1Mapd6ObjectData:
-group1Mapd8ObjectData:
 group1MapdcObjectData:
 group1MapdeObjectData:
 group1MapdfObjectData:
@@ -271,7 +190,6 @@ group2Map1bObjectData:
 group2Map1cObjectData:
 group2Map1dObjectData:
 group2Map20ObjectData:
-group2Map21ObjectData:
 group2Map22ObjectData:
 group2Map23ObjectData:
 group2Map24ObjectData:
@@ -479,19 +397,6 @@ group3Map1bObjectData:
 group3Map1cObjectData:
 group3Map1dObjectData:
 group3Map1eObjectData:
-group3Map20ObjectData:
-group3Map21ObjectData:
-group3Map22ObjectData:
-group3Map23ObjectData:
-group3Map24ObjectData:
-group3Map25ObjectData:
-group3Map26ObjectData:
-group3Map27ObjectData:
-group3Map28ObjectData:
-group3Map29ObjectData:
-group3Map2aObjectData:
-group3Map2bObjectData:
-group3Map2cObjectData:
 group3Map2dObjectData:
 group3Map2fObjectData:
 group3Map30ObjectData:
@@ -591,7 +496,6 @@ group3Map9aObjectData:
 group3Map9bObjectData:
 group3Map9cObjectData:
 group3Map9dObjectData:
-group3Map9fObjectData:
 group3Mapa1ObjectData:
 group3Mapa2ObjectData:
 group3Mapa3ObjectData:
@@ -664,9 +568,6 @@ group4Map0eObjectData:
 group4Map0fObjectData:
 group4Map26ObjectData:
 group4Map67ObjectData:
-group4Mapd5ObjectData:
-group4Mapd6ObjectData:
-group4Mapd7ObjectData:
 group4Mapd8ObjectData:
 group4Mapd9ObjectData:
 group4MapdaObjectData:
@@ -689,12 +590,9 @@ group5Map0fObjectData:
 group5MapafObjectData:
 group5Mapb7ObjectData:
 group5MapbaObjectData:
-group5Mapc5ObjectData:
 group5MapcdObjectData:
 group5Mape5ObjectData:
 group5Mape6ObjectData:
-group5MapeaObjectData:
-group5MapebObjectData:
 group5Mapf0ObjectData:
 group5MapfcObjectData:
 group5MapfdObjectData:
@@ -702,302 +600,76 @@ group5MapfeObjectData:
 group5MapffObjectData:
 	obj_End
 
-group0Map12ObjectData:
-	obj_Interaction $80 $09 $5e $20
-	obj_Interaction $80 $0a $58 $20
-	obj_Pointer group0Map12EnemyObjectData
-	obj_End
 
-group0Map13ObjectData:
-	obj_Interaction $dc $03 $48 $28
-	obj_Interaction $dc $04 $48 $78
-	obj_Interaction $e1 $00 $48 $28
-	obj_Interaction $e1 $00 $48 $78
-	obj_Interaction $80 $09 $1e $50
-	obj_Interaction $80 $0a $18 $50
-	obj_SpecificEnemyA $00 $5a $35 $00 $00
-	obj_Pointer group0Map13EnemyObjectData
-	obj_End
 
-group0Map14ObjectData:
-	obj_Interaction $80 $09 $5e $80
-	obj_Interaction $80 $0a $58 $80
-	obj_Pointer group0Map14EnemyObjectData
-	obj_End
 
-group0MapacObjectData:
-	obj_SpecificEnemyA $00 $5a $17 $00 $00
-	obj_End
 
-group0Mapc1ObjectData:
-	obj_SpecificEnemyA $00 $5a $38 $00 $00
-	obj_End
 
-group0Map00ObjectData:
-	obj_Pointer group0Map00EnemyObjectData
-	obj_End
 
-group0Map01ObjectData:
-	obj_Pointer group0Map01EnemyObjectData
-	obj_End
 
-group0Map02ObjectData:
-	obj_Pointer group0Map02EnemyObjectData
-	obj_End
 
-group0Map03ObjectData:
-	obj_Interaction $8a $00 $00 $00 $05
-	obj_Pointer group0Map03EnemyObjectData
-	obj_End
 
-group0Map04ObjectData:
-	obj_Pointer group0Map04EnemyObjectData
-	obj_End
 
-group0Map05ObjectData:
-	obj_Interaction $b6 $00 $28 $68
-	obj_Pointer group0Map05EnemyObjectData
-	obj_End
 
-group0Map06ObjectData:
-	obj_Pointer group0Map06EnemyObjectData
-	obj_End
 
-group0Map07ObjectData:
-	obj_Pointer group0Map07EnemyObjectData
-	obj_End
 
-group0Map09ObjectData:
-	obj_Interaction $72 $00 $60 $58
-	obj_Interaction $80 $01 $18 $5e
-	obj_End
 
-group0Map0aObjectData:
-	obj_Interaction $90 $11 $18 $78
-	obj_Interaction $8a $00 $00 $00 $07
-	obj_Pointer group0Map0aEnemyObjectData
-	obj_End
 
-group0Map0bObjectData:
-	obj_Interaction $e1 $00 $48 $78
-	obj_End
 
-group0Map0cObjectData:
-	obj_Pointer group0Map0cEnemyObjectData
-	obj_End
 
 group0Map0dObjectData:
 	obj_Interaction $dc $07 $38 $78
 	obj_End
 
-group0Map10ObjectData:
-	obj_Pointer group0Map10EnemyObjectData
-	obj_End
 
-group0Map11ObjectData:
-	obj_Interaction $dc $07 $58 $48
-	obj_Pointer group0Map11EnemyObjectData
-	obj_End
 
-group0Map15ObjectData:
-	obj_Pointer group0Map15EnemyObjectData
-	obj_End
 
-group0Map16ObjectData:
-	obj_Interaction $9a $b2 $28 $38
-	obj_Interaction $9a $d2 $68 $38
-	obj_Pointer group0Map16EnemyObjectData
-	obj_End
 
-group0Map17ObjectData:
-	obj_Interaction $9a $c2 $48 $58
-	obj_Interaction $9a $d3 $68 $78
-	obj_End
 
-group0Map18ObjectData:
-	obj_Pointer group0Map18EnemyObjectData
-	obj_End
 
-group0Map19ObjectData:
-	obj_Pointer group0Map19EnemyObjectData
-	obj_End
 
-group0Map1aObjectData:
-	obj_Pointer group0Map1aEnemyObjectData
-	obj_End
 
-group0Map1bObjectData:
-	obj_Interaction $e1 $00 $28 $48
-	obj_End
 
 group0Map1dObjectData:
 	obj_Interaction $e1 $00 $28 $48
 	obj_Pointer group0Map1dEnemyObjectData
 	obj_End
 
-group0Map20ObjectData:
-	obj_Interaction $e1 $00 $28 $48
-	obj_Pointer group0Map20EnemyObjectData
-	obj_End
 
-group0Map21ObjectData:
-	obj_Pointer group0Map21EnemyObjectData
-	obj_End
 
-group0Map22ObjectData:
-	obj_Interaction $71 $0d $10 $38
-	obj_Pointer group0Map22EnemyObjectData
-	obj_End
 
-group0Map24ObjectData:
-	obj_Interaction $71 $0d $10 $68
-	obj_Pointer group0Map24EnemyObjectData
-	obj_End
 
-group0Map25ObjectData:
-	obj_Interaction $9a $00 $68 $48
-	obj_Interaction $9a $01 $58 $58
-	obj_Interaction $9a $02 $58 $68
-	obj_Interaction $9a $03 $48 $58
-	obj_Interaction $9a $04 $38 $58
-	obj_End
 
-group0Map26ObjectData:
-	obj_Interaction $9a $b3 $28 $48
-	obj_Interaction $9a $c3 $28 $48
-	obj_End
 
-group0Map27ObjectData:
-	obj_Interaction $9a $b4 $28 $50
-	obj_Interaction $9a $d4 $68 $48
-	obj_Interaction $d0 $03 $3f $50
-	obj_Pointer group0Map27EnemyObjectData
-	obj_End
 
-group0Map29ObjectData:
-	obj_Pointer group0Map29EnemyObjectData
-	obj_End
 
-group0Map2aObjectData:
-	obj_Pointer group0Map2aEnemyObjectData
-	obj_End
 
-group0Map2bObjectData:
-	obj_Pointer group0Map2bEnemyObjectData
-	obj_End
 
-group0Map2cObjectData:
-	obj_Interaction $b6 $01 $38 $48
-	obj_Pointer group0Map2cEnemyObjectData
-	obj_End
 
-group0Map30ObjectData:
-	obj_Interaction $b6 $02 $58 $28
-	obj_Pointer group0Map30EnemyObjectData
-	obj_End
 
-group0Map31ObjectData:
-	obj_Pointer group0Map31EnemyObjectData
-	obj_End
 
-group0Map32ObjectData:
-	obj_Pointer group0Map32EnemyObjectData
-	obj_End
 
-group0Map33ObjectData:
-	obj_Pointer group0Map33EnemyObjectData
-	obj_End
 
-group0Map34ObjectData:
-	obj_Interaction $71 $08
-	obj_End
 
-group0Map35ObjectData:
-	obj_Interaction $9a $ff
-	obj_End
 
-group0Map36ObjectData:
-	obj_Interaction $d0 $03 $1f $58
-	obj_Pointer group0Map36EnemyObjectData
-	obj_End
 
-group0Map37ObjectData:
-	obj_Interaction $9a $c4 $58 $88
-	obj_Interaction $1f $01 $18 $20
-	obj_Interaction $d0 $03 $25 $20
-	obj_Pointer group0Map37EnemyObjectData
-	obj_End
 
-group0Map38ObjectData:
-	obj_Interaction $87 $00 $40 $50
-	obj_Interaction $dc $14 $58 $78
-	obj_Interaction $6b $15 $40 $84
-	obj_End
 
-group0Map39ObjectData:
-	obj_Interaction $6b $01
-	obj_Interaction $e1 $01 $28 $28
-	obj_Interaction $37 $0d $28 $18
-	obj_Interaction $5d $02 $18 $68 $00
-	obj_End
 
-group0Map3aObjectData:
-	obj_Interaction $e1 $00 $28 $18
-	obj_Interaction $36 $13 $48 $38
-	obj_Interaction $37 $11 $48 $58
-	obj_Interaction $3c $10 $58 $58
-	obj_Interaction $8a $00 $00 $00 $02
-	obj_Interaction $39 $07 $58 $28 $01
-	obj_Interaction $5d $02 $48 $18 $01
-	obj_End
 
-group0Map3bObjectData:
-	obj_Pointer group0Map3bEnemyObjectData
-	obj_End
 
-group0Map3cObjectData:
-	obj_Interaction $e1 $00 $68 $18
-	obj_End
 
 group0Map3dObjectData:
 	obj_Pointer group0Map3dEnemyObjectData
 	obj_End
 
-group0Map40ObjectData:
-	obj_Pointer group0Map40EnemyObjectData
-	obj_End
 
-group0Map41ObjectData:
-	obj_Interaction $e1 $00 $28 $78
-	obj_End
 
-group0Map42ObjectData:
-	obj_Pointer group0Map42EnemyObjectData
-	obj_End
 
-group0Map43ObjectData:
-	obj_Pointer group0Map43EnemyObjectData
-	obj_End
 
-group0Map44ObjectData:
-	obj_Pointer group0Map44EnemyObjectData
-	obj_End
 
-group0Map45ObjectData:
-	obj_Interaction $3f $01 $58 $48
-	obj_End
 
-group0Map46ObjectData:
-	obj_Interaction $41 $02 $38 $28
-	obj_Interaction $41 $05 $38 $28
-	obj_Interaction $3d $02 $38 $68
-	obj_End
 
-group0Map48ObjectData:
-	obj_Interaction $3a $03 $48 $38
-	obj_Interaction $dc $08 $68 $02
-	obj_Interaction $54 $01 $48 $68 $03
-	obj_End
 
 group0Map49ObjectData:
 	obj_Interaction $2f $00
@@ -1015,34 +687,12 @@ group0Map4dObjectData:
 	obj_Pointer group0Map4dEnemyObjectData
 	obj_End
 
-group0Map50ObjectData:
-	obj_Interaction $83 $00 $28 $68
-	obj_End
 
-group0Map51ObjectData:
-	obj_Interaction $e1 $00 $48 $48
-	obj_End
 
-group0Map54ObjectData:
-	obj_Interaction $6b $0f $68 $88
-	obj_End
 
-group0Map55ObjectData:
-	obj_Interaction $54 $01 $38 $48 $01
-	obj_End
 
-group0Map56ObjectData:
-	obj_Interaction $3a $04 $48 $68
-	obj_Interaction $65 $00 $48 $78
-	obj_End
 
-group0Map57ObjectData:
-	obj_Interaction $41 $01 $38 $48
-	obj_End
 
-group0Map58ObjectData:
-	obj_Interaction $41 $04 $58 $68
-	obj_End
 
 group0Map59ObjectData:
 	obj_Interaction $34 $00 $26 $38
@@ -1055,62 +705,22 @@ group0Map5aObjectData:
 	obj_Interaction $39 $05
 	obj_End
 
-group0Map5bObjectData:
-	obj_Interaction $d0 $04 $68 $60
-	obj_End
 
-group0Map5cObjectData:
-	obj_Interaction $71 $05 $40 $98
-	obj_Interaction $dc $01
-	obj_End
 
 group0Map5dObjectData:
 	obj_Interaction $cb $00 $68 $88
 	obj_Pointer group0Map5dEnemyObjectData
 	obj_End
 
-group0Map60ObjectData:
-	obj_Pointer group0Map60EnemyObjectData
-	obj_End
 
-group0Map62ObjectData:
-	obj_Pointer group0Map62EnemyObjectData
-	obj_End
 
-group0Map63ObjectData:
-	obj_Interaction $71 $0a
-	obj_Interaction $67 $05
-	obj_Pointer group0Map63EnemyObjectData
-	obj_End
 
-group0Map64ObjectData:
-	obj_Interaction $dc $08 $67 $02
-	obj_Pointer group0Map64EnemyObjectData
-	obj_End
 
-group0Map65ObjectData:
-	obj_Interaction $31 $07 $68 $48
-	obj_Interaction $4c $04 $68 $58
-	obj_End
 
-group0Map66ObjectData:
-	obj_Interaction $3b $01 $44 $7a
-	obj_End
 
-group0Map67ObjectData:
-	obj_Interaction $6b $15 $3c $50
-	obj_Interaction $41 $03 $48 $28
-	obj_End
 
-group0Map68ObjectData:
-	obj_Interaction $44 $02 $68 $78
-	obj_Interaction $3a $05 $38 $88
-	obj_Interaction $3b $02 $68 $78
-	obj_Interaction $3c $02 $68 $38
 .ifndef REGION_JP
-	obj_Interaction $e1 $00 $18 $38
 .endif
-	obj_End
 
 group0Map6aObjectData:
 	obj_Interaction $31 $00 $38 $48
@@ -1121,75 +731,22 @@ group0Map6aObjectData:
 	obj_Interaction $71 $03
 	obj_End
 
-group0Map6bObjectData:
-	obj_Interaction $71 $01 $38 $08
-	obj_Interaction $67 $01
-	obj_End
 
-group0Map6cObjectData:
-	obj_Interaction $73 $00 $18 $68
-	obj_Interaction $73 $01 $18 $48
-	obj_Interaction $73 $02 $38 $58
-	obj_Interaction $71 $00 $28 $58
-	obj_Interaction $71 $02 $6d $38
-	obj_Interaction $67 $00
-	obj_End
 
 group0Map6dObjectData:
 	obj_Pointer group0Map6dEnemyObjectData
 	obj_End
 
-group0Map70ObjectData:
-	obj_Interaction $49 $0b $48 $48
-	obj_End
 
-group0Map71ObjectData:
-	obj_Interaction $49 $07 $28 $58
-	obj_End
 
-group0Map72ObjectData:
-	obj_Interaction $49 $0c $38 $48
-	obj_End
 
-group0Map73ObjectData:
-	obj_Interaction $71 $0b
-	obj_Pointer group0Map73EnemyObjectData
-	obj_End
 
-group0Map74ObjectData:
-	obj_Pointer group0Map74EnemyObjectData
-	obj_End
 
-group0Map77ObjectData:
-	obj_Interaction $44 $03 $48 $68
-	obj_End
 
-group0Map78ObjectData:
-	obj_SpecificEnemyA $00 $5a $06 $00 $00
-	obj_Interaction $3d $04 $18 $28
-	obj_End
 
-group0Map79ObjectData:
-	obj_Interaction $d0 $01 $38 $78
-	obj_Interaction $c8 $00 $32 $38
-	obj_End
 
-group0Map7aObjectData:
-	obj_Interaction $6b $00
-	obj_End
 
-group0Map7bObjectData:
-	obj_Interaction $3c $03 $48 $48
-	obj_Interaction $3c $04 $48 $68
-	obj_Interaction $3f $02 $38 $58
-	obj_Interaction $b6 $03 $28 $68
-	obj_End
 
-group0Map7cObjectData:
-	obj_Interaction $59 $00 $38 $68 $00
-	obj_Interaction $59 $00 $38 $68 $02
-	obj_Pointer group0Map7cEnemyObjectData
-	obj_End
 
 group0Map80ObjectData:
 	obj_Interaction $6c $01 $58 $48
@@ -1235,19 +792,12 @@ group0Map88ObjectData:
 	obj_Interaction $54 $01 $38 $68 $02
 	obj_End
 
-group0Map89ObjectData:
-	obj_Interaction $d0 $00 $38 $30
-	obj_Interaction $71 $02 $6d $38
-	obj_End
 
 group0Map83ObjectData:
 	obj_Interaction $d5 $00 $28 $58
 	obj_Interaction $dc $02 $48 $38
 	obj_End
 
-group0Map8bObjectData:
-	obj_Interaction $dc $07 $38 $28
-	obj_End
 
 group0Map8dObjectData:
 	obj_Interaction $8a $00 $00 $00 $00
@@ -1274,13 +824,7 @@ group0Map98ObjectData:
 	obj_Interaction $71 $06
 	obj_End
 
-group0Map99ObjectData:
-	obj_Interaction $71 $06
-	obj_End
 
-group0Mapa0ObjectData:
-	obj_Interaction $cd $00 $38 $28
-	obj_End
 
 group0Mapa7ObjectData:
 	obj_Interaction $41 $06 $38 $38
@@ -1291,37 +835,15 @@ group0Mapa8ObjectData:
 	obj_Interaction $71 $06
 	obj_End
 
-group0Mapa9ObjectData:
-	obj_Interaction $e1 $00 $58 $78
-	obj_End
 
-group0MapaaObjectData:
-	obj_Interaction $48 $0f $48 $18
-	obj_Interaction $48 $10 $58 $38
-	obj_Interaction $67 $03
-	obj_Interaction $71 $07
-	obj_Pointer group0MapaaEnemyObjectData
-	obj_End
 
-group0MapabObjectData:
-	obj_Pointer group0MapabEnemyObjectData
-	obj_End
 
 group0MapadObjectData:
 	obj_Interaction $b6 $05 $38 $68
 	obj_End
 
-group0Mapb8ObjectData:
-	obj_Interaction $71 $01 $38 $08
-	obj_End
 
-group0Mapb9ObjectData:
-	obj_Pointer group0Mapb9EnemyObjectData
-	obj_End
 
-group0MapbaObjectData:
-	obj_Interaction $6b $06
-	obj_End
 
 group0MapbbObjectData:
 	obj_Interaction $48 $1e $58 $48
@@ -1336,18 +858,8 @@ group0MapbdObjectData:
 	obj_Interaction $48 $12 $48 $78
 	obj_End
 
-group0Mapc8ObjectData:
-	obj_Interaction $71 $01 $38 $08
-	obj_Interaction $c2 $02 $58 $38
-	obj_End
 
-group0Mapc9ObjectData:
-	obj_Pointer group0Mapc9EnemyObjectData
-	obj_End
 
-group0MapcaObjectData:
-	obj_Pointer group0MapcaEnemyObjectData
-	obj_End
 
 group0MapcbObjectData:
 	obj_Interaction $b6 $06 $68 $28
@@ -1367,13 +879,7 @@ group0Mapd7ObjectData:
 	obj_Interaction $b6 $07 $28 $58
 	obj_End
 
-group0Mapd8ObjectData:
-	obj_Interaction $71 $01 $38 $08
-	obj_End
 
-group0MapdaObjectData:
-	obj_Pointer group0MapdaEnemyObjectData
-	obj_End
 
 group0MapdbObjectData:
 	obj_Pointer group0MapdbEnemyObjectData
@@ -1392,10 +898,6 @@ group1Map1dObjectData:
 	obj_Pointer group1Map1dEnemyObjectData
 	obj_End
 
-group1Map2cObjectData:
-	obj_SpecificEnemyA $00 $62 $00 $00 $00
-	obj_Pointer group1Map2cEnemyObjectData
-	obj_End
 
 group1Map3dObjectData:
 	obj_Pointer group1Map3dEnemyObjectData
@@ -1409,252 +911,60 @@ group1Map4dObjectData:
 	obj_Pointer group1Map4dEnemyObjectData
 	obj_End
 
-group1MapbaObjectData:
-	obj_Interaction $80 $05 $52 $46
-	obj_Interaction $80 $06 $52 $6a
-	obj_Interaction $c4 $04 $5a $68
-	obj_SpecificEnemyA $00 $62 $02 $00 $00
-	obj_End
 
-group1Map08ObjectData:
-	obj_SpecificEnemyA $00 $5a $29 $00 $00
-	obj_End
 
-group1Map25ObjectData:
-	obj_Interaction $40 $0d $28 $78 $00
-	obj_SpecificEnemyA $00 $5a $1a $00 $00
-	obj_End
 
-group1Map78ObjectData:
-	obj_SpecificEnemyA $00 $5a $0c $00 $00
-	obj_End
 
-group1Map79ObjectData:
-	obj_Interaction $37 $10 $90 $78
-	obj_End
 
-group1Mapc1ObjectData:
-	obj_SpecificEnemyA $00 $5a $3e $00 $00
-	obj_End
 
-group1Map01ObjectData:
-	obj_Interaction $1f $00 $18 $00
-	obj_Interaction $b6 $08 $28 $38
-	obj_Pointer group1Map01EnemyObjectData
-	obj_End
 
-group1Map10ObjectData:
-	obj_Pointer group1Map10EnemyObjectData
-	obj_End
 
-group1Map11ObjectData:
-	obj_Pointer group1Map11EnemyObjectData
-	obj_End
 
-group1Map13ObjectData:
-	obj_Interaction $80 $09 $1e $50
-	obj_Interaction $80 $0a $18 $50
-group1Map02ObjectData:
-group1Map04ObjectData:
-group1Map12ObjectData:
-group1Map14ObjectData:
-	obj_Interaction $dc $05
-	obj_End
 
-group1Map03ObjectData:
-	obj_Interaction $dc $13
-	obj_Interaction $dc $06 $18 $50
-	obj_Interaction $bf $0c $68 $50
-	obj_End
 
-group1Map05ObjectData:
-	obj_Interaction $40 $0d $28 $28 $02
-	obj_Pointer group1Map05EnemyObjectData
-	obj_End
 
-group1Map06ObjectData:
-	obj_Interaction $40 $0d $38 $28 $03
-	obj_Interaction $40 $0d $38 $78 $04
-	obj_Pointer group1Map06EnemyObjectData
-	obj_End
 
-group1Map07ObjectData:
-	obj_Interaction $40 $0d $28 $78 $05
-	obj_Pointer group1Map07EnemyObjectData
-	obj_End
 
-group1Map09ObjectData:
-	obj_Pointer group1Map09EnemyObjectData
-	obj_End
 
-group1Map0aObjectData:
-	obj_Interaction $b6 $09 $68 $68
-	obj_End
 
-group1Map15ObjectData:
-	obj_Interaction $be $00 $38 $48
-	obj_Pointer group1Map15EnemyObjectData
-	obj_End
 
-group1Map16ObjectData:
-	obj_Interaction $40 $04 $38 $38
-	obj_Interaction $40 $06 $68 $50
-	obj_Interaction $4d $00 $28 $50
-	obj_Interaction $36 $01 $f0 $58
-	obj_Interaction $40 $0d $28 $48 $01
-	obj_End
 
-group1Map17ObjectData:
-	obj_Interaction $be $01 $18 $88
-	obj_Pointer group1Map17EnemyObjectData
-	obj_End
 
-group1Map19ObjectData:
-	obj_Pointer group1Map19EnemyObjectData
-	obj_End
 
-group1Map1aObjectData:
-	obj_Pointer group1Map1aEnemyObjectData
-	obj_End
 
-group1Map1bObjectData:
-	obj_Interaction $e1 $00 $28 $48
-	obj_Pointer group1Map1bEnemyObjectData
-	obj_End
 
-group1Map20ObjectData:
-	obj_Interaction $e1 $00 $28 $18
-	obj_Interaction $37 $0b $38 $a8
-	obj_Pointer group1Map20EnemyObjectData
-	obj_End
 
-group1Map21ObjectData:
-	obj_Pointer group1Map21EnemyObjectData
-	obj_End
 
-group1Map22ObjectData:
-	obj_Pointer group1Map22EnemyObjectData
-	obj_End
 
-group1Map23ObjectData:
-	obj_Interaction $90 $10
-	obj_Pointer group1Map23EnemyObjectData
-	obj_End
 
-group1Map24ObjectData:
-	obj_Pointer group1Map24EnemyObjectData
-	obj_End
 
-group1Map26ObjectData:
-	obj_Interaction $40 $05 $68 $50
-	obj_End
 
-group1Map27ObjectData:
-	obj_Interaction $40 $0d $58 $68 $06
-	obj_End
 
-group1Map28ObjectData:
-	obj_Interaction $b6 $0a $68 $38
-	obj_End
 
 group1Map2dObjectData:
 	obj_SpecificEnemyA $00 $5a $4b $00 $00
 	obj_Interaction $4e $04 $38 $88
 	obj_End
 
-group1Map31ObjectData:
-	obj_Pointer group1Map31EnemyObjectData
-	obj_End
 
-group1Map32ObjectData:
-	obj_Pointer group1Map32EnemyObjectData
-	obj_End
 
-group1Map33ObjectData:
-	obj_Pointer group1Map33EnemyObjectData
-	obj_End
 
-group1Map34ObjectData:
-	obj_Interaction $b6 $0b $48 $58
-	obj_End
 
-group1Map35ObjectData:
-	obj_Interaction $be $02 $58 $88
-	obj_Pointer group1Map35EnemyObjectData
-	obj_End
 
-group1Map36ObjectData:
-	obj_Interaction $40 $05 $68 $50
-	obj_Interaction $40 $03 $18 $48
-	obj_Interaction $40 $03 $18 $58
-	obj_Interaction $40 $03 $28 $38
-	obj_Interaction $40 $03 $28 $68
-	obj_End
 
-group1Map37ObjectData:
-	obj_Interaction $be $03 $58 $78
-	obj_Pointer group1Map37EnemyObjectData
-	obj_End
 
-group1Map38ObjectData:
-	obj_Interaction $88 $00 $28 $50
-	obj_Interaction $6b $15 $40 $84
-	obj_End
 
-group1Map39ObjectData:
-	obj_Interaction $3a $0d $28 $18
-	obj_End
 
-group1Map3bObjectData:
-	obj_Pointer group1Map3bEnemyObjectData
-	obj_End
 
 objectData5f9d: ; UNUSED?
-	obj_Pointer objectData4597
-	obj_End
 
-group1Map41ObjectData:
-	obj_Interaction $e1 $00 $28 $78
-	obj_Interaction $9e $00 $68 $58
-	obj_Interaction $9e $01 $68 $38
-	obj_End
 
-group1Map42ObjectData:
-	obj_Pointer group1Map42EnemyObjectData
-	obj_End
 
-group1Map43ObjectData:
-	obj_Pointer group1Map43EnemyObjectData
-	obj_End
 
-group1Map44ObjectData:
-	obj_Pointer group1Map44EnemyObjectData
-	obj_End
 
-group1Map45ObjectData:
-	obj_Interaction $43 $01 $68 $18
-	obj_End
 
-group1Map46ObjectData:
-	obj_Interaction $6b $02 $38 $50
-	obj_Interaction $40 $02 $28 $48
-	obj_Interaction $40 $09 $28 $58
-	obj_Interaction $37 $09 $48 $48
-	obj_Interaction $40 $0b $38 $38
-	obj_End
 
-group1Map47ObjectData:
-	obj_Interaction $3a $07 $48 $48
-	obj_Interaction $4f $01 $38 $68
-	obj_Interaction $ad $08 $38 $58
-	obj_End
 
-group1Map48ObjectData:
-	obj_Interaction $57 $00 $58 $38
-	obj_Interaction $e1 $02 $48 $58
-	obj_Interaction $3a $06 $58 $88
-	obj_Interaction $38 $00 $38 $78
-	obj_End
 
 group1Map49ObjectData:
 	obj_Interaction $3c $0e $48 $78
@@ -1666,143 +976,42 @@ group1Map4bObjectData:
 	obj_Pointer group1Map4bEnemyObjectData
 	obj_End
 
-group1Map51ObjectData:
-	obj_Interaction $e1 $00 $48 $48
-	obj_End
 
-group1Map53ObjectData:
-	obj_Pointer group1Map53EnemyObjectData
-	obj_End
 
-group1Map54ObjectData:
-	obj_Pointer group1Map54EnemyObjectData
-	obj_End
 
-group1Map55ObjectData:
-	obj_Interaction $b6 $0c $28 $18
-	obj_End
 
-group1Map57ObjectData:
-	obj_Interaction $3b $05 $38 $48
-	obj_End
 
-group1Map58ObjectData:
-	obj_Interaction $44 $04 $48 $48
-	obj_Interaction $4f $02 $48 $48
-	obj_Interaction $36 $0d $48 $38
-	obj_End
 
-group1Map5bObjectData:
-	obj_Interaction $82 $02 $50 $48
-	obj_Pointer group1Map5bEnemyObjectData
-	obj_End
 
-group1Map5cObjectData:
-	obj_Interaction $8a $01 $00 $00 $0a
-	obj_End
 
 group1Map5dObjectData:
 	obj_Pointer group1Map5dEnemyObjectData
 	obj_End
 
-group1Map60ObjectData:
-	obj_Pointer group1Map60EnemyObjectData
-	obj_End
 
-group1Map61ObjectData:
-	obj_SpecificEnemyA $00 $62 $01 $00 $00
-	obj_End
 
-group1Map62ObjectData:
-	obj_Pointer group1Map62EnemyObjectData
-	obj_End
 
-group1Map63ObjectData:
-	obj_Pointer group1Map63EnemyObjectData
-	obj_End
 
-group1Map64ObjectData:
-	obj_Pointer group1Map64EnemyObjectData
-	obj_End
 
-group1Map65ObjectData:
-	obj_Interaction $3b $04 $38 $28
-	obj_Interaction $4d $0a $38 $38
-	obj_Interaction $37 $12 $38 $58
-	obj_Interaction $dc $08 $51 $08
-	obj_Interaction $dc $08 $61 $02
-	obj_End
 
-group1Map66ObjectData:
-	obj_Interaction $3a $08 $68 $58
-	obj_End
 
-group1Map67ObjectData:
-	obj_Interaction $6b $15 $3c $50
-	obj_End
 
-group1Map68ObjectData:
-	obj_Interaction $3b $03 $68 $68
-	obj_Interaction $43 $02 $68 $28
-	obj_Interaction $4e $00 $48 $38
-	obj_Interaction $36 $0c $58 $58
-	obj_End
 
-group1Map6bObjectData:
-	obj_Pointer group1Map6bEnemyObjectData
-	obj_End
 
 group1Map6dObjectData:
 	obj_Interaction $82 $01 $40 $38
 	obj_Pointer group1Map6dEnemyObjectData
 	obj_End
 
-group1Map70ObjectData:
-	obj_Interaction $ce $06 $58 $38
-	obj_Pointer group1Map70EnemyObjectData
-	obj_End
 
-group1Map71ObjectData:
-	obj_Pointer group1Map71EnemyObjectData
-	obj_End
 
-group1Map72ObjectData:
-	obj_Interaction $40 $00 $58 $28 $00
-	obj_End
 
-group1Map73ObjectData:
-	obj_Interaction $40 $00 $18 $18 $01
-	obj_End
 
-group1Map74ObjectData:
-	obj_Interaction $45 $00 $58 $38
-	obj_End
 
-group1Map75ObjectData:
-	obj_Interaction $37 $0a $58 $60
-	obj_Interaction $31 $04 $f8 $58
-	obj_Interaction $31 $05 $58 $60
-	obj_Interaction $36 $0a $58 $40
-	obj_Interaction $ad $04 $48 $50
-	obj_Interaction $58 $01 $58 $48 $00
-	obj_Interaction $58 $01 $58 $28 $01
-	obj_End
 
-group1Map76ObjectData:
-	obj_Interaction $dc $10 $42 $50
-	obj_End
 
-group1Map77ObjectData:
-	obj_Interaction $45 $01 $48 $58
-	obj_End
 
-group1Map7bObjectData:
-	obj_Pointer group1Map7bEnemyObjectData
-	obj_End
 
-group1Map7cObjectData:
-	obj_Interaction $82 $02 $30 $78
-	obj_End
 
 group1Map7dObjectData:
 	obj_Pointer group1Map7dEnemyObjectData
@@ -1840,9 +1049,6 @@ group1Map86ObjectData:
 	obj_Interaction $dc $07 $28 $78
 	obj_End
 
-group1Map8cObjectData:
-	obj_Interaction $dc $0e $38 $48
-	obj_End
 
 group1Map90ObjectData:
 	obj_Interaction $d6 $00 $18 $38
@@ -1891,28 +1097,9 @@ group1Mapa8ObjectData:
 	obj_Interaction $9b $00
 	obj_End
 
-group1Mapa9ObjectData:
-	obj_Interaction $e6 $00 $38 $78
-	obj_End
 
-group1MapaaObjectData:
-	obj_Interaction $48 $00 $48 $18
-	obj_Interaction $48 $01 $58 $38
-	obj_Interaction $48 $02 $58 $28
-	obj_Interaction $48 $03 $58 $18
-	obj_Interaction $48 $04 $48 $38
-	obj_Interaction $48 $1f $58 $78
-	obj_Interaction $6b $08
-	obj_End
 
-group1MapabObjectData:
-	obj_Pointer group1MapabEnemyObjectData
-	obj_End
 
-group1MapacObjectData:
-	obj_Interaction $48 $11 $38 $48
-	obj_Interaction $80 $04 $38 $48
-	obj_End
 
 group1MapadObjectData:
 .ifdef REGION_JP
@@ -1936,10 +1123,6 @@ group1MapbdObjectData:
 	obj_Interaction $48 $16 $48 $58
 	obj_End
 
-group1MapcaObjectData:
-	obj_Interaction $b6 $0f $48 $38
-	obj_Pointer group1MapcaEnemyObjectData
-	obj_End
 
 group1MapcbObjectData:
 	obj_Interaction $48 $07 $38 $48
@@ -1957,22 +1140,12 @@ group1MapcdObjectData:
 	obj_Interaction $48 $17 $48 $38
 	obj_End
 
-group1Mapd0ObjectData:
-	obj_Interaction $b6 $0e $38 $18
-	obj_End
 
 group1Mapd7ObjectData:
 	obj_Interaction $c2 $01 $18 $58
 	obj_End
 
-group1Mapd9ObjectData:
-	obj_Interaction $e1 $00 $18 $88
-	obj_End
 
-group1MapdaObjectData:
-	obj_SpecificEnemyA $00 $62 $04 $00 $00
-	obj_Interaction $48 $08 $20 $20
-	obj_End
 
 group1MapdbObjectData:
 	obj_Pointer group1MapdbEnemyObjectData
@@ -2125,10 +1298,6 @@ group2MapefObjectData:
 	obj_Interaction $66 $00 $40 $50
 	obj_End
 
-group2Map9eObjectData:
-	obj_Interaction $dc $12
-	obj_Part $03 $00 $61
-	obj_End
 
 group2Map9fObjectData:
 	obj_Interaction $dc $0b $18 $18
@@ -2272,9 +1441,6 @@ group3MapffObjectData:
 	obj_Interaction $dc $16
 	obj_End
 
-group3Map5eObjectData:
-	obj_Interaction $4e $03 $38 $50
-	obj_End
 
 group3Map5fObjectData:
 	obj_Interaction $66 $0e $28 $50 $06
@@ -2329,12 +1495,6 @@ group3Map90ObjectData:
 	obj_Interaction $ba $00 $40 $50
 	obj_End
 
-group3Map9eObjectData:
-	obj_Interaction $4f $00
-	obj_Interaction $36 $0b $28 $58
-	obj_Interaction $ad $07 $38 $78
-	obj_Interaction $dc $08 $32 $80
-	obj_End
 
 group3Mapa0ObjectData:
 	obj_Interaction $ab $17 $28 $28
@@ -2483,30 +1643,10 @@ group4Map0dObjectData:
 	obj_Interaction $e2 $01
 	obj_End
 
-group4Mapd0ObjectData:
-	obj_Interaction $dc $0f $88 $78
-	obj_Pointer group4Mapd0EnemyObjectData
-	obj_End
 
-group4Mapd1ObjectData:
-	obj_Pointer group4Mapd1EnemyObjectData
-	obj_End
 
-group4Mapd2ObjectData:
-	obj_Part $59 $00 $56
-	obj_Part $59 $01 $47
-	obj_Part $59 $02 $58
-	obj_Part $59 $03 $67
-	obj_End
 
-group4Mapd3ObjectData:
-	obj_Pointer group4Mapd3EnemyObjectData
-	obj_End
 
-group4Mapd4ObjectData:
-	obj_SpecificEnemyA $00 $02 $00 $40 $78
-	obj_Pointer objectData_respawningBushBombs
-	obj_End
 
 group4Mape0ObjectData:
 	obj_Interaction $3a $02 $98 $38
@@ -2653,78 +1793,19 @@ group4Map11ObjectData:
 	obj_Interaction $7f $00 $28 $78
 	obj_End
 
-group4Map12ObjectData:
-	obj_Pointer group4Map12EnemyObjectData
-	obj_End
 
-group4Map13ObjectData:
-	obj_Interaction $1e $08 $07 $00
-	obj_Interaction $1e $0b $70 $00
-	obj_Interaction $20 $03 $58 $78
-	obj_BeforeEvent group4Map13BeforeEventObjectData
-	obj_End
 
-group4Map14ObjectData:
-	obj_End
 
-group4Map15ObjectData:
-	obj_Interaction $20 $00 $58 $a8
-	obj_Interaction $79 $05 $90 $30
-	obj_Part $09 $00 $1d
-	obj_End
 
-group4Map16ObjectData:
-	obj_Interaction $20 $00 $18 $78
-	obj_Interaction $20 $05 $00 $00
-	obj_Interaction $1e $06 $a7 $00
-	obj_Part $09 $00 $22
-	obj_Part $09 $01 $2c
-	obj_End
 
-group4Map17ObjectData:
-	obj_Pointer group4Map17EnemyObjectData
-	obj_End
 
-group4Map18ObjectData:
-	obj_Interaction $1e $08 $07 $00
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $20 $02 $58 $78
-	obj_Interaction $7e $00 $58 $78
-	obj_BeforeEvent group4Map18BeforeEventObjectData
-	obj_End
 
-group4Map19ObjectData:
-	obj_Pointer group4Map19EnemyObjectData
-	obj_End
 
-group4Map1aObjectData:
-	obj_Pointer group4Map1aEnemyObjectData
-	obj_End
 
-group4Map1bObjectData:
-	obj_Interaction $20 $04 $28 $b8
-	obj_Pointer group4Map1bEnemyObjectData
-	obj_End
 
-group4Map1cObjectData:
-	obj_Interaction $20 $00 $58 $98
-	obj_Part $09 $00 $55
-	obj_Pointer group4Map1cEnemyObjectData
-	obj_End
 
-group4Map1dObjectData:
-	obj_End
 
-group4Map1eObjectData:
-	obj_Interaction $1e $0a $a7 $00
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $12 $01 $58 $38
-	obj_Pointer group4Map1eEnemyObjectData
-	obj_End
 
-group4Map1fObjectData:
-	obj_Pointer group4Map1fEnemyObjectData
-	obj_End
 
 group4Map20ObjectData:
 	obj_Interaction $1e $04 $07 $00
@@ -2755,11 +1836,6 @@ group4Map23ObjectData:
 	obj_Pointer group4Map23EnemyObjectData
 	obj_End
 
-group4Map24ObjectData:
-	obj_Interaction $12 $00 $88 $78
-	obj_Interaction $e2 $01
-	obj_Interaction $7e $00
-	obj_End
 
 group4Map25ObjectData:
 	obj_Interaction $1e $08 $0a $00
@@ -2788,27 +1864,9 @@ group4Map2aObjectData:
 	obj_Pointer group4Map2aEnemyObjectData
 	obj_End
 
-group4Map2bObjectData:
-	obj_Interaction $20 $03 $58 $78
-	obj_Interaction $a4 $00 $00 $00
-	obj_Interaction $a4 $01 $00 $00
-	obj_Interaction $a4 $02 $00 $00
-	obj_BeforeEvent group4Map2bBeforeEventObjectData
-	obj_End
 
-group4Map2cObjectData:
-	obj_Pointer group4Map2cEnemyObjectData
-	obj_End
 
-group4Map2dObjectData:
-	obj_Pointer group4Map2dEnemyObjectData
-	obj_End
 
-group4Map2eObjectData:
-	obj_Interaction $21 $01 $48 $58
-	obj_Interaction $15 $00
-	obj_Pointer group4Map2eEnemyObjectData
-	obj_End
 
 group4Map2fObjectData:
 	obj_Interaction $19 $01 $78 $68
@@ -2825,30 +1883,9 @@ group4Map30ObjectData:
 	obj_Pointer group4Map30EnemyObjectData
 	obj_End
 
-group4Map31ObjectData:
-	obj_Pointer group4Map31EnemyObjectData
-	obj_End
 
-group4Map32ObjectData:
-	obj_Interaction $1e $07 $30 $00
-	obj_Interaction $1e $05 $5e $00
-	obj_Interaction $15 $00
-	obj_Interaction $21 $02
-	obj_Pointer group4Map32EnemyObjectData
-	obj_End
 
-group4Map33ObjectData:
-	obj_Pointer group4Map33EnemyObjectData
-	obj_End
 
-group4Map34ObjectData:
-	obj_Interaction $1e $0a $a7 $00
-	obj_Interaction $1e $09 $3e $00
-	obj_Interaction $1e $09 $7e $00
-	obj_Interaction $20 $02 $58 $78
-	obj_Interaction $7e $00 $58 $78
-	obj_BeforeEvent group4Map34BeforeEventObjectData
-	obj_End
 
 group4Map35ObjectData:
 	obj_Pointer group4Map35EnemyObjectData
@@ -2858,265 +1895,54 @@ group4Map36ObjectData:
 	obj_Pointer group4Map36EnemyObjectData
 	obj_End
 
-group4Map37ObjectData:
-	obj_Pointer group4Map37EnemyObjectData
-	obj_End
 
 group4Map38ObjectData:
 	obj_Interaction $7f $00 $28 $78
 	obj_End
 
-group4Map39ObjectData:
-	obj_Interaction $12 $01 $58 $78
-	obj_Pointer group4Map39EnemyObjectData
-	obj_End
 
-group4Map3aObjectData:
-	obj_Pointer group4Map3aEnemyObjectData
-	obj_End
 
-group4Map3bObjectData:
-	obj_Interaction $15 $00
-	obj_Interaction $21 $07 $79 $20
-	obj_Interaction $1b $25 $78 $b0
-	obj_Pointer group4Map3bEnemyObjectData
-	obj_End
 
-group4Map3cObjectData:
-	obj_Interaction $1e $05 $5e $00
-	obj_Part $09 $80 $5c
-	obj_Pointer group4Map3cEnemyObjectData
-	obj_End
 
-group4Map3dObjectData:
-	obj_Pointer group4Map3dEnemyObjectData
-	obj_End
 
-group4Map3eObjectData:
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $12 $02 $58 $88
-	obj_Interaction $22 $00 $58 $78
-	obj_Interaction $15 $00
-	obj_Pointer group4Map3eEnemyObjectData
-	obj_End
 
-group4Map3fObjectData:
-	obj_Pointer group4Map3fEnemyObjectData
-	obj_End
 
-group4Map40ObjectData:
-	obj_Pointer group4Map40EnemyObjectData
-	obj_End
 
-group4Map41ObjectData:
-	obj_Pointer group4Map41EnemyObjectData
-	obj_End
 
-group4Map42ObjectData:
-	obj_Interaction $15 $00
-	obj_Interaction $21 $04 $28 $78
-	obj_Interaction $21 $05 $58 $78
-	obj_Interaction $1a $00 $0e $78
-	obj_Pointer group4Map42EnemyObjectData
-	obj_End
 
-group4Map43ObjectData:
-	obj_Interaction $1e $04 $04 $00
-	obj_Interaction $19 $04 $38 $98
-	obj_Interaction $1a $00 $2e $28
-	obj_Interaction $21 $03 $38 $58
-	obj_Interaction $21 $06
-	obj_Pointer group4Map43EnemyObjectData
-	obj_End
 
-group4Map44ObjectData:
-	obj_Interaction $1e $0b $90 $00
-	obj_Pointer group4Map44EnemyObjectData
-	obj_End
 
-group4Map45ObjectData:
-	obj_Interaction $13 $01 $58 $b8
-	obj_Pointer group4Map45EnemyObjectData
-	obj_End
 
-group4Map46ObjectData:
-	obj_Interaction $12 $00 $88 $78
-	obj_Interaction $e2 $01
-	obj_Interaction $7e $00
-	obj_Pointer group4Map46EnemyObjectData
-	obj_End
 
-group4Map47ObjectData:
-	obj_Pointer group4Map47EnemyObjectData
-	obj_End
 
-group4Map48ObjectData:
-	obj_Interaction $12 $02 $58 $78
-	obj_Pointer group4Map48EnemyObjectData
-	obj_End
 
-group4Map49ObjectData:
-	obj_Interaction $7f $00 $28 $78
-	obj_End
 
-group4Map4aObjectData:
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $1e $09 $5e $00
-	obj_Interaction $20 $01 $58 $78
-	obj_BeforeEvent group4Map4aBeforeEventObjectData
-	obj_End
 
-group4Map4bObjectData:
-	obj_Interaction $13 $01 $68 $b8
-	obj_Interaction $12 $01 $58 $88
-	obj_Interaction $dc $08 $54 $80
-	obj_Pointer group4Map4bEnemyObjectData
-	obj_End
 
-group4Map4cObjectData:
-	obj_Interaction $23 $00 $43 $00
-	obj_Interaction $23 $00 $76 $01
-	obj_Part $03 $00 $95
-	obj_Part $05 $01 $38
-	obj_Part $33 $0a $88 $88 $03
-	obj_Pointer objectData_respawningBushScentSeeds
-	obj_Pointer group4Map4cEnemyObjectData
-	obj_End
 
-group4Map4dObjectData:
-	obj_Interaction $1e $0a $a7 $00
-	obj_Interaction $1e $0b $30 $00
-	obj_Interaction $7e $00 $58 $78
-	obj_Interaction $20 $00 $58 $78
-	obj_BeforeEvent group4Map4dBeforeEventObjectData
-	obj_End
 
-group4Map4eObjectData:
-	obj_Interaction $23 $01 $39 $02
-	obj_Interaction $23 $01 $42 $03
-	obj_Interaction $23 $01 $4c $04
-	obj_Part $03 $02 $31
-	obj_Part $03 $03 $3d
-	obj_Part $05 $02 $68
-	obj_Part $33 $0a $18 $88 $0c
-	obj_Pointer objectData_respawningBushScentSeeds
-	obj_Pointer group4Map4eEnemyObjectData
-	obj_End
 
-group4Map4fObjectData:
-	obj_Pointer group4Map4fEnemyObjectData
-	obj_End
 
-group4Map50ObjectData:
-	obj_End
 
-group4Map51ObjectData:
-	obj_Pointer group4Map51EnemyObjectData
-	obj_End
 
-group4Map52ObjectData:
-	obj_End
 
-group4Map53ObjectData:
-	obj_Interaction $24 $21
-	obj_Interaction $1e $04 $08 $02
-	obj_Part $05 $04 $6a
-	obj_Part $09 $80 $39
-	obj_Part $33 $1a $38 $c8 $01
-	obj_Part $33 $1a $38 $d8 $01
-	obj_Pointer group4Map53EnemyObjectData
-	obj_End
 
-group4Map54ObjectData:
-	obj_Interaction $1e $11 $20 $00
-	obj_Interaction $1e $0a $a3 $00
-	obj_Interaction $1e $0a $ac $00
-	obj_Pointer group4Map54EnemyObjectData
-	obj_End
 
-group4Map55ObjectData:
-	obj_Interaction $20 $02 $48 $c8
-	obj_Pointer objectData_makeAllTorchesLightable
-	obj_Pointer group4Map55EnemyObjectData
-	obj_End
 
-group4Map56ObjectData:
-	obj_Interaction $21 $0a
-	obj_Pointer group4Map56EnemyObjectData
-	obj_End
 
-group4Map57ObjectData:
-	obj_Interaction $1e $08 $08 $00
-	obj_Pointer group4Map57EnemyObjectData
-	obj_End
 
-group4Map58ObjectData:
-	obj_Interaction $12 $02 $58 $98
-	obj_Pointer group4Map58EnemyObjectData
-	obj_End
 
-group4Map59ObjectData:
-	obj_Interaction $24 $02 $01 $01
-	obj_Interaction $1e $06 $a3 $00
-	obj_Pointer objectData_makeAllTorchesLightable
-	obj_Pointer group4Map59EnemyObjectData
-	obj_End
 
-group4Map5aObjectData:
-	obj_Pointer group4Map5aEnemyObjectData
-	obj_End
 
-group4Map5bObjectData:
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $1e $0a $a7 $00
-	obj_Pointer group4Map5bEnemyObjectData
-	obj_End
 
-group4Map5cObjectData:
-	obj_Pointer group4Map5cEnemyObjectData
-	obj_End
 
-group4Map5dObjectData:
-	obj_Interaction $21 $0d
-	obj_Part $24 $10 $23
-	obj_Pointer group4Map5dEnemyObjectData
-	obj_End
 
-group4Map5eObjectData:
-	obj_Interaction $21 $0c
-	obj_Part $09 $00 $19
-	obj_End
 
-group4Map5fObjectData:
-	obj_Interaction $21 $0d
-	obj_Part $24 $20 $33
-	obj_Pointer group4Map5fEnemyObjectData
-	obj_End
 
-group4Map60ObjectData:
-	obj_End
 
-group4Map61ObjectData:
-	obj_Interaction $21 $0d
-	obj_Interaction $21 $0e $58 $b8
-	obj_Part $24 $40 $57
-	obj_Pointer group4Map61EnemyObjectData
-	obj_End
 
-group4Map62ObjectData:
-	obj_Interaction $1e $09 $5e $00
-	obj_Pointer group4Map62EnemyObjectData
-	obj_End
 
-group4Map63ObjectData:
-	obj_Interaction $21 $0d
-	obj_Part $24 $80 $77
-	obj_Pointer group4Map63EnemyObjectData
-	obj_End
 
-group4Map64ObjectData:
-	obj_Interaction $21 $09 $68 $b8
-	obj_End
 
 group4Map65ObjectData:
 	obj_Interaction $12 $02 $58 $88
@@ -3509,26 +2335,10 @@ group4MapadObjectData:
 	obj_Pointer group4MapadEnemyObjectData
 	obj_End
 
-group4MapaeObjectData:
-	obj_Pointer group4MapaeEnemyObjectData
-	obj_End
 
-group4MapafObjectData:
-	obj_Pointer group4MapafEnemyObjectData
-	obj_End
 
-group4Mapb0ObjectData:
-	obj_Part $03 $00 $57
-	obj_Pointer group4Mapb0EnemyObjectData
-	obj_End
 
-group4Mapb1ObjectData:
-	obj_Pointer group4Mapb1EnemyObjectData
-	obj_End
 
-group4Mapb2ObjectData:
-	obj_Pointer group4Mapb2EnemyObjectData
-	obj_End
 
 group4Mapb3ObjectData:
 	obj_Pointer group4Mapb3EnemyObjectData
@@ -3546,10 +2356,6 @@ group4Mapb5ObjectData:
 	obj_Pointer group4Mapb5EnemyObjectData
 	obj_End
 
-group4Mapb6ObjectData:
-	obj_Interaction $1e $08 $07 $00
-	obj_Pointer group4Mapb6EnemyObjectData
-	obj_End
 
 group4Mapb7ObjectData:
 	obj_Pointer group4Mapb7EnemyObjectData
@@ -3559,50 +2365,12 @@ group4Mapb8ObjectData:
 	obj_Interaction $7f $00 $28 $78
 	obj_End
 
-group4Mapb9ObjectData:
-	obj_Part $03 $00 $63
-	obj_Pointer group4Mapb9EnemyObjectData
-	obj_End
 
-group4MapbaObjectData:
-	obj_Interaction $20 $02 $58 $78
-	obj_Part $46 $00 $37
-	obj_Part $46 $01 $65
-	obj_Part $46 $02 $69
-	obj_Pointer group4MapbaEnemyObjectData
-	obj_End
 
-group4MapbbObjectData:
-	obj_Interaction $12 $00 $88 $78
-	obj_Interaction $e2 $01
-	obj_Interaction $7e $00
-	obj_Pointer group4MapbbEnemyObjectData
-	obj_End
 
-group4MapbcObjectData:
-	obj_Interaction $21 $17 $57 $0f
-	obj_Part $09 $80 $34
-	obj_Part $09 $81 $3a
-	obj_Part $09 $82 $74
-	obj_Part $09 $83 $7a
-	obj_Pointer group4MapbcEnemyObjectData
-	obj_End
 
-group4MapbdObjectData:
-	obj_Pointer group4MapbdEnemyObjectData
-	obj_End
 
-group4MapbeObjectData:
-	obj_Pointer group4MapbeEnemyObjectData
-	obj_End
 
-group4MapbfObjectData:
-	obj_Interaction $33 $ff $58 $78
-	obj_Interaction $20 $01 $58 $78
-	obj_Interaction $1e $08 $07 $00
-	obj_Interaction $1e $0b $50 $00
-	obj_BeforeEvent group4MapbfBeforeEventObjectData
-	obj_End
 
 group4Mapc0ObjectData:
 	obj_Interaction $90 $20 $48 $b8
@@ -3894,17 +2662,11 @@ group5Map2dObjectData:
 	obj_BeforeEvent group5Map2dBeforeEventObjectData
 	obj_End
 
-group5Map2eObjectData:
-	obj_Pointer group5Map2eEnemyObjectData
-	obj_End
 
 group5Map2fObjectData:
 	obj_Pointer group5Map2fEnemyObjectData
 	obj_End
 
-group5Map30ObjectData:
-	obj_Pointer group5Map30EnemyObjectData
-	obj_End
 
 group5Map31ObjectData:
 	obj_Interaction $12 $02 $58 $78
@@ -3923,76 +2685,17 @@ group5Map34ObjectData:
 	obj_Pointer group5Map34EnemyObjectData
 	obj_End
 
-group5Map35ObjectData:
-	obj_Pointer group5Map35EnemyObjectData
-	obj_End
 
-group5Map36ObjectData:
-	obj_Interaction $1e $0a $a7 $00
-	obj_Interaction $1e $09 $5e $00
-	obj_Interaction $20 $00 $58 $78
-	obj_Pointer group5Map36EnemyObjectData
-	obj_BeforeEvent group5Map36BeforeEventObjectData
-	obj_End
 
-group5Map37ObjectData:
-	obj_Interaction $7f $00 $28 $78
-	obj_Pointer group5Map37EnemyObjectData
-	obj_End
 
-group5Map38ObjectData:
-	obj_Interaction $20 $01
-	obj_Interaction $90 $0f
-	obj_Part $33 $1a $58 $28 $01
-	obj_Part $33 $1a $58 $38 $01
-	obj_Part $09 $80 $66
-	obj_Part $03 $00 $35
-	obj_Pointer group5Map38EnemyObjectData
-	obj_End
 
-group5Map39ObjectData:
-	obj_Interaction $7d $00 $68 $01
-	obj_Pointer group5Map39EnemyObjectData
-	obj_End
 
-group5Map3aObjectData:
-	obj_Interaction $90 $08
-	obj_Pointer group5Map3aEnemyObjectData
-	obj_End
 
-group5Map3bObjectData:
-	obj_Interaction $1e $09 $4e $00
-	obj_Pointer group5Map3bEnemyObjectData
-	obj_End
 
-group5Map3cObjectData:
-	obj_Interaction $12 $02 $58 $58
-	obj_Pointer group5Map3cEnemyObjectData
-	obj_End
 
-group5Map3dObjectData:
-	obj_Interaction $1e $04 $07 $02
-	obj_Interaction $20 $02
-	obj_Part $09 $80 $45
-	obj_Part $09 $81 $49
-	obj_Pointer group5Map3dEnemyObjectData
-	obj_End
 
-group5Map3eObjectData:
-	obj_Pointer group5Map3eEnemyObjectData
-	obj_End
 
-group5Map3fObjectData:
-	obj_Interaction $1e $09 $5e $00
-	obj_Interaction $12 $02 $58 $38
-	obj_Interaction $22 $00 $58 $78
-	obj_Interaction $15 $00
-	obj_Pointer group5Map3fEnemyObjectData
-	obj_End
 
-group5Map40ObjectData:
-	obj_Pointer group5Map40EnemyObjectData
-	obj_End
 
 group5Map41ObjectData:
 	obj_Pointer group5Map41EnemyObjectData
@@ -4007,11 +2710,6 @@ group5Map43ObjectData:
 	obj_Pointer group5Map43EnemyObjectData
 	obj_End
 
-group5Map44ObjectData:
-	obj_Interaction $12 $00 $88 $78
-	obj_Interaction $e2 $01
-	obj_Interaction $90 $09
-	obj_End
 
 group5Map45ObjectData:
 	obj_Interaction $12 $02 $58 $78
@@ -4264,58 +2962,23 @@ group5Map7aObjectData:
 	obj_Pointer group5Map7aEnemyObjectData
 	obj_End
 
-group5Map7bObjectData:
-	obj_Pointer group5Map7bEnemyObjectData
-	obj_End
 
-group5Map7cObjectData:
-	obj_Pointer group5Map7cEnemyObjectData
-	obj_End
 
-group5Map7dObjectData:
-	obj_Pointer group5Map7dEnemyObjectData
-	obj_End
 
 group5Map7eObjectData:
 	obj_Pointer group5Map7eEnemyObjectData
 	obj_End
 
-group5Map7fObjectData:
-	obj_Pointer group5Map7fEnemyObjectData
-	obj_End
 
-group5Map80ObjectData:
-	obj_Pointer group5Map80EnemyObjectData
-	obj_End
 
-group5Map81ObjectData:
-	obj_Pointer group5Map81EnemyObjectData
-	obj_End
 
-group5Map82ObjectData:
-	obj_Interaction $1e $0a $a7 $00
-	obj_Interaction $1e $0b $50 $00
-	obj_Interaction $20 $00 $58 $78
-	obj_Interaction $7e $00 $58 $78
-	obj_BeforeEvent group5Map82BeforeEventObjectData
-	obj_End
 
-group5Map83ObjectData:
-	obj_Pointer group5Map83EnemyObjectData
-	obj_End
 
 group5Map84ObjectData:
 	obj_Pointer group5Map84EnemyObjectData
 	obj_End
 
-group5Map85ObjectData:
-	obj_Interaction $82 $00 $20 $58
-	obj_Pointer group5Map85EnemyObjectData
-	obj_End
 
-group5Map86ObjectData:
-	obj_Pointer group5Map86EnemyObjectData
-	obj_End
 
 group5Map87ObjectData:
 	obj_Interaction $20 $02 $78 $c8
@@ -4331,9 +2994,6 @@ group5Map88ObjectData:
 	obj_Pointer group5Map88EnemyObjectData
 	obj_End
 
-group5Map89ObjectData:
-	obj_Pointer group5Map89EnemyObjectData
-	obj_End
 
 group5Map8aObjectData:
 	obj_Interaction $7b $00 $58 $70
@@ -4346,56 +3006,17 @@ group5Map8aObjectData:
 	obj_Pointer group5Map8aEnemyObjectData
 	obj_End
 
-group5Map8bObjectData:
-	obj_Interaction $1e $09 $8e $00
-	obj_Pointer group5Map8bEnemyObjectData
-	obj_End
 
 group5Map8cObjectData:
 	obj_Pointer group5Map8cEnemyObjectData
 	obj_End
 
-group5Map8dObjectData:
-	obj_Pointer group5Map8dEnemyObjectData
-	obj_End
 
-group5Map8eObjectData:
-	obj_Interaction $61 $30 $10 $18
-	obj_Interaction $d8 $03
-	obj_Pointer group5Map8eEnemyObjectData
-	obj_End
 
-group5Map8fObjectData:
-	obj_Interaction $82 $00 $50 $68
-	obj_Interaction $82 $00 $50 $88
-	obj_Interaction $82 $01 $90 $68
-	obj_Interaction $82 $00 $90 $88
-	obj_Pointer group5Map8fEnemyObjectData
-	obj_End
 
-group5Map90ObjectData:
-	obj_Interaction $19 $00 $38 $c8
-	obj_Interaction $1b $00 $68 $a0
-	obj_Interaction $21 $03 $68 $b8
-	obj_Interaction $21 $08 $00 $01
-	obj_Pointer group5Map90EnemyObjectData
-	obj_End
 
-group5Map91ObjectData:
-	obj_Interaction $1e $0a $a6 $00
-	obj_Pointer group5Map91EnemyObjectData
-	obj_End
 
-group5Map92ObjectData:
-	obj_Pointer group5Map92EnemyObjectData
-	obj_End
 
-group5Map93ObjectData:
-	obj_Interaction $61 $30 $10 $18
-	obj_Interaction $1e $09 $8e $00
-	obj_Interaction $d8 $04
-	obj_Pointer group5Map93EnemyObjectData
-	obj_End
 
 group5Map94ObjectData:
 	obj_Pointer group5Map94EnemyObjectData
@@ -4457,20 +3078,8 @@ group5Map9fObjectData:
 	obj_Pointer group5Map9fEnemyObjectData
 	obj_End
 
-group5Mapa0ObjectData:
-	obj_Part $03 $00 $97
-	obj_Pointer group5Mapa0EnemyObjectData
-	obj_End
 
-group5Mapa1ObjectData:
-	obj_Interaction $7d $00 $57 $02
-	obj_Pointer group5Mapa1EnemyObjectData
-	obj_End
 
-group5Mapa2ObjectData:
-	obj_Interaction $1e $0b $50 $00
-	obj_Pointer group5Mapa2EnemyObjectData
-	obj_End
 
 group5Mapa3ObjectData:
 	obj_Pointer group5Mapa3EnemyObjectData
@@ -4480,9 +3089,6 @@ group5Mapa4ObjectData:
 	obj_Pointer group5Mapa4EnemyObjectData
 	obj_End
 
-group5Mapa5ObjectData:
-	obj_Pointer group5Mapa5EnemyObjectData
-	obj_End
 
 group5Mapa6ObjectData:
 	obj_Interaction $25 $00 $18 $78
@@ -4509,12 +3115,6 @@ group5Mapa9ObjectData:
 	obj_Pointer objectData_makeAllTorchesLightable
 	obj_End
 
-group5MapaaObjectData:
-	obj_Interaction $12 $00 $88 $78
-	obj_Interaction $e2 $01
-	obj_Interaction $7e $00
-	obj_Pointer group5MapaaEnemyObjectData
-	obj_End
 
 group5Mapf1ObjectData:
 	obj_Interaction $ad $00 $42 $78
@@ -4565,38 +3165,10 @@ group5MapaeObjectData:
 	obj_Interaction $ab $02 $98 $d0
 	obj_End
 
-group5Mapc3ObjectData:
-	obj_Interaction $66 $06 $60 $28 $00
-	obj_Interaction $66 $06 $60 $48 $01
-	obj_Interaction $66 $05 $98 $c8 $02
-	obj_Interaction $66 $05 $28 $28 $03
-	obj_Interaction $66 $05 $78 $c8 $04
-	obj_Interaction $66 $04 $80 $98 $00
-	obj_End
 
-group5Mapc4ObjectData:
-	obj_Interaction $66 $05 $58 $d8 $00
-	obj_Interaction $66 $05 $18 $78 $01
-	obj_End
 
-group5Mapc6ObjectData:
-	obj_Interaction $66 $0d $58 $88 $03
-	obj_Interaction $66 $0e $98 $d8 $07
-	obj_End
 
-group5Mapc7ObjectData:
-	obj_Interaction $82 $00 $20 $78
-	obj_Interaction $82 $01 $40 $38
-	obj_Interaction $82 $00 $40 $b8
-	obj_Interaction $82 $00 $60 $78
-	obj_Interaction $82 $00 $80 $38
-	obj_Interaction $82 $00 $80 $b8
-	obj_End
 
-group5Mapc8ObjectData:
-	obj_Interaction $80 $08 $12 $78
-	obj_Interaction $52 $01 $28 $78
-	obj_End
 
 group5Mapb6ObjectData:
 	obj_Interaction $6b $0b $48 $28
@@ -4636,72 +3208,23 @@ group5MapbfObjectData:
 	obj_Interaction $61 $30 $10 $78
 	obj_End
 
-group5Mapc0ObjectData:
-	obj_Interaction $66 $0c $18 $d8 $00
-	obj_End
 
-group5Mapc1ObjectData:
-	obj_Interaction $dc $07 $28 $28
-	obj_End
 
-group5Mapc2ObjectData:
-	obj_Interaction $dc $0c
-	obj_Part $09 $00 $45
-	obj_Interaction $66 $0d $78 $48 $02
-	obj_End
 
-group5MapcaObjectData:
-	obj_Interaction $48 $06 $88 $78
-	obj_End
 
-group5MapccObjectData:
-	obj_Interaction $48 $09 $98 $88
-	obj_Interaction $1f $00 $12 $01
-	obj_End
 
-group5Mapc9ObjectData:
-	obj_Pointer group5Mapc9EnemyObjectData
-	obj_End
 
-group5MapcbObjectData:
-	obj_Pointer group5MapcbEnemyObjectData
-	obj_End
 
 group5MapceObjectData:
 	obj_Interaction $6d $00 $4c $78
 	obj_Interaction $40 $0d $58 $78 $0e
 	obj_End
 
-group5Mapd1ObjectData:
-	obj_Interaction $40 $0d $18 $88 $08
-	obj_Interaction $40 $0d $48 $48 $09
-	obj_Pointer group5Mapd1EnemyObjectData
-	obj_End
 
-group5Mapd2ObjectData:
-	obj_Interaction $40 $0d $58 $58 $0a
-	obj_Interaction $40 $0d $58 $98 $0b
-	obj_End
 
-group5Mapd3ObjectData:
-	obj_Interaction $40 $0d $18 $68 $0c
-	obj_Interaction $40 $0d $18 $88 $0d
-	obj_Pointer group5Mapd3EnemyObjectData
-	obj_End
 
-group5Mapd4ObjectData:
-	obj_Interaction $40 $0d $28 $28 $07
-	obj_Pointer group5Mapd4EnemyObjectData
-	obj_End
 
-group5Mapd5ObjectData:
-	obj_Interaction $40 $0d $38 $78 $0f
-	obj_Pointer group5Mapd5EnemyObjectData
-	obj_End
 
-group5Mapd6ObjectData:
-	obj_Pointer group5Mapd6EnemyObjectData
-	obj_End
 
 group5Mapd7ObjectData:
 	obj_Interaction $2d $00 $48 $78
@@ -4738,18 +3261,8 @@ group5MapdfObjectData:
 	obj_Pointer group5MapdfEnemyObjectData
 	obj_End
 
-group5Mapb0ObjectData:
-	obj_Pointer group5Mapb0EnemyObjectData
-	obj_End
 
-group5Mapb1ObjectData:
-	obj_Interaction $dc $07 $18 $58
-	obj_Pointer group5Mapb1EnemyObjectData
-	obj_End
 
-group5Mapb2ObjectData:
-	obj_Pointer group5Mapb2EnemyObjectData
-	obj_End
 
 group5Mapb3ObjectData:
 	obj_Pointer group5Mapb3EnemyObjectData
@@ -4768,13 +3281,6 @@ group5MapcfObjectData:
 	obj_Interaction $1c $00 $38 $38
 	obj_End
 
-group5Mapd0ObjectData:
-	obj_Interaction $3b $07 $48 $28
-	obj_Interaction $ab $0e $78 $38
-	obj_Interaction $3c $0b $18 $48
-	obj_Interaction $2a $00 $60 $c0
-	obj_Interaction $9a $09 $18 $c8
-	obj_End
 
 group5MapdaObjectData:
 	obj_Pointer group5MapdaEnemyObjectData
@@ -4825,30 +3331,10 @@ group5Mape8ObjectData:
 	obj_Part $09 $80 $45
 	obj_End
 
-group5Mape9ObjectData:
-	obj_Interaction $48 $1d $20 $c8
-	obj_Pointer group5Mape9EnemyObjectData
-	obj_End
 
-group5MapecObjectData:
-	obj_Interaction $52 $03 $58 $c0
-	obj_Interaction $52 $04 $78 $48
-	obj_Interaction $52 $05 $48 $28
-	obj_Interaction $52 $06 $18 $88
-	obj_End
 
-group5MapedObjectData:
-	obj_Interaction $dc $00 $48 $78
-	obj_Part $08 $00 $50
-	obj_End
 
-group5MapeeObjectData:
-	obj_Pointer group5MapeeEnemyObjectData
-	obj_End
 
-group5MapefObjectData:
-	obj_Interaction $b8 $01 $00 $78
-	obj_End
 
 group5Mapf6ObjectData:
 	obj_Interaction $b1 $00 $28 $78
@@ -4883,3 +3369,1610 @@ group5MapfbObjectData:
 	obj_Pointer group5MapfbEnemyObjectData
 	obj_End
 
+; ==================================================================================================
+; BALLADE: objets des salles de nos îles (générés par tools/make_rooms.py depuis
+; story/salles/objets.txt)
+; ==================================================================================================
+group0Map00ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map01ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3f $34 $30 ; le cerf-volant
+	obj_Interaction INTERAC_BALLADE_OBJECT $3e $54 $28 ; dans le buisson, sous son arbre (Link à sa droite)
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map02ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3e $34 $48 ; derrière le plateau du manège
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map03ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map04ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map05ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map06ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map07ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map08ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map09ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map0aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map0bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map0cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map10ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3e $54 $18 ; dans le buisson du bois (Link à sa gauche)
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map11ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $40 $08 $08 ; Marine : le jeu de l'oie
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map12ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map13ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $40 $08 $08 ; Marine : le pont-levis
+	obj_Interaction INTERAC_BALLADE_OBJECT $3e $34 $68 ; derrière le grand château, sur l'îlot
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map14ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map15ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $12 $38 $38
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map16ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map17ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map18ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map19ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $16 $38 $58
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map1aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map1bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map1cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map20ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map21ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map22ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map23ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3e $14 $38 ; dans les fleurs du jardin des toupies
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map24ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map25ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map26ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map27ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map28ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map29ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map2aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map2bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map2cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map30ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map31ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map32ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map33ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map34ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map35ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map36ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map37ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map38ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map39ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map3aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map3bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map3cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map40ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map41ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map42ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map43ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map44ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map45ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map46ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map47ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map48ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $1c $08 $08
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map50ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map51ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map52ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map53ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map54ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map55ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map56ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map57ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map58ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map5bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map5cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map60ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map61ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map62ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1b $38 $68
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map63ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map64ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1e $58 $58
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map65ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map66ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $30
+	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $70
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map67ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $23 $58 $78
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map68ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map6bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map6cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map70ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map71ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map72ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map73ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map74ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map75ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map76ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map77ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map78ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map79ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map7aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map7bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map7cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map89ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map8aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map8bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map8cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map99ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map9aObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map9bObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Map9cObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa0ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa1ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa2ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa3ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa4ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapa9ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapaaObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapabObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapacObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb0ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb1ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb2ObjectData:
+	obj_Part $05 $40 $54
+	obj_Interaction INTERAC_BALLADE_OBJECT $2e $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $18 ; un buisson : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $28 $88 ; un buisson : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb3ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb4ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb8ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapb9ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapbaObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc0ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc1ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc2ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc3ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc4ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc8ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $41 $48 $58
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapc9ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapcaObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $42 $48 $48
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd0ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd1ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $2c $58 $68
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd3ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd4ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd8ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0Mapd9ObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group0MapdaObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $00
+	obj_End
+group1Map00ObjectData:
+	obj_End
+group1Map01ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3f $34 $30
+	obj_End
+group1Map02ObjectData:
+	obj_End
+group1Map03ObjectData:
+	obj_End
+group1Map04ObjectData:
+	obj_End
+group1Map05ObjectData:
+	obj_End
+group1Map06ObjectData:
+	obj_End
+group1Map07ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $48 $28 ; l'Arbre-Passage (île 3)
+	obj_End
+group1Map08ObjectData:
+	obj_End
+group1Map09ObjectData:
+	obj_End
+group1Map0aObjectData:
+	obj_End
+group1Map0bObjectData:
+	obj_End
+group1Map0cObjectData:
+	obj_End
+group1Map10ObjectData:
+	obj_End
+group1Map11ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $0b $58 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $0c $58 $98
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $28 $38 ; l'Arbre-Passage (île 2)
+	obj_End
+group1Map12ObjectData:
+	obj_End
+group1Map13ObjectData:
+	obj_End
+group1Map14ObjectData:
+	obj_End
+group1Map15ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $12 $38 $38
+	obj_End
+group1Map16ObjectData:
+	obj_End
+group1Map17ObjectData:
+	obj_End
+group1Map18ObjectData:
+	obj_End
+group1Map19ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $15 $38 $58
+	obj_End
+group1Map1aObjectData:
+	obj_End
+group1Map1bObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $45 $48 $50
+	obj_End
+group1Map1cObjectData:
+	obj_End
+group1Map20ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3c $48 $48 ; Tic
+	obj_Interaction INTERAC_BALLADE_OBJECT $3d $48 $68 ; Tac
+	obj_End
+group1Map21ObjectData:
+	obj_End
+group1Map22ObjectData:
+	obj_End
+group1Map23ObjectData:
+	obj_End
+group1Map24ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $38 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map25ObjectData:
+	obj_End
+group1Map26ObjectData:
+	obj_End
+group1Map27ObjectData:
+	obj_End
+group1Map28ObjectData:
+	obj_End
+group1Map29ObjectData:
+	obj_End
+group1Map2aObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $14 $38 $28
+	obj_Interaction INTERAC_BALLADE_OBJECT $46 $38 $18 ; le foyer de sa forge (l'orange de Pinceau)
+	obj_Interaction INTERAC_BALLADE_OBJECT $17 $38 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $17 $48 $88
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la fin du chapitre 4 (l'essence de la Forge)
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $58 $28 ; l'Arbre-Passage (île 4)
+	obj_End
+group1Map2bObjectData:
+	obj_End
+group1Map2cObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $47 $38 $68
+	obj_End
+group1Map30ObjectData:
+	obj_End
+group1Map31ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $48 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map32ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map33ObjectData:
+	obj_End
+group1Map34ObjectData:
+	obj_End
+group1Map35ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $10 $28 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08
+	obj_End
+group1Map36ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map37ObjectData:
+	obj_End
+group1Map38ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map39ObjectData:
+	obj_End
+group1Map3aObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $18 $28 $48
+	obj_End
+group1Map3bObjectData:
+	obj_End
+group1Map3cObjectData:
+	obj_End
+group1Map40ObjectData:
+	obj_End
+group1Map41ObjectData:
+	obj_End
+group1Map42ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1f $48 $48
+	obj_End
+group1Map43ObjectData:
+	obj_End
+group1Map44ObjectData:
+	obj_End
+group1Map45ObjectData:
+	obj_End
+group1Map46ObjectData:
+	obj_End
+group1Map47ObjectData:
+	obj_End
+group1Map48ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $25 $48 $68
+	obj_End
+group1Map50ObjectData:
+	obj_End
+group1Map51ObjectData:
+	obj_End
+group1Map52ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $58 $78 ; l'Arbre-Passage (île 5)
+	obj_End
+group1Map53ObjectData:
+	obj_End
+group1Map54ObjectData:
+	obj_End
+group1Map55ObjectData:
+	obj_End
+group1Map56ObjectData:
+	obj_End
+group1Map57ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map58ObjectData:
+	obj_End
+group1Map5bObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $15 $58 $38 ; le téléphone qui appelle Zelda
+	obj_Interaction INTERAC_BALLADE_CREUSE $24 $58 $78 ; Zelda, invitée au téléphone (GLOBALFLAG_BALLADE_ZELDA)
+	obj_End
+group1Map5cObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $14 $28 $78 ; Marine
+	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
+	obj_End
+group1Map60ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $44 $38 $78
+	obj_End
+group1Map61ObjectData:
+	obj_End
+group1Map62ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1a $38 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la fin du chapitre 5 (les cloches chantent)
+	obj_End
+group1Map63ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1d $38 $48
+	obj_End
+group1Map64ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1e $58 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map65ObjectData:
+	obj_End
+group1Map66ObjectData:
+	; (sous les moulins, pas à côté : plus de dix sprites par ligne, le moulin de droite s'effaçait)
+	obj_Interaction INTERAC_BALLADE_OBJECT $24 $48 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $4d $48 $88
+	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $30
+	obj_Interaction INTERAC_BALLADE_OBJECT $5d $20 $70
+	obj_End
+group1Map67ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $22 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la fin du chapitre 6 (le vent revient)
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $28 $18 ; l'Arbre-Passage (île 6)
+	obj_End
+group1Map68ObjectData:
+	obj_End
+group1Map6bObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58 ; le Bateau-Rondin
+	obj_End
+group1Map6cObjectData:
+	obj_SpecificEnemyA $00 ENEMY_OCTOROK $00 $28 $28
+	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $38 $58
+	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $18 $48
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $38 $38 ; l'Arbre-Passage (île 9)
+	obj_End
+group1Map70ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map71ObjectData:
+	obj_End
+group1Map72ObjectData:
+	obj_End
+group1Map73ObjectData:
+	obj_End
+group1Map74ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $1c $28 $68
+	obj_Interaction INTERAC_BALLADE_CREUSE $03 $08 $08 ; la carte au trésor (plonger 10 s)
+	obj_End
+group1Map75ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Map76ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $21 $38 $78
+	obj_End
+group1Map77ObjectData:
+	obj_End
+group1Map78ObjectData:
+	obj_End
+group1Map79ObjectData:
+	obj_End
+group1Map7aObjectData:
+	obj_End
+group1Map7bObjectData:
+	obj_Interaction INTERAC_MARINE $02 $48 $48
+	obj_End
+group1Map7cObjectData:
+	obj_End
+group1Map89ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $58 $48 $48
+	obj_End
+group1Map8aObjectData:
+	obj_End
+group1Map8bObjectData:
+	obj_End
+group1Map8cObjectData:
+	obj_End
+group1Map99ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $48 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $02 $08 $08 ; parties de la v1.0/1.1 : Marine lit le vent
+	obj_End
+group1Map9aObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $06 $58 $78
+	obj_End
+group1Map9bObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $04 $58 $28
+	obj_Interaction INTERAC_BALLADE_NPC $05 $58 $78
+	obj_Interaction INTERAC_MARINE $05 $08 $08 ; la fin du chapitre 1 : le tour du village
+	obj_Interaction INTERAC_BALLADE_OBJECT $02 $08 $08 ; parties de la v1.0/1.1 : Marine lit le vent
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $18 $48 ; l'Arbre-Passage (île 1)
+	obj_End
+group1Map9cObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $02 $38 $38
+	obj_Interaction INTERAC_BALLADE_NPC $03 $48 $68
+	obj_Interaction INTERAC_MARINE $05 $08 $08 ; la fin du chapitre 1 : le tour du village
+	obj_End
+group1Mapa0ObjectData:
+	obj_End
+group1Mapa1ObjectData:
+	obj_End
+group1Mapa2ObjectData:
+	obj_End
+group1Mapa3ObjectData:
+	obj_End
+group1Mapa4ObjectData:
+	obj_End
+group1Mapa9ObjectData:
+	obj_End
+group1MapaaObjectData:
+	obj_Interaction INTERAC_MARINE $00 $08 $98
+	obj_Interaction INTERAC_BALLADE_CREUSE $12 $08 $08 ; l'épilogue (après la tour) : Marine humaine, le générique
+	obj_End
+group1MapabObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $01 $38 $58
+	obj_Interaction INTERAC_MARINE $05 $08 $08 ; la fin du chapitre 1 : le tour du village
+	obj_Interaction INTERAC_BALLADE_OBJECT $02 $08 $08 ; parties de la v1.0/1.1 : Marine lit le vent
+	obj_End
+group1MapacObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $08 $38 $78
+	obj_Interaction INTERAC_BALLADE_CREUSE $00 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $5f $48 $28 ; la bombe : le démineur
+	obj_Interaction INTERAC_BALLADE_OBJECT $60 $48 $48 ; le monstre : le Mamono
+	obj_Interaction INTERAC_BALLADE_OBJECT $61 $48 $68 ; le Lynel : le Labyrinthe
+	obj_End
+group1Mapb0ObjectData:
+	obj_End
+group1Mapb1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la fin du chapitre 7 (la neige fond)
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $28 $78 ; l'Arbre-Passage (île 7)
+	obj_End
+group1Mapb2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $2d $28 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Mapb3ObjectData:
+	obj_End
+group1Mapb4ObjectData:
+	obj_End
+group1Mapb8ObjectData:
+	obj_End
+group1Mapb9ObjectData:
+	obj_End
+group1MapbaObjectData:
+	obj_End
+group1Mapc0ObjectData:
+	obj_End
+group1Mapc1ObjectData:
+	obj_End
+group1Mapc2ObjectData:
+	obj_End
+group1Mapc3ObjectData:
+	obj_End
+group1Mapc4ObjectData:
+	obj_End
+group1Mapc8ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $41 $48 $58 ; la vasque du soleil
+	obj_End
+group1Mapc9ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $30 $48 $48
+	obj_End
+group1MapcaObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $42 $48 $48 ; la vasque de la lune
+	obj_End
+group1Mapd0ObjectData:
+	obj_End
+group1Mapd1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group1Mapd2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $26 $58 $68
+	obj_End
+group1Mapd3ObjectData:
+	obj_End
+group1Mapd4ObjectData:
+	obj_End
+group1Mapd8ObjectData:
+	obj_End
+group1Mapd9ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $00 $68 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $3a $28 $28 ; l'Arbre-Passage (île 8)
+	obj_End
+group1MapdaObjectData:
+	obj_End
+group2Map21ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $05 $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $06 $58 $78
+	obj_End
+group2Map9eObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $07 $28 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $37 $08 $08 ; après le chapitre 5 : elle fouille ses poches, les photos de Cocolint
+	obj_Interaction INTERAC_BALLADE_OBJECT $39 $08 $08 ; puis le quiz de Marine sur Cocolint
+	obj_End
+group3Map20ObjectData:
+	obj_Interaction $47 $15 $28 $50 ; un quart de cœur (300, une fois)
+	obj_Interaction $47 $04 $28 $68 ; 10 bombes (20)
+	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
+	obj_Interaction $46 $00 $58 $88
+	obj_End
+group3Map21ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $04 $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $3b $58 $18 ; Lila endormie, dans son lit
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la fin du chapitre 2 (au réveil)
+	obj_End
+group3Map22ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $0d $48 $38
+	obj_End
+group3Map23ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $11 $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $0e $48 $68
+	obj_Interaction INTERAC_BALLADE_OBJECT $0a $08 $08 ; la suite de la fin du chapitre 3
+	obj_End
+group3Map24ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $0f $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $56 $08 $08 ; le bassin : Link y saute, la plongée
+	obj_End
+group3Map25ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $19 $48 $38
+	obj_End
+group3Map26ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $20 $68 $88
+	obj_End
+group3Map27ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $27 $48 $38
+	obj_End
+group3Map28ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $28 $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $2a $38 $58
+	obj_Interaction INTERAC_BALLADE_OBJECT $2b $58 $58
+	obj_End
+group3Map29ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $29 $48 $58
+	obj_End
+group3Map2aObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $08 $68 ; au mur
+	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18
+	obj_Interaction INTERAC_BALLADE_OBJECT $5b $28 $88
+	obj_Interaction INTERAC_BALLADE_OBJECT $5c $58 $78
+	obj_End
+group3Map2bObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $28
+	obj_End
+group3Map2cObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
+	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $0c ; le score de Link
+	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $94 ; le score de Marine
+	obj_End
+group3Map5eObjectData:
+	obj_Interaction $47 $03 $28 $50 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
+	obj_Interaction $47 $09 $28 $68 ; la fée en bouteille (60)
+	obj_Interaction $47 $01 $28 $80 ; 3 cœurs (10)
+	obj_Interaction $46 $00 $58 $88
+	obj_End
+group3Map9eObjectData:
+	obj_Interaction INTERAC_BALLADE_NPC $00 $48 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $54 $08 $08 ; après le chapitre 5 : « en face à face... va dormir ! »
+	obj_Interaction INTERAC_MARINE $05 $08 $08 ; la fin du chapitre 1 : le tour du village
+	obj_Interaction INTERAC_BALLADE_OBJECT $07 $08 $08 ; parties de la v1.0/1.1 : le Carnet des Rêves
+	obj_End
+group3Map9fObjectData:
+	obj_Interaction INTERAC_BALLADE_DEBUG $00 $08 $08
+	obj_End
+group4Map12ObjectData:
+	obj_RandomEnemy $40 ENEMY_GHINI $00
+	obj_End
+group4Map13ObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction $1e $08 $07 $00
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $20 $03 $58 $78
+	obj_Interaction INTERAC_MARINE $04 $58 $78
+	obj_BeforeEvent group4Map13BeforeEventObjectData
+	obj_End
+group4Map14ObjectData:
+	obj_Interaction $1e $14 $07 $00
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map15ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_STALFOS $00 $38 $58
+	obj_SpecificEnemyA     ENEMY_STALFOS $00 $78 $98
+	obj_End
+group4Map16ObjectData:
+	obj_Part $08 $00 $00
+	obj_Interaction $1e $14 $07 $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+	obj_End
+group4Map17ObjectData:
+	obj_Part $08 $00 $00
+	obj_Interaction $24 $02 $03 $01
+	obj_Interaction $20 $00 $58 $78
+	obj_End
+group4Map18ObjectData:
+	obj_Interaction $1e $08 $07 $00
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $20 $02 $58 $78
+	obj_BeforeEvent group4Map18BeforeEventObjectData
+	obj_End
+group4Map19ObjectData:
+	obj_Part $09 $00 $22
+	obj_Interaction $20 $00 $58 $a8
+	obj_End
+group4Map1aObjectData:
+	obj_RandomEnemy $20 ENEMY_GHINI $00
+	obj_End
+group4Map1bObjectData:
+	obj_Interaction $1e $0b $50 $00
+	obj_SpecificEnemyA $00 ENEMY_STALFOS $00 $38 $78
+	obj_SpecificEnemyA     ENEMY_STALFOS $00 $78 $78
+	obj_End
+group4Map1cObjectData:
+	obj_End
+group4Map1dObjectData:
+	obj_Part $05 $01 $5a
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map1eObjectData:
+	obj_RandomEnemy $60 ENEMY_ZOL $00
+	obj_Interaction $12 $02 $58 $78
+	obj_End
+group4Map1fObjectData:
+	obj_Part $09 $00 $3a
+	obj_Interaction $20 $00 $88 $c8
+	obj_End
+group4Map24ObjectData:
+	; « Niveau 1 - Phare Éteint » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_0201)
+	obj_Interaction $12 $00 $88 $78
+	obj_End
+group4Map2bObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction $20 $03 $58 $78
+	obj_Interaction $a4 $00 $00 $00
+	obj_Interaction $a4 $01 $00 $00
+	obj_Interaction $a4 $02 $00 $00
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_BeforeEvent group4Map2bBeforeEventObjectData
+	obj_End
+group4Map2cObjectData:
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $20 $02 $58 $78
+	obj_Interaction $12 $02 $58 $78
+	obj_BeforeEvent group4Map80BeforeEventObjectData
+	obj_End
+group4Map2dObjectData:
+	obj_Part $05 $01 $23
+	obj_Interaction $24 $01 $00 $00
+	obj_Interaction $1e $07 $50 $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+	obj_End
+group4Map2eObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $58 $78
+	obj_End
+group4Map31ObjectData:
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $12 $02 $58 $78
+	obj_SpecificEnemyA $00 ENEMY_STALFOS $00 $38 $48
+	obj_SpecificEnemyA     ENEMY_STALFOS $00 $38 $a8
+	obj_SpecificEnemyA     ENEMY_STALFOS $00 $78 $78
+	obj_End
+group4Map32ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_STALFOS $00 $38 $78
+	obj_SpecificEnemyA     ENEMY_STALFOS $00 $78 $78
+	obj_End
+group4Map33ObjectData:
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
+	obj_End
+group4Map34ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $03 $58 $b8
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
+	obj_End
+group4Map37ObjectData:
+	obj_RandomEnemy $60 ENEMY_ZOL $00
+	obj_Interaction $12 $01 $58 $78
+	obj_End
+group4Map39ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_End
+group4Map3aObjectData:
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $01 $18 $58
+	obj_SpecificEnemyA     ENEMY_BLADE_TRAP $01 $98 $98
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+	obj_End
+group4Map3bObjectData:
+	obj_Interaction $19 $03 $58 $38
+	obj_Interaction $1a $00 $3e $98
+	obj_Interaction $1a $00 $3e $b8
+	obj_Interaction $1a $00 $5e $98
+	obj_Interaction $1a $00 $5e $b8
+	obj_Interaction $21 $03 $58 $a8
+	obj_Interaction $21 $12 $28 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group4Map3cObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group4Map3dObjectData:
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map3eObjectData:
+	obj_Part $09 $80 $57
+	obj_Interaction $1e $07 $50 $00
+	obj_End
+group4Map3fObjectData:
+	obj_End
+group4Map40ObjectData:
+	obj_Part $05 $10 $13
+	obj_Interaction INTERAC_BALLADE_OBJECT $4f $00 $00
+	obj_End
+group4Map41ObjectData:
+	obj_RandomEnemy $40 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
+	obj_End
+group4Map42ObjectData:
+	obj_Interaction $25 $00 $88 $68
+	obj_Interaction $21 $11 $58 $a8
+	obj_End
+group4Map43ObjectData:
+	obj_RandomEnemy $40 ENEMY_KEESE $00
+	obj_Interaction $12 $02 $88 $58
+	obj_Part $05 $08 $5a
+	obj_Interaction $24 $31 $00 $00
+	obj_Interaction $1e $04 $07 $03
+	obj_End
+group4Map44ObjectData:
+	obj_Part $05 $40 $57
+	obj_Interaction INTERAC_BALLADE_OBJECT $50 $08 $08
+	obj_Interaction $24 $61 $00 $00
+	obj_Interaction $1e $05 $5e $06
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $d8 ; un pot : toujours des bombes
+	obj_End
+group4Map45ObjectData:
+	obj_Part $05 $20 $17
+	obj_Interaction INTERAC_BALLADE_OBJECT $4f $01 $00
+	obj_Interaction INTERAC_BALLADE_OBJECT $4f $02 $00
+	obj_End
+group4Map46ObjectData:
+	obj_End
+group4Map47ObjectData:
+	obj_Interaction $1e $0b $50 $00
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $20 $00 $58 $78
+	obj_Interaction $12 $02 $38 $78
+	obj_BeforeEvent group4Map4dBeforeEventObjectData
+	obj_End
+group4Map48ObjectData:
+	obj_End
+group4Map49ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group4Map4aObjectData:
+	obj_Interaction INTERAC_BALLADE_RHYTHM $00 $58 $78
+	obj_End
+group4Map4bObjectData:
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map4cObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $d8 ; un pot : toujours des bombes
+	obj_End
+group4Map4dObjectData:
+	obj_Part $05 $80 $7b
+	obj_Interaction INTERAC_BALLADE_OBJECT $50 $08 $08
+	obj_Interaction $24 $71 $00 $00
+	obj_Interaction $21 $17 $65 $80
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $18 $18 ; un pot : toujours des bombes
+	obj_Interaction INTERAC_BALLADE_CREUSE $2b $98 $18 ; un pot : toujours des bombes
+	obj_End
+group4Map4eObjectData:
+	obj_RandomEnemy $40 ENEMY_WIZZROBE $01
+	obj_End
+group4Map4fObjectData:
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map50ObjectData:
+	obj_Interaction $1e $15 $50 $00
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_End
+group4Map51ObjectData:
+	obj_End
+group4Map52ObjectData:
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $1e $09 $5e $00
+	obj_RandomEnemy $20 ENEMY_SWORD_SHROUDED_STALFOS $00
+	obj_RandomEnemy $20 ENEMY_STALFOS $00
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map53ObjectData:
+	obj_End
+group4Map54ObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction $1e $0b $50 $00
+	obj_Interaction $20 $01 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $38 $78
+	obj_BeforeEvent group4Map34BeforeEventObjectData
+	obj_End
+group4Map55ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group4Map56ObjectData:
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group4Map57ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $2f $18 $78
+	obj_End
+group4Map58ObjectData:
+	obj_End
+group4Map59ObjectData:
+	obj_RandomEnemy $40 ENEMY_IRON_MASK $00
+	obj_End
+group4Map5aObjectData:
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $20 $00 $58 $78
+	obj_Interaction $12 $02 $38 $78
+	obj_BeforeEvent group4Mapb4BeforeEventObjectData
+	obj_End
+group4Map5bObjectData:
+	obj_Interaction $20 $02 $88 $78
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $d8 ; un pot : toujours des graines de feu
+	obj_End
+group4Map5cObjectData:
+	obj_End
+group4Map5dObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $2f $58 $78
+	obj_End
+group4Map5eObjectData:
+	obj_RandomEnemy $20 ENEMY_ARM_MIMIC $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+	obj_End
+group4Map5fObjectData:
+	obj_Interaction $20 $02 $58 $38
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $18 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $98 $18 ; un pot : toujours des graines de feu
+	obj_End
+group4Map60ObjectData:
+	obj_Part $05 $01 $37
+	obj_Interaction $24 $01 $00 $00
+	obj_Interaction $20 $03 $88 $78
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $18 ; un pot : toujours des graines de feu
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $d8 ; un pot : toujours des graines de feu
+	obj_End
+group4Map61ObjectData:
+	obj_End
+group4Map62ObjectData:
+	obj_End
+group4Map63ObjectData:
+	obj_End
+group4Map64ObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $20 $01 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $38 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $4e $08 $08 ; des bombes et des graines devant les cristaux
+	obj_BeforeEvent group5Map78BeforeEventObjectData
+	obj_End
+group4MapaeObjectData:
+	obj_Part $09 $80 $34
+	obj_Part $09 $81 $3a
+	obj_Interaction $21 $17 $77 $03
+	obj_End
+group4MapafObjectData:
+	obj_RandomEnemy $40 ENEMY_FIRE_KEESE $00
+	obj_End
+group4Mapb0ObjectData:
+	obj_Part $09 $80 $83
+	obj_Interaction $21 $17 $22 $01
+	obj_End
+group4Mapb1ObjectData:
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $1e $0b $50 $00
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $20 $00 $58 $78
+	obj_Interaction $12 $02 $58 $78
+	obj_BeforeEvent group4Map4aBeforeEventObjectData
+	obj_End
+group4Mapb2ObjectData:
+	obj_Interaction $25 $00 $58 $48
+	obj_Interaction $21 $11 $58 $b8
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group4Mapb6ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_BLADE_TRAP $03 $57 $28
+	obj_RandomEnemy $20 ENEMY_FIRE_KEESE $00
+	obj_End
+group4Mapb9ObjectData:
+	obj_RandomEnemy $60 ENEMY_STALFOS $00
+	obj_End
+group4MapbaObjectData:
+	obj_RandomEnemy $40 ENEMY_HARDHAT_BEETLE $00
+	obj_End
+group4MapbbObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_End
+group4MapbcObjectData:
+	obj_RandomEnemy $40 ENEMY_STALFOS $00
+	obj_End
+group4MapbdObjectData:
+	obj_RandomEnemy $60 ENEMY_TEKTITE $00
+	obj_Interaction $12 $01 $58 $78
+	obj_End
+group4MapbeObjectData:
+	obj_End
+group4MapbfObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction $33 $ff $58 $78
+	obj_Interaction $20 $01 $58 $78
+	obj_Interaction $1e $0b $50 $00
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $78 $38
+	obj_BeforeEvent group4MapbfBeforeEventObjectData
+	obj_End
+group4Mapd0ObjectData:
+	; « Le Terrier des Serpents » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_020b)
+	obj_Interaction $12 $00 $88 $78
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
+	obj_End
+group4Mapd1ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $0d $58 $78 ; le Gantelet des âmes, sur son socle
+	obj_End
+group4Mapd2ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $58
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $38 $98
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $78
+	obj_End
+group4Mapd3ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $78 $38
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $28 $78
+	obj_Part $09 $00 $3a
+	obj_Interaction $20 $00 $28 $c8
+	obj_End
+group4Mapd4ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_GHINI $00 $38 $48
+	obj_SpecificEnemyA     ENEMY_GHINI $00 $78 $a8
+	obj_End
+group4Mapd5ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_Part $08 $00 $00
+	obj_Interaction $1e $14 $5e $00
+	obj_RandomEnemy $20 ENEMY_KEESE $00
+	obj_End
+group4Mapd6ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $48 $58
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $48 $98
+	obj_End
+group4Mapd7ObjectData:
+	obj_Interaction INTERAC_MARINE $08 $08 $08 ; Marine félicite Link quand le boss est battu
+	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $38 $48
+	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $a8
+	obj_End
+group5Map2eObjectData:
+	obj_RandomEnemy $20 ENEMY_BARI $00
+	obj_End
+group5Map30ObjectData:
+	obj_RandomEnemy $20 ENEMY_BARI $00
+	obj_End
+group5Map35ObjectData:
+	obj_RandomEnemy $20 ENEMY_BARI $00
+	obj_End
+group5Map36ObjectData:
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $20 $01 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $48 $78
+	obj_BeforeEvent group5Map36BeforeEventObjectData
+	obj_End
+group5Map37ObjectData:
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $20 $00 $58 $78
+	obj_Interaction $12 $02 $58 $78
+	obj_BeforeEvent group5Map12BeforeEventObjectData
+	obj_End
+group5Map38ObjectData:
+	obj_Interaction $90 $0f
+	obj_End
+group5Map39ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $13 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $43 $28 $78 ; le grand coquillage
+	obj_Interaction INTERAC_BALLADE_OBJECT $43 $58 $38 ; les trois petits
+	obj_Interaction INTERAC_BALLADE_OBJECT $43 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $43 $58 $b8
+	obj_End
+group5Map3aObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $2a $2d $00
+	obj_End
+group5Map3bObjectData:
+	obj_RandomEnemy $40 ENEMY_TEKTITE $00
+	obj_End
+group5Map3cObjectData:
+	obj_RandomEnemy $40 ENEMY_BARI $00
+	obj_End
+group5Map3dObjectData:
+	obj_RandomEnemy $40 ENEMY_SAND_CRAB $00
+	obj_End
+group5Map3eObjectData:
+	obj_RandomEnemy $60 ENEMY_SAND_CRAB $00
+	obj_Interaction $12 $01 $58 $78
+	obj_End
+group5Map3fObjectData:
+	obj_RandomEnemy $40 ENEMY_BARI $00
+	obj_End
+group5Map40ObjectData:
+	obj_RandomEnemy $40 ENEMY_OCTOROK $00
+	obj_End
+group5Map44ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_End
+group5Map7bObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $08 $68 $78
+	obj_End
+group5Map7cObjectData:
+	obj_Part $09 $80 $53
+	obj_Interaction $21 $17 $3b $01
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Map7dObjectData:
+	obj_End
+group5Map7fObjectData:
+	obj_RandomEnemy $40 ENEMY_GHINI $00
+	obj_End
+group5Map80ObjectData:
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group5Map81ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $13 $18 $78
+	obj_End
+group5Map82ObjectData:
+	obj_End
+group5Map83ObjectData:
+	obj_Interaction $1e $0a $a7 $00
+	obj_Interaction $1e $0b $50 $00
+	obj_Interaction $1e $09 $5e $00
+	obj_Interaction $20 $00 $58 $78
+	obj_BeforeEvent group5Map82BeforeEventObjectData
+	obj_End
+group5Map85ObjectData:
+	obj_End
+group5Map86ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $14 $58 $b8
+	obj_End
+group5Map89ObjectData:
+	obj_RandomEnemy $40 ENEMY_GIBDO $00
+	obj_End
+group5Map8bObjectData:
+	obj_End
+group5Map8dObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $0f $38 $18
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $10 $78 $d8
+	obj_End
+group5Map8eObjectData:
+	obj_End
+group5Map8fObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $0d $58 $28
+	obj_End
+group5Map90ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $0e $58 $78
+	obj_End
+group5Map91ObjectData:
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $11 $38 $28
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $12 $78 $c8
+	obj_End
+group5Map92ObjectData:
+	obj_RandomEnemy $60 ENEMY_KEESE $00
+	obj_End
+group5Map93ObjectData:
+	obj_RandomEnemy $60 ENEMY_STALFOS $00
+	obj_Interaction $12 $02 $58 $78
+	obj_End
+group5Mapa0ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $63 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $18 $18 $68
+	obj_Interaction INTERAC_BALLADE_CREUSE $04 $88 $28 ; une boîte en carton
+	obj_End
+group5Mapa1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $28 $b8 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $19 $98 $98
+	obj_End
+group5Mapa2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $28 $b8 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1e $18 $58
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1f $98 $98
+	obj_End
+group5Mapa5ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $28 $38 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $21 $18 $98
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $22 $98 $58
+	obj_End
+group5MapaaObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Mapb0ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $03 $18 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Mapb1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Mapb2ObjectData:
+	obj_End
+group5Mapc0ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $09 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $62 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $18 $c8 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1a $58 $28
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1b $58 $b8
+	obj_End
+group5Mapc1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $31 $88 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Mapc2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $18 $78 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1c $58 $c8
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $1d $28 $48
+	obj_Interaction INTERAC_BALLADE_CREUSE $04 $88 $c8 ; une boîte en carton
+	obj_End
+group5Mapc3ObjectData:
+	obj_Part $05 $01 $2b
+	obj_Interaction $24 $01 $00 $00
+	obj_Interaction $1e $05 $5e $00
+	obj_RandomEnemy $30 ENEMY_KEESE $00
+	obj_End
+group5Mapc4ObjectData:
+	obj_Interaction INTERAC_MARINE $0a $28 $78
+	obj_Interaction $1e $0b $5e $00
+	obj_SpecificEnemyA $00 $64 $00 $58 $38
+	obj_Interaction INTERAC_BALLADE_OBJECT $32 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_End
+group5Mapc5ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $38 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $05 $08 $08 ; le regard des gardes
+	obj_SpecificEnemyA $00 ENEMY_AMBI_GUARD $20 $58 $78
+	obj_End
+group5Mapc6ObjectData:
+	obj_Part $09 $80 $57
+	obj_Interaction $1e $07 $50 $00
+	obj_End
+group5Mapc7ObjectData:
+	obj_BeforeEvent balladeTourGanonBeforeEventObjectData
+	obj_Interaction INTERAC_BALLADE_OBJECT $36 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $32 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $10 $08 $08 ; la fin : Zelda, en rêve (code/ages/balladeFin.s)
+	obj_End
+group5Mapc8ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_Interaction $1e $05 $5e $00
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $18 $98
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $58 $28
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $78 $98
+	obj_Interaction INTERAC_BALLADE_CREUSE $2c $78 $b8 ; un pot : toujours des graines de feu
+	obj_End
+group5Mapc9ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $2f $58 $d8
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_Pointer objectData_makeAllTorchesLightable
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $88 $a8
+	obj_End
+group5MapcaObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $64 $58 $c8 ; le coffre des objets confisqués
+	obj_Interaction INTERAC_BALLADE_CREUSE $29 $08 $08 ; le noir
+	obj_SpecificEnemyA $00 ENEMY_GIBDO $00 $38 $78
+	obj_SpecificEnemyA     ENEMY_GIBDO $00 $78 $78
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $18 $c8
+	obj_SpecificEnemyA     ENEMY_KEESE $00 $98 $28
+	obj_End
+group5MapcbObjectData:
+	obj_End
+group5MapccObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $65 $08 $08
+	obj_Interaction INTERAC_BALLADE_RHYTHM $00 $58 $78
+	obj_Interaction INTERAC_BALLADE_OBJECT $57 $70 $78 ; l'Insomnis à terre (Marine le frappe : INTERAC_MARINE $09)
+	obj_End
+group5Mapd0ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_End
+group5Mapd1ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $68 $d8
+	obj_End
+group5Mapd2ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $88 $28
+	obj_End
+group5Mapd3ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $55 $48 $28
+	obj_End
+group5Mapd4ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_End
+group5Mapd5ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_End
+group5Mapd6ObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $34 $08 $08
+	obj_Interaction INTERAC_BALLADE_OBJECT $35 $98 $88
+	obj_End
+group5Mape9ObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
+	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
+	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
+	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
+	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
+	obj_End
+group5MapeaObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $02 $08 $08
+	obj_SpecificEnemyA $00 ENEMY_KEESE $00 $18 $18
+	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $18 $38
+	obj_SpecificEnemyA     ENEMY_MASKED_MOBLIN $00 $18 $58
+	obj_SpecificEnemyA     ENEMY_SWORD_DARKNUT $00 $18 $a8
+	obj_SpecificEnemyA     ENEMY_LYNEL $00 $18 $c8
+	obj_End
+group5MapebObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $02
+	obj_Interaction INTERAC_BALLADE_CREUSE $1e $08 $08
+	obj_End
+group5MapecObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $02
+	obj_Interaction INTERAC_BALLADE_CREUSE $20 $08 $08
+	obj_End
+group5MapedObjectData:
+	obj_Interaction INTERAC_BALLADE_DREAM_FX $02
+	obj_Interaction INTERAC_BALLADE_CREUSE $22 $08 $08
+	obj_Interaction INTERAC_BALLADE_CREUSE $11 $48 $98
+	obj_End
+group5MapeeObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $01 $08 $08
+	obj_SpecificEnemyA $00 ENEMY_LYNEL $03 $38 $78
+	obj_SpecificEnemyA     ENEMY_LYNEL $04 $58 $78
+	obj_SpecificEnemyA     ENEMY_LYNEL $05 $58 $68
+	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
+	obj_End
+group5MapefObjectData:
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite
+	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; la foule, l'histoire, la question (code/ages/balladeFoule.s)
+	obj_Interaction INTERAC_BALLADE_CREUSE $31 $48 $68 ; Zelda
+	obj_Interaction INTERAC_BALLADE_CREUSE $30 $48 $78 ; Marine
+	obj_Interaction INTERAC_BALLADE_CREUSE $32 $48 $88 ; Tarkin
+	obj_Interaction INTERAC_BALLADE_CREUSE $33 $68 $78 ; le feu de camp
+	obj_Interaction INTERAC_BALLADE_OBJECT $49 $98 $d8 ; les remerciements, sur le panneau
+	obj_Interaction INTERAC_BALLADE_OBJECT $4b $98 $18 ; les musiques, dans un coquillage
+	obj_Interaction INTERAC_BALLADE_OBJECT $4a $98 $38 ; les bruitages, dans l'autre
+	obj_End

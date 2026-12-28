@@ -7,7 +7,7 @@
 ; - PALH_SPR:     Loads sprite palettes only
 ; - PALH:         If none of the above, could load both sprite & bg palettes (or not yet categorized)
 
-.define NUM_PALETTE_HEADERS $cb
+.define NUM_PALETTE_HEADERS $eb ; BALLADE: + film, Songe, titre
 
 paletteHeaderTable:
 	.repeat NUM_PALETTE_HEADERS index COUNT
@@ -102,6 +102,7 @@ m_PaletteHeaderStart $10, PALH_TILESET_LYNNA_CITY
 
 m_PaletteHeaderStart $11, PALH_TILESET_LYNNA_VILLAGE
 	m_PaletteHeaderBg  2, 6, paletteData4a60
+	m_PaletteHeaderBg  0, 1, paletteData48e0 ; BALLADE: après le Songe
 	m_PaletteHeaderEnd
 
 m_PaletteHeaderStart $12, PALH_TILESET_FAIRIES_FOREST
@@ -118,6 +119,7 @@ m_PaletteHeaderStart $14, PALH_TILESET_CRESCENT_ISLAND_PRESENT
 
 m_PaletteHeaderStart $15, PALH_TILESET_CRESCENT_ISLAND_PAST
 	m_PaletteHeaderBg  2, 6, paletteData4c40
+	m_PaletteHeaderBg  0, 1, paletteData48e0 ; BALLADE: après le Songe
 	m_PaletteHeaderEnd
 
 m_PaletteHeaderStart $16, PALH_TILESET_SYMMETRY_CITY_RUINED
@@ -270,6 +272,7 @@ m_PaletteHeaderStart $40, PALH_TILESET_MAKU_PATH_PRESENT
 
 m_PaletteHeaderStart $41, PALH_TILESET_SPIRITS_GRAVE
 	m_PaletteHeaderBg  2, 6, paletteData5060
+	m_PaletteHeaderBg  0, 1, paletteData48e0 ; BALLADE: après le Songe
 	m_PaletteHeaderEnd
 
 m_PaletteHeaderStart $42, PALH_TILESET_WING_DUNGEON
@@ -431,6 +434,7 @@ m_PaletteHeaderStart $6f, PALH_6f
 
 m_PaletteHeaderStart $70, PALH_TILESET_INDOORS_PRESENT
 	m_PaletteHeaderBg  2, 6, paletteData5600
+	m_PaletteHeaderBg  0, 1, paletteData48e0 ; BALLADE: après le Songe
 	m_PaletteHeaderEnd
 
 m_PaletteHeaderStart $71, PALH_TILESET_OLD_MAN_CAVE_PRESENT
@@ -810,4 +814,151 @@ m_PaletteHeaderStart $c9, PALH_c9
 
 m_PaletteHeaderStart $ca, PALH_ca
 	m_PaletteHeaderBg  0, 8, paletteData46f0
+	m_PaletteHeaderEnd
+
+; BALLADE: film d'ouverture
+m_PaletteHeaderStart $cb, PALH_FILM
+	m_PaletteHeaderBg  0, 3, paletteDataFilmBg
+	m_PaletteHeaderSpr 0, 6, paletteDataFilmSpr
+	m_PaletteHeaderEnd
+
+; BALLADE-SONGE-DEBUT (tools/make_songe.py)
+m_PaletteHeaderStart $cc, PALH_SONGE_VILLAGE
+	m_PaletteHeaderBg  2, 6, paletteDataSongeVillage
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $cd, PALH_SONGE_PLAGE
+	m_PaletteHeaderBg  2, 6, paletteDataSongePlage
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $ce, PALH_SONGE_AUBERGE
+	m_PaletteHeaderBg  2, 6, paletteDataSongeAuberge
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d0, PALH_SONGE_GRELOT
+	m_PaletteHeaderBg  2, 6, paletteDataSongeGrelot
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $e1, PALH_BRAISE
+	m_PaletteHeaderBg  2, 6, paletteDataBraise
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d1, PALH_SONGE_BRAISE
+	m_PaletteHeaderBg  2, 6, paletteDataSongeBraise
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d2, PALH_SONGE_ECHOS
+	m_PaletteHeaderBg  2, 6, paletteDataSongeEchos
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d3, PALH_SONGE_NID
+	m_PaletteHeaderBg  2, 6, paletteDataSongeNid
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d4, PALH_SPIRALE
+	m_PaletteHeaderBg  2, 6, paletteDataSpirale
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d6, PALH_GIVRE
+	m_PaletteHeaderBg  2, 6, paletteDataGivre
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d7, PALH_SONGE_GIVRE
+	m_PaletteHeaderBg  2, 6, paletteDataSongeGivre
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $d8, PALH_PALAIS
+	m_PaletteHeaderBg  2, 6, paletteDataPalais
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $da, PALH_SONGE_TOUR
+	m_PaletteHeaderBg  2, 6, paletteDataSongeTour
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $db, PALH_TOUR
+	m_PaletteHeaderBg  2, 6, paletteDataTour
+	m_PaletteHeaderEnd
+
+; BALLADE-SONGE-FIN
+
+; BALLADE: l'Ombre de Marine (le Swoop de la Spirale Céleste) : violet presque noir, palette 6 des sprites
+m_PaletteHeaderStart $d5, PALH_OMBRE
+	m_PaletteHeaderSpr 6, 1, paletteDataOmbre
+	m_PaletteHeaderEnd
+
+; BALLADE: Givrolin (le Ramrock d'Ages, au Palais Givré) : en glace, palette 6 des sprites
+m_PaletteHeaderStart $d9, PALH_GIVROLIN
+	m_PaletteHeaderSpr 6, 1, paletteDataGivrolin
+	m_PaletteHeaderEnd
+
+; BALLADE: les fantômes du 4F de la Tour Sans-Nuit (les Veilleurs, ghostVeil) : palette 6 des sprites
+m_PaletteHeaderStart $dd, PALH_FANTOME
+	m_PaletteHeaderSpr 6, 1, paletteDataFantome
+	m_PaletteHeaderEnd
+
+; BALLADE: les photos de Cocolint (code/ages/cutscenes/photos.s) : le sépia de l'album de LADX
+m_PaletteHeaderStart $dc, PALH_PHOTO
+	m_PaletteHeaderBg  2, 1, paletteDataPhoto
+	m_PaletteHeaderEnd
+
+; BALLADE: le Labyrinthe des Lynels (5:e9, décor $69, tools/make_pacman.py) : fond noir, murs bleus,
+; rubis, gemme, porte rose ; sprites : 6 les Lynels qui ont peur, 7 le Lynel rose
+; BALLADE: le Terrier des Serpents (code/ages/balladeTerrier.s) : palette 6 des sprites, la machine
+; possédée (gris acier, la lueur cyan du fantôme)
+; BALLADE: Zelda, en rêve (la fin du jeu, l'île de Marine) : blonde, palette 7 des sprites
+m_PaletteHeaderStart $e0, PALH_ZELDA
+	m_PaletteHeaderSpr 7, 1, paletteDataZelda
+	m_PaletteHeaderEnd
+
+; BALLADE: Dark Link : son gris sur la palette 7 des sprites (la 6 prend les couleurs d'une statue quand
+; Link la pousse : il devenait violet, transparent)
+m_PaletteHeaderStart $e7, PALH_DARK_LINK
+	m_PaletteHeaderSpr 7, 1, paletteData4998
+	m_PaletteHeaderEnd
+
+; BALLADE: la machine du Terrier, en grand (code/ages/balladeTerrier.s rex) : ses couleurs, ses yeux
+; éteints (arrêtée par une bombe), blanche (touchée)
+m_PaletteHeaderStart $e2, PALH_REX
+	m_PaletteHeaderBg 5, 1, paletteDataRexBody
+	m_PaletteHeaderBg 1, 1, paletteDataRexEyes
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e3, PALH_REX_STUN
+	m_PaletteHeaderBg 5, 1, paletteDataRexBody
+	m_PaletteHeaderBg 1, 1, paletteDataRexEyesOff
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e4, PALH_REX_HIT
+	m_PaletteHeaderBg 5, 1, paletteDataRexHit
+	m_PaletteHeaderBg 1, 1, paletteDataRexHit
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e8, PALH_BALLADE_VOLLEY ; l'écran du volley (3:2c, code/ages/loadTilesetData.s)
+	m_PaletteHeaderBg  2, 6, paletteDataVolley
+	m_PaletteHeaderBg  0, 1, paletteData48e0
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e9, PALH_BALLADE_BALL ; le ballon de volley
+	m_PaletteHeaderSpr 6, 1, paletteDataVolleyBall
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $ea, PALH_BALLADE_FOULE ; la salle secrète (5:ef, tools/make_foule.py)
+	m_PaletteHeaderBg  2, 6, paletteDataFoule
+	m_PaletteHeaderBg  0, 1, paletteData48e0
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e5, PALH_TARKIN
+	m_PaletteHeaderSpr 6, 1, paletteDataTarkin
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e6, PALH_PASS_TREE
+	m_PaletteHeaderSpr 7, 1, paletteDataPassTree
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $df, PALH_TERRIER
+	m_PaletteHeaderSpr 6, 1, paletteDataTerrier
+	m_PaletteHeaderEnd
+
+m_PaletteHeaderStart $de, PALH_LABYRINTHE
+	m_PaletteHeaderBg  2, 6, paletteDataLabyrinthe
+	m_PaletteHeaderSpr 6, 2, paletteDataLabyrintheSpr
+	m_PaletteHeaderEnd
+
+; BALLADE: l'écran titre de Gulls of Life (tools/make_title.py) ; sprites : ceux d'Ages (PRESS START)
+m_PaletteHeaderStart $cf, PALH_TITLE
+	m_PaletteHeaderBg  0, 6, paletteDataTitle
+	m_PaletteHeaderSpr 0, 3, paletteDataTitleSpr
 	m_PaletteHeaderEnd

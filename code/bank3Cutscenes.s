@@ -528,6 +528,8 @@ intro_titlescreen:
 	ld hl,bank3f.titlescreenMakuSeedSprite
 	ld e,:bank3f.titlescreenMakuSeedSprite
 	call addSpritesFromBankToOam
+	; BALLADE: Marine en mouette, qui vit sa vie sur le logo
+	callab balladeTitle.titleGull_update
 
 	ld a,(wTmpcbb3)
 	and $20
@@ -567,9 +569,17 @@ intro_titlescreen_state0:
 	call stopTextThread
 
 	call disableLcd
+.ifdef ROM_AGES
+	; BALLADE: l'écran titre de Gulls of Life
+	ld a,GFXH_TITLE
+	call loadGfxHeader
+	callab balladeTitle.titleGull_init
+	ld a,PALH_TITLE
+.else
 	ld a,GFXH_TITLESCREEN
 	call loadGfxHeader
 	ld a,PALH_03
+.endif
 	call loadPaletteHeader
 
 	; cbb3-cbb4 used as a 2-byte counter until automatically exiting
@@ -677,11 +687,29 @@ titlescreenPressStartSprites:
 runIntroCinematic:
 	ld a,(wIntro.cinematicState)
 	rst_jumpTable
+.ifdef ROM_AGES
+	.dw introCinematic_filmCaller ; BALLADE: film d'ouverture (à la place de la chevauchée)
+.else
 	.dw introCinematic_ridingHorse
+.endif
 	.dw introCinematic_inTemple
+.ifdef ROM_AGES
+	.dw introCinematic_gotoTitle ; BALLADE: plus de montée de l'arbre : l'écran titre tout de suite
+.else
 	.dw introCinematic_preTitlescreen
+.endif
 
 .ifdef ROM_AGES
+
+;;
+; BALLADE: après le film d'ouverture, directement l'écran titre de Gulls of Life
+introCinematic_gotoTitle:
+	jp intro_gotoTitlescreen
+
+;;
+; BALLADE: le film d'ouverture est dans une autre banque (code/ages/cutscenes/film.s)
+introCinematic_filmCaller:
+	jpab balladeFilm.introCinematic_film
 
 ;;
 ; Covers intro sections after the capcom screen and before the temple scene.

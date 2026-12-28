@@ -25,6 +25,11 @@ parentItemCode_harp:
 	ld a,$ff ~ DISABLE_LINK ~ DISABLE_ALL_BUT_INTERACTIONS
 	ld (wDisabledObjects),a
 
+.ifdef ROM_AGES
+	; BALLADE: la Lanterne des Songes (la harpe) ne joue pas d'air : elle s'allume tout de suite
+	call @getSelectedSongAddr
+	jp nz,@harp
+.endif
 	call parentItemLoadAnimationAndIncState
 
 	; Determine what sound to play
@@ -117,10 +122,87 @@ parentItemCode_harp:
 .ifdef ROM_SEASONS
 	jr @clearSelf
 .else
+	; BALLADE: dans un donjon, la Lanterne pose une petite flamme devant Link (une graine de feu,
+	; comme la sacoche d'Ages, sans en consommer) : elle allume les torches et brûle la citrouille
+	; de Jack. Une seule flamme à la fois.
+	ld a,(wTilesetFlags)
+	and TILESETFLAG_DUNGEON
+	jr z,++
+	ld e,Item.relatedObj2+1
+	ld a,>w1Link
+	ld (de),a
+	ldbc ITEM_EMBER_SEED,$00
+	ld e,$01
+	call itemCreateChildWithID
+	jr @clearSelf
+++
 	; Only allow harp playing on overworld, non-maku tree screens
 	ld a,(wTilesetFlags)
 	and (TILESETFLAG_UNDERWATER|TILESETFLAG_SIDESCROLL|TILESETFLAG_LARGE_INDOORS|TILESETFLAG_DUNGEON|TILESETFLAG_INDOORS|TILESETFLAG_MAKU)
-	jr nz,@clearSelf
+	; BALLADE: dedans, « La Lanterne ne brille pas, ici. » (TX_5110)
+	jp nz,@tuneEchoesInVain
+	; BALLADE: ni dans les salles à part des groupes 4 et 5 (les jeux du forain, les Songes des
+	; Héros : code/ages/balladeSonges.s)
+	ld a,(wActiveGroup)
+	cp $04
+	jp nc,@tuneEchoesInVain
+
+	; BALLADE: ni au fond de la mer ouverte du Songe (briques $1a, $1b des décors $7d, $7e : la Brume,
+	; la Lagune ; ailleurs c'est du sol) : dans le Réel, c'est l'eau profonde (comme le réveil du
+	; noctambule, balladeDreamFx.s)
+	ld a,(wTilesetIndex)
+	and $7f
+	cp $7d
+	jr c,++
+	cp $7f
+	jr nc,++
+	ld a,(wActiveTilePos)
+	ld l,a
+	ld h,>wRoomLayout
+	ld a,(hl)
+	and $fe
+	cp $1a
+	jp z,@tuneEchoesInVain
+++
+
+	; BALLADE: la Lanterne des Songes. Dehors, n'importe quel air fait passer du Réel (groupe 1) au
+	; Songe (groupe 0) et retour : un fondu, puis l'arrivée du voyage dans le temps d'Ages (le
+	; rayon de lumière ; si la case d'arrivée est bloquée, Link est renvoyé d'où il vient). Sans la
+	; cinématique de départ d'Ages, qui laissait une trace dans le décor.
+	; Comme elle, on garde la salle de départ de côté (pour y renvoyer Link si besoin)
+	; (elles changent d : sans ça, clearParentItem effacerait un autre objet, Link par exemple)
+	push de
+	callab tilesets.func_04_6f07
+	callab tilesets.func_04_6e9b
+	pop de
+	; Le temps du noctambule repart de zéro
+	ld hl,wBalladeNoctambule
+	xor a
+	ldi (hl),a
+	ld (hl),a
+	; Pas de « renvoyé par une force étrange » en cours : sinon la salle d'arrivée reprendrait la
+	; disposition de la salle de départ (func_131f, wcddf), le Réel dans le Songe
+	ld (wcddf),a
+	ld hl,wWarpDestGroup
+	ld a,(wActiveGroup)
+	xor $01
+	or $80
+	ldi (hl),a
+	ld a,(wActiveRoom)
+	ldi (hl),a
+	ld a,TRANSITION_DEST_TIMEWARP
+	ldi (hl),a
+	ld a,(wActiveTilePos)
+	ldi (hl),a
+	ld (hl),$03 ; wWarpTransition2 : fondu
+	ld a,$01 ; couleur de l'animation d'arrivée
+	ld (wcc50),a
+	ld a,$10 ; garde les drapeaux de la salle tels quels (voir warpTransition6@substate7)
+	ld (wLinkStateParameter),a
+	; Le bruit d'une flamme qu'on allume
+	ld a,SND_LIGHTTORCH
+	call playSound
+	jp @clearSelf
 
 	ld a,(hl)
 	rst_jumpTable
@@ -132,14 +214,14 @@ parentItemCode_harp:
 @tuneOfEchoes:
 	call getThisRoomFlags
 	bit ROOMFLAG_BIT_PORTALSPOT_DISCOVERED,(hl)
-	jr nz,@clearSelf
-	jr @tuneEchoesInVain
+	jp nz,@clearSelf
+	jp @tuneEchoesInVain
 
 @tuneOfCurrents:
 	; Test TILESETFLAG_BIT_PAST
 	ld a,(wTilesetFlags)
 	rlca
-	jr nc,@tuneEchoesInVain
+	jp nc,@tuneEchoesInVain
 
 @tuneOfAges:
 	call restartSound
@@ -184,3 +266,15 @@ parentItemCode_harp:
 	ret z
 	ld l,<wSelectedHarpSong
 	ret
+
+;;
+; BALLADE: ITEM_12, l'Ocarina de Zelda : la liste des musiques (code/ages/balladeObjects.s)
+parentItemCode_ocarina:
+	callab balladeObjects.playOcarina
+	jp clearParentItem
+
+;;
+; BALLADE: ITEM_14, le Sablier : on le retourne, le temps s'arrête (code/ages/balladeObjects.s)
+parentItemCode_sablier:
+	callab balladeObjects.useSablier
+	jp clearParentItem
