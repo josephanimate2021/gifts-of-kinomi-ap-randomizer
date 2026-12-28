@@ -3675,6 +3675,23 @@ linkUpdateVelocity:
 	ld a,(wGameKeysJustPressed)
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
 	jr nz,@directionButtonPressed
+.ifdef ROM_AGES
+	; BALLADE: aux Écailles de Sirène, garder la direction appuyée suffit pour nager (repris d'Oracle
+	; combiné, OPT_HOLD_SWIM ; Denis : « pour ne plus avoir à tapoter »). Le compteur s'arrête à 0 au
+	; lieu de repartir à 4 : sinon Link freine cinq images au relâché, et tapoter ne marche plus.
+	ld a,(wGameKeysPressed)
+	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
+	jr z,+
+	ld l,SpecialObject.var3e
+	ld a,(hl)
+	dec a
+	cp $04
+	jr c,@keepSwimming
+	xor a
+@keepSwimming:
+	ld (hl),a
+	jr ++
+.endif
 +
 	ld l,SpecialObject.var3e
 	dec (hl)
