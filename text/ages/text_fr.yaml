@@ -27717,9 +27717,9 @@ groups:
       apporté de la
       musique, et des
       picross!\stop
-      On fait quoi?
-        \opt()Musique
-        \opt()Picross \opt()Non
+      On fait quoi?\stop
+      \opt()Musique \opt()Picross
+      \opt()Leçon   \opt()Non
   - name: TX_5c4d
     index: 0x4d
     text: |-
@@ -27809,17 +27809,19 @@ groups:
       \col(1)Marine\col(0): Et
       c'est ça, le
       héros?
+  # La leçon de picross (code/ages/balladePicross.s ; tools/make_lecon.py STEPS), étape par étape : 5c59,
+  # 5c8d à 5c92 ; les erreurs : 5c93 à 5c95 (Denis : « en gros c'est un picross commenté »)
   - name: TX_5c59
     index: 0x59
     text: |-
-      Les chiffres
-      disent combien
-      de cases noircir
+      Un picross, c'est
+      un dessin caché.\stop
+      Chaque chiffre:
+      des cases noires
       à la suite.\stop
-      A: noircir.
-      B: une croix.
-      Start: pause, je
-      garde ta grille.
+      Il y a toujours
+      un trou entre
+      deux chiffres.
   - name: TX_5c5a
     index: 0x5a
     text: |-
@@ -27848,9 +27850,9 @@ groups:
       faire? J'ai de
       la musique,
       aussi.\stop
-      On fait quoi?
-        \opt()Musique
-        \opt()Picross \opt()Non
+      On fait quoi?\stop
+      \opt()Musique \opt()Picross
+      \opt()Leçon   \opt()Non
   # La salle secrète (5:ef), la veillée sur la plage (code/ages/balladeFoule.s) : l'acclamation, la
   # question de Marine, Zelda, Tarkin, la foule dans l'ordre de tools/make_foule.py CELLS (5c60-5c70) ; le
   # dernier mot (5c72-73) ; l'histoire de Soaresden (5c75-5c82) ; « Non » (5c83-5c8a) ; « Oui » (5c8b-5c8c)
@@ -28302,3 +28304,94 @@ groups:
     text: |-
       \pos(2)\col(1)Tout le monde\col(0):
       Oooooh! \heart
+  - name: TX_5c8d
+    index: 0x8d
+    text: |-
+      En bas: 3 et 3.
+      Trois noires, un
+      trou, et encore
+      trois noires.\stop
+      Ça fait 7: toute
+      la largeur!\stop
+      Alors noircis
+      les cases jaunes
+      avec A.
+  - name: TX_5c8e
+    index: 0x8e
+    text: |-
+      Les colonnes des
+      bords: 1 seule
+      noire. Elles
+      l'ont déjà!\stop
+      Le reste est donc
+      vide: mets-y une
+      croix, avec B.\stop
+      Laisse B appuyé,
+      et avance: ça va
+      plus vite.
+  - name: TX_5c8f
+    index: 0x8f
+    text: |-
+      Les suivantes: 2
+      à la suite. Une
+      est déjà en bas.\stop
+      L'autre est donc
+      juste au-dessus!
+  - name: TX_5c90
+    index: 0x90
+    text: |-
+      La 2e rangée en
+      veut 3. À gauche
+      et à droite,
+      c'est complet...\stop
+      Il reste 3 cases
+      au milieu. Pile
+      le compte!
+  - name: TX_5c91
+    index: 0x91
+    text: |-
+      Plus qu'une! Le
+      milieu en veut 2
+      à la suite.\stop
+      Où est l'autre?
+      Je te laisse
+      trouver.
+  - name: TX_5c92
+    index: 0x92
+    text: |-
+      La Triforce!\stop
+      Tu vois? Jamais
+      de hasard: que
+      du cerveau.\stop
+      Et pour les
+      grandes, une
+      astuce.\stop
+      Un 8 dans une
+      rangée de 10...
+      Pousse-le à
+      gauche, puis à
+      droite.\stop
+      Les 6 du milieu
+      restent noires:
+      c'est sûr!\stop
+      Allez, à toi! Et
+      si tu oublies,
+      redemande-moi.
+  - name: TX_5c93
+    index: 0x93
+    text: |-
+      Hé, pas là! A,
+      sur les cases
+      jaunes.
+  - name: TX_5c94
+    index: 0x94
+    text: |-
+      Mais non! B, sur
+      les cases jaunes.
+  - name: TX_5c95
+    index: 0x95
+    text: |-
+      Non! La 3e rangée
+      a déjà ses deux
+      noires. Regarde
+      plus haut!

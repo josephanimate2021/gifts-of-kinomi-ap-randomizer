@@ -357,6 +357,10 @@ darkEyesGfx:
 	 m_section_superfree Ballade_PicrossEn ALIGN $10
 		.include "code/ages/balladePicrossEn.s"
 	.ends
+	 ; (la leçon de picross : tools/make_lecon.py)
+	 m_section_superfree Ballade_LeconGfx ALIGN $10
+		.include "code/ages/balladeLeconGfx.s"
+	.ends
 
 	 ; BALLADE: la progression vers le 100 % (le menu, 3e page, B)
 	 m_section_superfree Ballade_Tracker namespace balladeTracker

@@ -868,10 +868,11 @@ shell:
 ; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
 ; téléphone) : immobile, solide ; A : « On fait quoi ? » (Denis : « c'est Zelda qui doit nous dire si on
 ; veut écouter de la musique » ; « Zelda c'est une cérébrale, il faudrait un picross pour elle »).
-; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran ; au
-; retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il
+; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran, et
+; la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut (Denis : « si on se
+; souvient plus, on peut refaire le tuto avec elle ») ; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il
 ; reste une salle cachée, non ? »). Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
-; var38 : l'écran choisi (0 ou 1) ; var39 : les picross finis en y entrant
+; var38 : l'écran choisi (0 à 2, dans l'ordre des choix) ; var39 : les picross finis en y entrant
 zeldaVisit:
 	ld e,Interaction.state
 	ld a,(de)
@@ -935,24 +936,37 @@ zeldaVisit:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
-	; la musique (0), les picross (1 ; la règle, tant qu'on n'en a fini aucun), ou rien
+	; la musique (0), les picross (1), la leçon (2), ou rien
 	ld a,(wSelectedTextOption)
-	cp $02
+	cp $03
 	jr nc,@chat
-	ld e,Interaction.var38
-	ld (de),a
 	ld b,a
-	inc e
-	ld a,(wBalladePicross)
-	ld (de),a
-	call interactionIncState
+	dec a
+	jr nz,+
+	; pas encore de grille finie, et jamais de leçon : la leçon d'abord
 	ld a,(wBalladePicross)
 	or a
-	ret nz
-	or b
-	ret z
-	ld bc,TX_5c59
-	jp showText
+	jr nz,+
+	push bc
+	ld a,GLOBALFLAG_BALLADE_LECON
+	call checkGlobalFlag
+	pop bc
+	jr nz,+
+	inc b
++
+	ld h,d
+	ld l,Interaction.var38
+	ld (hl),b
+	inc l
+	ld a,(wBalladePicross)
+	ld (hl),a
+	ld a,b
+	cp $02
+	jr nz,+
+	ld a,GLOBALFLAG_BALLADE_LECON
+	call setGlobalFlag
++
+	jp interactionIncState
 
 @open:
 	ld a,(wTextIsActive)
