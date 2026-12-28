@@ -9,7 +9,7 @@
 ; pâlissent. Start ou Select : retour sur l'île, la grille est gardée (tant que la console est allumée).
 ; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : la suivante.
 ;
-; La grille : w2BalladePicross. Les grilles, les images : tools/make_picross.py.
+; La grille : w5BalladePicross. Les grilles, les images : tools/make_picross.py.
 ; ==================================================================================================
 .define picrossLevel wMenuUnionStart	; la grille (0-19)
 .define picrossCursor wMenuUnionStart+1	; la case choisie : y*16 + x
@@ -28,7 +28,8 @@
 .define PICROSS_SOLUTION 6		; dans une grille : la solution, les couleurs, les chiffres
 .define PICROSS_COLORS PICROSS_SOLUTION+30
 .define PICROSS_CLUES PICROSS_COLORS+8
-.define PICROSS_SAVED $f0		; dans w2BalladePicross : le numéro de la grille gardée
+.define PICROSS_SAVED $f0		; dans w5BalladePicross : le numéro de la grille gardée ;
+					; $f1 : son contraire (à l'allumage d'une vraie console, la mémoire est au hasard)
 
 main:
 	call clearOam
@@ -199,9 +200,9 @@ main:
 ; @param	b	Ce qu'on pose (0 rien, 1 noircie, 2 une croix)
 ; @param	e	La case
 @put:
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
-	ld h,>w2BalladePicross
+	ld h,>w5BalladePicross
 	ld l,e
 	ld (hl),b
 	ld a,b
@@ -229,10 +230,10 @@ main:
 	ld a,d
 	or a
 	jr nz,-
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	xor a
-	ld (w2BalladePicross+PICROSS_SAVED),a
+	ld (w5BalladePicross+PICROSS_SAVED),a
 	ld hl,wBalladePicross
 	inc (hl)
 	ld a,(hl)
@@ -427,13 +428,22 @@ main:
 	; la grille gardée, ou une neuve
 	pop bc
 	inc b
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
-	ld hl,w2BalladePicross+PICROSS_SAVED
+	ld hl,w5BalladePicross+PICROSS_SAVED
 	ld a,(hl)
 	cp b
+	jr nz,+
+	inc l
+	cpl
+	cp (hl)
 	ret z
-	ld (hl),b
++
+	ld l,PICROSS_SAVED
+	ld a,b
+	ldi (hl),a
+	cpl
+	ld (hl),a
 	ld l,$00
 	ld b,PICROSS_SAVED
 	jp clearMemory
@@ -610,9 +620,9 @@ main:
 ; @param	e	Une case
 ; @param[out]	a	Ce qu'il y a dedans
 @getCell:
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
-	ld h,>w2BalladePicross
+	ld h,>w5BalladePicross
 	ld l,e
 	ld a,(hl)
 	ret
@@ -774,7 +784,7 @@ main:
 ; @param[out]	zflag	z : elle est juste (de, de gardés)
 @rowRight:
 	push de
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	; bc : ses cases noircies, celle de gauche dans le bit 0
 	ld a,(picrossW)
@@ -784,7 +794,7 @@ main:
 	add e
 	dec a
 	ld l,a
-	ld h,>w2BalladePicross
+	ld h,>w5BalladePicross
 	ld bc,$0000
 -
 	ld a,(hl)
@@ -812,7 +822,7 @@ main:
 ; @param[out]	zflag	z : elle est juste (de, de gardés)
 @columnRight:
 	push de
-	ld a,:w2BalladePicross
+	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	ld a,(picrossH)
 	ld b,a
@@ -837,7 +847,7 @@ main:
 	ld a,l
 	and $01
 	ld c,a
-	ld h,>w2BalladePicross
+	ld h,>w5BalladePicross
 	ld l,e
 	ld a,(hl)
 	cp $01

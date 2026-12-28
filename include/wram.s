@@ -3631,9 +3631,8 @@ w2Filler4:			dsb $50
 ; Each $40 bytes is one floor
 w2DungeonLayout:	dsb $100	; $dc00
 
-; BALLADE: la grille du picross en cours (code/ages/balladePicross.s) : l'octet y*16+x : 0 vide,
-; 1 noircie, 2 une croix ; $f0 : son numéro (1-20), 0 : aucune
-w2BalladePicross: dsb $100
+; BALLADE: les étages 5 à 8 (la Prison en a 7) ; clearDungeonLayout efface aussi cette page
+w2DungeonLayoutTop:	dsb $100	; $dd00
 
 w2GbaModePaletteData:	dsb $80		; $de00
 
@@ -3777,6 +3776,11 @@ w4GfxBuf2:			dsb $200	; $de00
 
 ; Also used for seasons intro scene
 w5NameEntryCharacterGfx:	dsb $800 ; $d000
+
+; BALLADE: la grille du picross en cours (code/ages/balladePicross.s) : l'octet y*16+x : 0 vide,
+; 1 noircie, 2 une croix ; $f0 : son numéro (1-20), 0 : aucune. (Elle était en banque 2, $dd00 : le
+; plan d'un donjon l'effaçait dès qu'on y entrait.)
+w5BalladePicross:	dsb $100 ; $d800
 
 .ENDS
 
