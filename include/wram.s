@@ -139,11 +139,15 @@ wMainStack:		dsb $60
 wMainStackTop:		.db	; $c110
 wThread0Stack: 		dsb $70
 wThread0StackTop: 	.db	; $c180
-wThread1Stack: 		dsb $a0
-wThread1StackTop: 	.db	; $c220
-wThread2Stack: 		dsb $50
-wThread2StackTop: 	.db	; $c270
-wThread3Stack: 		dsb $50
+; BALLADE: les fils des textes (2) et des couleurs (3) avaient $50 octets chacun. Quand le son et l'affichage les
+; interrompent en même temps, avec la barre en bas en plus (balladeHudBasVblank), il en faut 92 et 86 au pire
+; (mesurés) : le premier débordait sur la pile du jeu (1), qui plantait. On leur donne $20 et $10 de plus, pris au
+; jeu : s'il va plus bas que $c180, il tombe sur la pile du fil 0, qui ne sert que pendant l'intro.
+wThread1Stack: 		dsb $70
+wThread1StackTop: 	.db	; $c1f0
+wThread2Stack: 		dsb $70
+wThread2StackTop: 	.db	; $c260
+wThread3Stack: 		dsb $60
 wThread3StackTop: 	.db	; $c2c0
 
 wc2c0:
