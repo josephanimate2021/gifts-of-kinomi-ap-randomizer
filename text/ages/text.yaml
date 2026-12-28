@@ -27704,149 +27704,437 @@ groups:
       What shall it be?
         \opt()Music
         \opt()Picross \opt()No
-  # The secret room (5:ef): the cheers, Marin, Zelda, Tarin, then the crowd, in the order of
-  # tools/make_foule.py CELLS (code/ages/balladeFoule.s)
+  # The secret room (5:ef), the campfire on the beach (code/ages/balladeFoule.s): the cheers, Marin's
+  # question, Zelda, Tarin, the crowd in the order of tools/make_foule.py CELLS (5c60-5c70); the last word
+  # (5c72-73); Soaresden's story (5c75-5c82); 'No' (5c83-5c8a); 'Yes' (5c8b-5c8c)
   - name: TX_5c5b
     index: 0x5b
     text: |-
       \col(1)Everyone\col(0): BRAVO!
       100 %!\stop
       You found it
-      all, \Link! Even
-      us!
+      all, \Link!
+      Soaresden is
+      proud of you!
   - name: TX_5c5c
     index: 0x5c
     text: |-
-      \col(1)Marin\col(0): You found
-      me.\stop
-      All the rest was
-      just a bonus!
+      \col(1)Marin\col(0): Since you
+      wear my ring...\stop
+      Does that
+      mean...\stop
+      You know... \heart?
+      \opt()Yes \opt()No
   - name: TX_5c5d
     index: 0x5d
     text: |-
-      \col(1)Zelda\col(0): 100 %?
-      Not bad. I'd
-      have got 101.
+      \col(1)Zelda\col(0): He had so
+      many ideas. And
+      you found them
+      all.\stop
+      All of them!
+      ...I'd have been
+      faster.
   - name: TX_5c5e
     index: 0x5e
     text: |-
-      \col(1)Tarin\col(0): Well
-      done, my boy! I
-      grilled some
-      toadstools!
+      \col(1)Tarin\col(0): Me, I
+      didn't cry.\stop
+      It was the
+      onions.
   - name: TX_5c60
     index: 0x60
     text: |-
-      A room? For you,
-      it's free! For
-      life!
+      A campfire is
+      made for falling
+      asleep.\stop
+      But tonight,
+      nobody's sleepy!
   - name: TX_5c61
     index: 0x61
     text: |-
-      \col(1)Pinceau\col(0): Nobody
-      move! I'm
-      painting you
-      all!
+      \col(1)Pinceau\col(0): I
+      painted the sun,
+      the sea, the
+      sky...\stop
+      What a grand
+      design!
+      Design... I'm a
+      painter! Get it?
   - name: TX_5c62
     index: 0x62
     text: |-
-      \col(1)Noah\col(0): Granny
-      sings better
-      than Marin!
-      ...Shh!
+      \col(1)Noah\col(0): I hit
+      every wall with
+      a sword, too!\stop
+      Dad says to stop
+      it.
   - name: TX_5c63
     index: 0x63
     text: |-
-      \col(1)Mrs. Bonnet\col(0): And
-      they lived
-      happily ever
-      after. The end!
+      \col(1)Mrs. Bonnet\col(0): I
+      tell the little
+      ones this story
+      at night.\stop
+      They never want
+      to sleep after.
   - name: TX_5c64
     index: 0x64
     text: |-
-      \col(1)Gaspard\col(0): She
-      said yes again!
-      Again!
+      \col(1)Gaspard\col(0): To keep
+      a story in your
+      heart for so
+      long...\stop
+      I know how that
+      feels.
   - name: TX_5c65
     index: 0x65
     text: |-
-      Everything is
-      free tonight!
-      ...Just kidding.
+      A story like
+      this can't be
+      sold.\stop
+      It's for
+      sharing! ...And
+      I'm a merchant.
   - name: TX_5c66
     index: 0x66
     text: |-
-      \col(1)Lila\col(0): Sir Cork
-      saved you a
-      seat!
+      \col(1)Lila\col(0): Finishing
+      what you started
+      is hard!\stop
+      Sir Cork says
+      you're a true
+      knight.
   - name: TX_5c67
     index: 0x67
     text: |-
-      \col(1)Heloise\col(0): Gaspard
-      has his flippers
-      on! Tonight, we
-      dance!
+      \col(1)Heloise\col(0): This
+      time, the island
+      won't disappear.\stop
+      Can we stay a
+      little longer?
   - name: TX_5c68
     index: 0x68
     text: |-
-      \col(1)Bulle\col(0): Blub!
-      This place needs
-      a pool. But
-      BRAVO!
+      \col(1)Bulle\col(0): A whole
+      island, gone in
+      the foam...\stop
+      My eyes are all
+      wet. Blub!
   - name: TX_5c69
     index: 0x69
     text: |-
       \col(1)Postman\col(0): A
-      letter for you!
-      It's signed...
-      everyone!
+      letter from
+      Soaresden!\stop
+      "Thank you."\stop
+      That's all. And
+      it's signed with
+      a heart.
   - name: TX_5c6a
     index: 0x6a
     text: |-
-      \col(1)Brasia\col(0): Bong! A
-      medal! One of a
-      kind!
+      \col(1)Brasia\col(0): Bong!
+      Back then, he
+      had the idea,
+      but no hammer!\stop
+      So once he found
+      the hammer...
+      Bong!
   - name: TX_5c6b
     index: 0x6b
     text: |-
-      \col(1)Spade\col(0): I put
-      down my shovel.
-      To clap for you.
+      \col(1)Spade\col(0): He buried
+      ideas
+      everywhere.\stop
+      You dug up every
+      one of them.
+      Nice work.
   - name: TX_5c6c
     index: 0x6c
     text: |-
       \col(1)Bell-ringer\col(0):
-      Ding! Dong!
-      Tonight, I ring
-      for you!
+      Ding! Dong! So,
+      did you like the
+      music?\stop
+      Me, I only have
+      two notes.
   - name: TX_5c6d
     index: 0x6d
     text: |-
-      \col(1)The king\col(0): I want
-      a secret room
-      too! Guards!
+      \col(1)The king\col(0):
+      Soaresden is
+      proud of you.\stop
+      That's a royal
+      decree!
   - name: TX_5c6e
     index: 0x6e
     text: |-
-      \col(1)Tic\col(0): Tac is
-      hiding in here.
-      Not a word!
+      \col(1)Tic\col(0): You found
+      it all... except
+      Tac! He's still
+      hiding!
   - name: TX_5c6f
     index: 0x6f
     text: |-
-      \col(1)Miller\col(0): Who's
-      minding the
-      mills tonight?\stop
-      ...Oh.
+      \col(1)Miller\col(0): His
+      story was
+      waiting for a
+      good wind.\stop
+      And there it
+      goes, turning!
   - name: TX_5c70
     index: 0x70
     text: |-
       \col(1)Fairy\col(0): Hey! Ho!
-      Listen!
-      ...Bravo!
-  - name: TX_5c71
-    index: 0x71
+      Listen!\stop
+      ...Thanks for
+      playing. That's
+      all!
+  - name: TX_5c72
+    index: 0x72
     text: |-
-      Grrr...\stop
-      (It's clapping.
-      With its claws.)
+      \pos(2)\col(1)Marin\col(0): Well.
+      This time,
+      there's nothing
+      left to see. I
+      promise!\stop
+      Go and see
+      everyone, then
+      come and talk to
+      me, \Link.\stop
+      I have a
+      question for
+      you.
+  - name: TX_5c73
+    index: 0x73
+    text: |-
+      \pos(2)\col(1)Marin\col(0): Well.
+      This time,
+      there's nothing
+      left to see. I
+      promise!\stop
+      \col(1)Zelda\col(0): What
+      about my
+      picross?! You
+      still have \num1
+      to finish!\stop
+      \col(1)Marin\col(0): ...And
+      come and talk to
+      me, \Link. I
+      have a question.
+  - name: TX_5c74
+    index: 0x74
+    text: |-
+      \col(1)Zelda\col(0): He had so
+      many ideas. And
+      you found them
+      all.\stop
+      Well, almost.
+      \num1 picross
+      left. I'm
+      counting!
+  - name: TX_5c75
+    index: 0x75
+    text: |-
+      \pos(2)\col(1)Marin\col(0): Have a
+      seat, \Link.
+      We'll tell you a
+      story.\stop
+      The story of
+      Soaresden.
+  - name: TX_5c76
+    index: 0x76
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): 1996. He
+      turns on his
+      Game Boy...\stop
+      And he wakes up
+      on Koholint. His
+      very first
+      adventure!
+  - name: TX_5c77
+    index: 0x77
+    text: |-
+      \pos(2)\col(1)Tarin\col(0): And then,
+      in the Face
+      Shrine... Poof!
+      Stuck!\stop
+      Not for an hour.
+      For WEEKS!
+  - name: TX_5c78
+    index: 0x78
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): The owl
+      said: "Look into
+      the eyes of the
+      mask!"\stop
+      But what mask?!
+  - name: TX_5c79
+    index: 0x79
+    text: |-
+      \pos(2)\col(1)Marin\col(0): So he
+      looked at the
+      map. And then he
+      got it...\stop
+      The mask was the
+      dungeon itself!
+  - name: TX_5c7a
+    index: 0x7a
+    text: |-
+      \pos(2)\col(1)Tarin\col(0): Ever
+      since, he spends
+      his life hitting
+      every wall with
+      his sword!\stop
+      Just in case
+      there's a secret
+      room...
+  - name: TX_5c7b
+    index: 0x7b
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): ...And
+      where are we
+      now, Tarin?\stop
+      \col(1)Tarin\col(0): ...Oh.
+      Right. Well.
+  - name: TX_5c7c
+    index: 0x7c
+    text: |-
+      \pos(2)\col(1)Marin\col(0): And then,
+      the Wind Fish
+      woke up.\stop
+      The island
+      vanished. And so
+      did I.\stop
+      His first tears
+      over a game.
+  - name: TX_5c7d
+    index: 0x7d
+    text: |-
+      \pos(2)\col(1)Tarin\col(0): Such a
+      pretty island,
+      and such a sad
+      ending...\stop
+      What a dark
+      design!
+  - name: TX_5c7e
+    index: 0x7e
+    text: |-
+      \pos(2)\col(1)Marin\col(0): So he
+      kept a story in
+      his head, for a
+      long time.\stop
+      A story... where
+      I come back.
+  - name: TX_5c7f
+    index: 0x7f
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): And one
+      day, he had the
+      right tools.\stop
+      He dared himself
+      to finish it!
+  - name: TX_5c80
+    index: 0x80
+    text: |-
+      \pos(2)\col(1)Tarin\col(0): So there
+      you go!
+  - name: TX_5c81
+    index: 0x81
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): He had so
+      many ideas. And
+      you found them
+      ALL!
+  - name: TX_5c82
+    index: 0x82
+    text: |-
+      \pos(2)\col(1)Marin\col(0): He hopes
+      you enjoyed the
+      story, the humor
+      and the music.\stop
+      Thank you,
+      \Link.
+  - name: TX_5c83
+    index: 0x83
+    text: |-
+      \pos(2)\col(1)Marin\col(0): Are you
+      kidding me?!\stop
+      I bet you saved
+      first, just to
+      see how I'd
+      react!
+  - name: TX_5c84
+    index: 0x84
+    text: |-
+      \pos(2)Just for that,
+      I'm erasing your
+      WHOLE save file!\stop
+      And you can
+      start ALL over!
+  - name: TX_5c85
+    index: 0x85
+    text: |-
+      \pos(2)Erasing save
+      file... 33%...\stop
+      66%...\stop
+      99%...
+  - name: TX_5c86
+    index: 0x86
+    text: |-
+      \pos(2)\col(1)Marin\col(0): ...I'm
+      kidding too! Hee
+      hee!\stop
+      You should see
+      your face!
+  - name: TX_5c87
+    index: 0x87
+    text: |-
+      \pos(2)\col(1)Marin\col(0): Anyway,
+      Zelda is right
+      here.\stop
+      You two are
+      bound: the
+      Oracle of
+      Courage and the
+      Oracle of
+      Wisdom.
+  - name: TX_5c88
+    index: 0x88
+    text: |-
+      \pos(2)\col(1)Marin\col(0): Unless
+      I'm the Oracle
+      of Will...\stop
+      But four people
+      can't fit on the
+      Triforce! It
+      would break!
+  - name: TX_5c89
+    index: 0x89
+    text: |-
+      \pos(2)\col(1)Marin\col(0): So we
+      can't be
+      together. And
+      I'm not the one
+      who says no...\stop
+      It's Big N!
+  - name: TX_5c8a
+    index: 0x8a
+    text: |-
+      \pos(2)\col(1)Zelda\col(0): ...I can
+      hear you, you
+      know.
+  - name: TX_5c8b
+    index: 0x8b
+    text: |-
+      \pos(2)\col(1)Marin\col(0):
+      ...Really?! \heart\stop
+      Then come. Let's
+      watch the sun go
+      down.
+  - name: TX_5c8c
+    index: 0x8c
+    text: |-
+      \pos(2)\col(1)Everyone\col(0):
+      Awwww! \heart

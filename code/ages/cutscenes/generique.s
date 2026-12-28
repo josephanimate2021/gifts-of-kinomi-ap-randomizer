@@ -16,6 +16,9 @@
 ; prochain vblank).
 ; wTmpcbb3-b4 : les images depuis le début ; wTmpcbb5 : la fraction de pixel ; wTmpcbb6-b7 : le
 ; défilement (pixels) ; wTmpcbb8-b9 : les rangées chargées ; wTmpcbbf : la case de Link (le retour).
+; La salle secrète (5:ef, balladeFoule.s : on a dit oui à Marine) : le second générique, la vraie fin
+; (Denis, 28/12/2026) : l'autre texte (story/generique2.txt), l'autre musique, l'autre image : la photo de
+; famille (tools/make_image_merci.py, drawMerci), « Merci! » signé Soaresden, « FIN! (Je jure) » (isSecond).
 ; Pendant la dernière image : wTmpcbb3-b4 : les images depuis son début ; wTmpcbb8 : le chargement.
 ; ==================================================================================================
 
@@ -28,6 +31,7 @@ run:
 	.dw @pictureFade
 	.dw @pictureLoad
 	.dw @picture
+	.dw @white
 	.dw @back
 	.dw @done
 
@@ -64,7 +68,11 @@ run:
 	ldh (<hCameraY),a
 	ld (wScreenOffsetX),a
 	ld (wScreenOffsetY),a
+	call isSecond
+	ld a,MUS_BALLADE_GENERIQUE_2
+	jr z,+
 	ld a,MUS_BALLADE_GENERIQUE
++
 	ld (wActiveMusic),a
 	call playSound
 	ld hl,wCutsceneState
@@ -91,9 +99,15 @@ run:
 	ld a,d
 	sbc b
 	jr nc,@scrolled
+	; (la même vitesse en anglais : vérifié par make_credits)
+	ld b,CREDITS_STEP_FR2
+	call isSecond
+	jr z,+
+	ld b,CREDITS_STEP_FR
++
 	ld hl,wTmpcbb5
 	ld a,(hl)
-	add CREDITS_STEP_FR		; (la même vitesse en anglais : vérifié par make_credits)
+	add b
 	ld (hl),a
 	jr nc,@scrolled
 	inc de
@@ -147,13 +161,27 @@ run:
 	ld hl,wTmpcbb8
 	ld a,(hl)
 	inc (hl)
-	cp (@picturePartsEnd-@pictureParts)/5
-	jr nc,@pictureReady
 	ld c,a
+	ld b,(@merciPartsEnd-@merciParts)/5
+	call isSecond
+	jr z,+
+	ld b,(@picturePartsEnd-@pictureParts)/5
++
+	ld a,c
+	cp b
+	jr nc,@pictureReady
 	add a
 	add a
 	add c
+	ld b,a
+	ld hl,@merciParts
+	ld c,:imageMerciTiles
+	call isSecond
+	jr z,+
 	ld hl,@pictureParts
+	ld c,:imageFinTiles
++
+	ld a,b
 	rst_addAToHl
 	ldi a,(hl)
 	ld e,a
@@ -164,12 +192,15 @@ run:
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
-	ld c,:imageFinTiles
 	jp queueDmaTransfer
 
 @pictureReady:
+	ld hl,imageMerciPalettes
+	call isSecond
+	jr z,+
 	ld hl,imageFinPalettes
-	ld b,imageFinPalettesEnd-imageFinPalettes
++
+	ld b,imageFinPalettesEnd-imageFinPalettes	; (la même taille)
 	call copyPalettes
 	xor a
 	ld hl,wTmpcbb3
@@ -197,6 +228,9 @@ run:
 	.dw $8000
 	.db IMAGE_FIN_SPRITE_BLOCKS-1
 	.dw imageFinSprites
+	.dw $8001
+	.db IMAGE_FIN_LETTER_BLOCKS-1
+	.dw imageFinLetters
 	.dw $9800
 	.db 35
 	.dw imageFinMap
@@ -204,6 +238,39 @@ run:
 	.db 35
 	.dw imageFinAttributes
 @picturePartsEnd:
+@merciParts:
+	.dw $8801
+	.db 63
+	.dw imageMerciTiles
+	.dw $8c01
+	.db 63
+	.dw imageMerciTiles+$400
+	.dw $9001
+	.db 63
+	.dw imageMerciTiles+$800
+	.dw $9401
+	.db 63
+	.dw imageMerciTiles+$c00
+	; (les 128 dernières : dans l'autre banque)
+	.dw $8800
+	.db 63
+	.dw imageMerciTiles+$1000
+	.dw $8c00
+	.db 63
+	.dw imageMerciTiles+$1400
+	.dw $8000
+	.db IMAGE_MERCI_SPRITE_BLOCKS-1
+	.dw imageMerciSprites
+	.dw $8001
+	.db IMAGE_MERCI_LETTER_BLOCKS-1
+	.dw imageMerciLetters
+	.dw $9800
+	.db 43
+	.dw imageMerciMap
+	.dw $9801
+	.db 43
+	.dw imageMerciAttributes
+@merciPartsEnd:
 
 	; La dernière image, jusqu'à un bouton (une fois la signature écrite) ou la fin de la reprise suivante
 @picture:
@@ -234,12 +301,38 @@ run:
 	call playSound
 	jp fadeoutToWhite
 
-	; Le retour sur la plage (la salle, les sprites communs et la barre d'état se rechargent), la
-	; musique de l'île
-@back:
+	; L'écran est blanc, il le reste : tout en palette 2, blanche (les couleurs du jeu, qui reviennent,
+	; coloriaient l'image n'importe comment, le temps d'un second fondu)
+@white:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
+	ld a,$02
+	ld ($ff00+R_SVBK),a
+	ld hl,w2TilesetBgPalettes+2*8
+	ld b,6*4
+-
+	ld a,$ff
+	ldi (hl),a
+	ld a,$7f
+	ldi (hl),a
+	dec b
+	jr nz,-
+	xor a
+	ld ($ff00+R_SVBK),a
+	ld hl,imageFinBlank
+	ld de,$9801
+	ld b,35
+	ld c,:imageFinBlank
+	call queueDmaTransfer
+	call clearOam
+	ld hl,wCutsceneState
+	inc (hl)
+	ret
+
+	; Le retour sur la plage (la salle, les sprites communs et la barre d'état se rechargent), la
+	; musique de l'île, ou celle de la fête
+@back:
 	; (les couleurs du jeu, les sprites et la boîte de texte : l'image a pris leur place)
 	ld a,PALH_0f
 	call loadPaletteHeader
@@ -248,7 +341,11 @@ run:
 	call clearOam
 	ld hl,wCutsceneState
 	inc (hl)
+	call isSecond
+	ld a,MUS_BALLADE_FETE
+	jr z,+
 	ld a,MUS_BALLADE_ILE
++
 	ld (wActiveMusic),a
 	call playSound
 	ld a,(wActiveGroup)
@@ -268,26 +365,63 @@ run:
 	ret
 
 ;;
-; La langue : en anglais (wActiveLanguage = 0), la carte anglaise
-; @param[out]	bc	Le défilement final (FIN au milieu)
+; @param[out]	zflag	C'est le second générique (la salle secrète)
+isSecond:
+	ld a,(wActiveGroup)
+	cp $05
+	ret nz
+	ld a,(wActiveRoom)
+	cp $ef
+	ret
+
+;;
+; Quel générique, dans quelle langue (l'anglais : wActiveLanguage = 0)
+; @param[out]	bc	Le défilement final (la dernière ligne au milieu)
 ; @param[out]	de	La carte
 ; @param[out]	hl	Les palettes des rangées
 ; @param[out]	a	La banque de la carte
 getLanguageData:
+	ld hl,@second
+	call isSecond
+	jr z,+
+	ld hl,@first
++
 	ld a,(wActiveLanguage)
 	or a
-	jr nz,+
-	ld bc,CREDITS_SCROLL_END_EN
-	ld de,creditsMapEn
-	ld hl,creditsPalettesEn
-	ld a,:creditsMapEn
-	ret
+	jr z,+
+	ld de,@firstFr-@first
+	add hl,de
 +
-	ld bc,CREDITS_SCROLL_END_FR
-	ld de,creditsMapFr
-	ld hl,creditsPalettesFr
-	ld a,:creditsMapFr
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	ld d,a
+	push de
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	ld d,a
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld b,a
+	ld a,(hl)
+	ld h,b
+	ld l,c
+	pop bc
 	ret
+
+@first:
+	.dw CREDITS_SCROLL_END_EN, creditsMapEn, creditsPalettesEn
+	.db :creditsMapEn
+@firstFr:
+	.dw CREDITS_SCROLL_END_FR, creditsMapFr, creditsPalettesFr
+	.db :creditsMapFr
+@second:
+	.dw CREDITS_SCROLL_END_EN2, creditsMapEn2, creditsPalettesEn2
+	.db :creditsMapEn2
+	.dw CREDITS_SCROLL_END_FR2, creditsMapFr2, creditsPalettesFr2
+	.db :creditsMapFr2
 
 ;;
 ; Charge la rangée L (wTmpcbb8) des crédits dans la rangée L & 31 de l'écran (ses tuiles, puis ses
@@ -358,15 +492,232 @@ loadRow:
 ; 128 à 223, puis une autre 256 images plus tard, et ainsi de suite)
 .define PICTURE_LEAN	330 ; Marine penche la tête sur l'épaule de Link
 .define PICTURE_KISS	540 ; elle se redresse, un bisou, et elle reprend sa place
-.define PICTURE_FIN	690 ; « FIN »
+.define PICTURE_FIN	690 ; « FIN? » ; dans la photo de famille, « FIN! (Je jure) »
 .define PICTURE_SIGN	750 ; la signature, « ♥Marine », un sprite toutes les 12 images
+.define MERCI_THANKS	200 ; la photo de famille : « Merci! »
+.define MERCI_SIGN	300 ; signé Soaresden, un sprite toutes les 12 images
+.define MERCI_DOWN	100 ; la caméra descend (tools/make_image_merci.py : DOWN, UP)
+.define MERCI_UP	580 ; elle remonte vers le ciel, pour « FIN! »
 .define PICTURE_BUTTON	860 ; un bouton : retour au jeu
 .define PICTURE_END	2000 ; retour au jeu, sans bouton
+
+;;
+; La caméra sur la photo de famille : elle descend de 32 pixels, puis remonte, un pixel toutes les deux images
+; @param[out]	a	Le défilement
+merciScroll:
+	ld bc,MERCI_UP
+	call pictureSince
+	jr c,@down
+	call @half
+	ld b,a
+	ld a,32
+	sub b
+	ret
+@down:
+	ld bc,MERCI_DOWN
+	call pictureSince
+	ld a,$00
+	ret c
+	; la moitié des images passées, 32 au plus
+@half:
+	ld a,h
+	or a
+	ld a,32
+	ret nz
+	ld a,l
+	srl a
+	cp 32
+	ret c
+	ld a,32
+	ret
+
+;;
+; La photo de famille : la caméra, les mots (« Merci! », la signature, « FIN! (Je jure) »), ce qui bouge
+; (imageMerciMoves : le ballon, le cœur), un feu d'artifice toutes les 64 images ; dans cet ordre : au-delà
+; de dix sprites sur une ligne, c'est une étincelle qui manque
+drawMerci:
+	call clearOam
+	call merciScroll
+	ld (wGfxRegs1.SCY),a
+	ld (wGfxRegs2.SCY),a
+	cpl
+	inc a
+	ld (wTmpcbb5),a		; les sprites suivent
+	ld a,(wActiveLanguage)
+	or a
+	ld hl,@wordsEn
+	jr z,+
+	ld hl,@wordsFr
++
+	; (le moment, le dessin ; $ffff : la fin)
+@word:
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld b,a
+	inc a
+	jr z,@sign
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	ld d,a
+	push hl
+	call pictureSince
+	jr c,+
+	ld h,d
+	ld l,e
+	call @add
++
+	pop hl
+	jr @word
+
+	; la signature : un sprite de plus toutes les 12 images (imageMerci_signe1, puis 2...)
+@sign:
+	ld bc,MERCI_SIGN
+	call pictureSince
+	jr c,@moving
+	ld b,IMAGE_MERCI_SIGN-1
+	ld a,h
+	or a
+	jr nz,@signed
+	ld a,l
+	ld b,$ff
+-
+	inc b
+	sub 12
+	jr nc,-
+	ld a,b
+	cp IMAGE_MERCI_SIGN-1
+	jr c,@signed
+	ld b,IMAGE_MERCI_SIGN-1
+@signed:
+	ld a,b
+	ld hl,imageMerciSigns
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	call @add
+
+@moving:
+	; ce qui bouge : l'image du chemin = les images passées, modulo sa longueur
+	ld hl,imageMerciMoves
+@move:
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	ld d,a			; de = le dessin
+	or e
+	jr z,@burst
+	push de
+	ldi a,(hl)
+	ld c,a
+	ldi a,(hl)
+	ld b,a			; bc = le chemin
+	ldi a,(hl)
+	ld e,a			; e = sa longueur
+	inc hl
+	push hl
+	ld a,(wTmpcbb3)
+	ld l,a
+	ld a,(wTmpcbb4)
+	ld h,a
+	ld d,$00
+-
+	ld a,l
+	sub e
+	ld l,a
+	ld a,h
+	sbc d
+	ld h,a
+	jr nc,-
+	add hl,de
+	add hl,hl
+	add hl,bc
+	ldi a,(hl)
+	ld b,a
+	ld c,(hl)
+	pop de
+	pop hl			; hl = le dessin
+	push de
+	ld a,b
+	cp $a0
+	call nz,@addMoving
+	pop hl
+	jr @move
+
+@burst:
+	ld a,(wTmpcbb3)
+	ld l,a
+	ld a,(wTmpcbb4)
+	ld h,a
+	ld a,l
+	and $3f
+	ld e,a			; e = l'image de ce feu d'artifice
+	add hl,hl
+	add hl,hl
+	ld a,h			; a = son numéro
+	or a
+	ret z
+	and $07
+	; 10 octets chacun
+	add a
+	ld b,a
+	add a
+	add a
+	add b
+	ld hl,imageMerciBursts
+	rst_addAToHl
+	ldi a,(hl)
+	ld b,a
+	ldi a,(hl)
+	ld c,a
+	ld a,e
+	ld e,$00
+	cp 8
+	jr c,+
+	inc e
+	cp 16
+	jr c,+
+	inc e
+	cp 28
+	jr c,+
+	inc e
+	cp 42
+	ret nc
++
+	ld a,e
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	jr @addMoving
+
+	; (bc : y, x dans l'image)
+@add:
+	ld bc,$0000
+@addMoving:
+	ld a,(wTmpcbb5)
+	add b
+	ld b,a
+	jp addSpritesToOam_withOffset
+
+
+@wordsFr:
+	.dw PICTURE_FIN, imageMerci_finFr
+	.dw MERCI_THANKS, imageMerci_merciFr
+	.dw $ffff
+@wordsEn:
+	.dw PICTURE_FIN, imageMerci_finEn
+	.dw MERCI_THANKS, imageMerci_merciEn
+	.dw $ffff
 
 ;;
 ; Les sprites de la dernière image : Zelda, Link et Marine, la signature, FIN ou END, les cœurs, la
 ; note de Zelda, les deux mouettes
 drawPicture:
+	call isSecond
+	jp z,drawMerci
 	call clearOam
 	ld hl,@poses
 	call @pick
@@ -380,7 +731,7 @@ drawPicture:
 	call @pick
 	call nc,addSpritesToOam
 	ld bc,PICTURE_FIN
-	call @since
+	call pictureSince
 	jr c,@hearts
 	ld hl,imageFin_fin
 	ld a,(wActiveLanguage)
@@ -503,7 +854,7 @@ drawPicture:
 ; @param	bc	Le moment où ce cœur part
 ; @param	e	x
 @heart:
-	call @since
+	call pictureSince
 	ret c
 	ld a,h
 	or a
@@ -559,10 +910,11 @@ drawPicture:
 @swingTable:
 	.db 0 1 2 3 3 2 1 0
 
+;;
 ; @param	bc	Un moment
 ; @param[out]	hl	Les images depuis ce moment
 ; @param[out]	cflag	Pas encore
-@since:
+pictureSince:
 	ld a,(wTmpcbb3)
 	sub c
 	ld l,a
@@ -828,3 +1180,4 @@ drawNumber:
 
 .include "code/ages/balladeCreditsData.s"
 .include "code/ages/balladeImageFinData.s"
+.include "code/ages/balladeImageMerciData.s"

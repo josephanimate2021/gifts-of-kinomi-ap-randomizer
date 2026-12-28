@@ -37,12 +37,12 @@ soundPointers:
 	/* 0x21 */ m_soundPointer musDisaster
 	/* 0x22 */ m_soundPointer musUnderwater
 	/* 0x23 */ m_soundPointer musPirates
-	/* 0x24 */ m_soundPointer musSymmetryPresent
+	/* 0x24 */ m_soundPointer musBalladeFete ; BALLADE: la fête, dans la salle secrète (au lieu de Symétrie, présent)
 	/* 0x25 */ m_soundPointer musBalladeLagune ; BALLADE: la Lagune des Serments (au lieu de Symétrie, passé)
 	/* 0x26 */ m_soundPointer musBalladeBraise ; BALLADE: Mont-Braise (au lieu de la maison des Tokays)
 	/* 0x27 */ m_soundPointer musBalladeCorons ; BALLADE: Les Corons (music/corons.txt)
 	/* 0x28 */ m_soundPointer musBlackTower
-	/* 0x29 */ m_soundPointer musCredits1
+	/* 0x29 */ m_soundPointer musBalladeGenerique2 ; BALLADE: le second générique, la vraie fin (au lieu du 1er générique d'Ages)
 	/* 0x2a */ m_soundPointer musBalladeDuo ; BALLADE: le duo Marine / Zelda en haut de la tour (au lieu du 2e générique)
 	/* 0x2b */ m_soundPointer musBalladeTempetes ; BALLADE: le Chant des Tempêtes (les moulins du Nid des Vents ; au lieu du thème de Maple)
 	/* 0x2c */ m_soundPointer musBalladeZelda2 ; BALLADE: le duel contre Dark Link, le thème du Temple de Zelda II (au lieu du jeu de Maple)

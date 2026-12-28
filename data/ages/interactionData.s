@@ -917,6 +917,7 @@ interactionebSubidData:
 	m_InteractionSubidData $e2 $00 $30 ; $30 Marine
 	m_InteractionSubidData $11 $00 $70 ; $31 Zelda (palette 7, PALH_ZELDA)
 	m_InteractionSubidData $eb $00 $20 ; $32 Tarkin (la palette rouge : la 6 est celle de la porte)
+	m_InteractionSubidData $ea $1c $30 ; $33 le feu de camp (spr_ballade_miroir, image 7, palette 3)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =

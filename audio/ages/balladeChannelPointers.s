@@ -352,6 +352,28 @@ musBalladeGenerique:
 	.dw musBalladeGeneriqueChannel6
 	.db $ff
 
+musBalladeGenerique2:
+	.db $00
+	.dw musBalladeGenerique2Channel0
+	.db $01
+	.dw musBalladeGenerique2Channel1
+	.db $04
+	.dw musBalladeGenerique2Channel4
+	.db $06
+	.dw musBalladeGenerique2Channel6
+	.db $ff
+
+musBalladeFete:
+	.db $00
+	.dw musBalladeFeteChannel0
+	.db $01
+	.dw musBalladeFeteChannel1
+	.db $04
+	.dw musBalladeFeteChannel4
+	.db $06
+	.dw musBalladeFeteChannel6
+	.db $ff
+
 musBalladeBerceuse:
 	.db $00
 	.dw musBalladeBerceuseChannel0

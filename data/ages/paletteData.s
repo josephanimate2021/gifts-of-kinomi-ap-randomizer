@@ -4868,35 +4868,36 @@ paletteDataRexHit:
 
 ; BALLADE: la salle secrète (5:ef, tools/make_foule.py) : les palettes 2 à 4 du décor $2b, puis la foule :
 ; le tapis, le noir, le bleu, le rouge ou l'orange, la crème
-paletteDataFoule:
-	m_RGB16 $11 $11 $09
-	m_RGB16 $1c $12 $00
-	m_RGB16 $10 $08 $02
-	m_RGB16 $00 $00 $00
-
-	m_RGB16 $1e $17 $0e
-	m_RGB16 $13 $0d $06
-	m_RGB16 $0a $07 $00
-	m_RGB16 $00 $00 $00
-
-	m_RGB16 $1c $19 $0f
-	m_RGB16 $11 $10 $09
-	m_RGB16 $08 $0a $06
-	m_RGB16 $00 $00 $00
-
-	m_RGB16 $0d $06 $0f
+paletteDataFoule: ; la veillée sur la plage (5:ef), les palettes 2 à 7 (tools/make_foule.py les vérifie)
+	; 2
+	m_RGB16 $09 $05 $11
+	m_RGB16 $19 $09 $0e
+	m_RGB16 $1f $10 $06
+	m_RGB16 $04 $02 $06
+	; 3
+	m_RGB16 $1f $10 $06
+	m_RGB16 $1f $19 $09
+	m_RGB16 $1f $1f $16
+	m_RGB16 $04 $02 $06
+	; 4
+	m_RGB16 $18 $10 $0d
+	m_RGB16 $13 $0c $0b
+	m_RGB16 $12 $0a $05
+	m_RGB16 $04 $02 $06
+	; 5
+	m_RGB16 $18 $10 $0d
 	m_RGB16 $00 $00 $00
 	m_RGB16 $03 $10 $1f
 	m_RGB16 $1f $1a $11
-
-	m_RGB16 $0d $06 $0f
+	; 6
+	m_RGB16 $18 $10 $0d
 	m_RGB16 $00 $00 $00
 	m_RGB16 $1f $01 $05
 	m_RGB16 $1f $1a $11
-
-	m_RGB16 $0d $06 $0f
+	; 7
+	m_RGB16 $18 $10 $0d
 	m_RGB16 $00 $00 $00
-	m_RGB16 $1f $0f $01
+	m_RGB16 $1f $0e $01
 	m_RGB16 $1f $1a $11
 
 paletteDataPassTree: ; l'Arbre-Passage : le vert des sprites (la palette 0), mais à lui (l'Anneau Caméléon

@@ -5858,10 +5858,10 @@ terrierTomb:
 ; Awakening DX (Denis) : avec la bague, Link le pousse, le panneau tourne avec lui (les poses de DX,
 ; art/miroir.txt : Link pousse, aplati, le panneau de biais, la face, de biais) et il passe de
 ; l'autre côté. var31 : les images du tour ; var32 : l'image montrée (4 x la pose).
-; Denis (28/12/2026) : dès que la bague est au doigt, le bruit d'énigme résolue des donjons et le
-; miroir tourne sur lui-même : c'est la porte à sens unique de DX, avec sa flèche (image 5). var33 :
-; 1 = la porte. Bague retirée : le miroir. Une fois la salle secrète vue, plus de bruit : la porte
-; est déjà là en entrant. var34 : le temps d'arriver, avant que le miroir change.
+; Denis (28/12/2026) : dès que la bague est au doigt, le bruit d'énigme résolue des donjons, le miroir
+; disparaît, et la porte tournante de DX, avec sa silhouette (image 6), est là. var33 : 1 = la porte.
+; Bague retirée : le miroir. Une fois la salle secrète vue, plus de bruit : la porte est déjà là en
+; entrant. var34 : le temps d'arriver, avant que le miroir change.
 easterMirror:
 	; dans la salle secrète : sa porte à elle
 	ld a,(wActiveGroup)
@@ -5890,7 +5890,7 @@ easterMirror:
 	ld e,Interaction.var33
 	ld a,$01
 	ld (de),a
-	ld a,$14
+	ld a,$18
 	call @setPose
 +
 	ld h,d
@@ -6006,29 +6006,33 @@ easterMirror:
 @turnPoses:
 	.db $04, $08, $0c, $14, $14, $10, $0c
 
-; Le miroir devient la porte de DX : il tourne sur lui-même (8 images par pose)
+; Le miroir s'efface en clignotant (24 images), et la porte apparaît
 @change:
 	call objectPreventLinkFromPassing
 	ld h,d
 	ld l,Interaction.var31
 	ld a,(hl)
 	inc (hl)
-	cp 6*8-1
+	cp 48
 	jr c,+
 	ld l,Interaction.state
 	ld (hl),$01
+	xor a
+	jr @blink
 +
-	rrca
-	rrca
-	rrca
-	and $07
-	ld hl,@changePoses
-	rst_addAToHl
-	ld a,(hl)
-	jr @setPose
-
-@changePoses:
-	.db $0c, $10, $00, $0c, $10, $14
+	cp 24
+	ld c,$00
+	jr c,+
+	ld c,$18
++
+	push af
+	ld a,c
+	call @setPose
+	pop af
+@blink:
+	and $04
+	jp z,objectSetVisible82
+	jp objectSetInvisible
 
 @secretDoor:
 	jpab balladeFoule.door

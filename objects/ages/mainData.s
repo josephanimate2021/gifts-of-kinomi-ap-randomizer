@@ -4966,13 +4966,13 @@ group5MapeeObjectData:
 	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
 	obj_End
 group5MapefObjectData:
-	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans le mur du bas, à droite (Denis)
-	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; tout le monde : la foule, le bestiaire (code/ages/balladeFoule.s)
-	obj_Interaction INTERAC_BALLADE_CREUSE $30 $98 $b8 ; Marine
-	obj_Interaction INTERAC_BALLADE_CREUSE $31 $98 $a8 ; Zelda
-	obj_Interaction INTERAC_BALLADE_CREUSE $32 $98 $98 ; Tarkin
-	obj_Interaction INTERAC_BALLADE_OBJECT $49 $28 $18 ; les remerciements
-	obj_Interaction INTERAC_BALLADE_OBJECT $49 $28 $c8
-	obj_Interaction INTERAC_BALLADE_OBJECT $4b $18 $58 ; le music test
-	obj_Interaction INTERAC_BALLADE_OBJECT $4a $18 $98 ; le sound test
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite (Denis)
+	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; la foule, l'histoire, la question (code/ages/balladeFoule.s)
+	obj_Interaction INTERAC_BALLADE_CREUSE $31 $48 $68 ; Zelda
+	obj_Interaction INTERAC_BALLADE_CREUSE $30 $48 $78 ; Marine
+	obj_Interaction INTERAC_BALLADE_CREUSE $32 $48 $88 ; Tarkin
+	obj_Interaction INTERAC_BALLADE_CREUSE $33 $68 $78 ; le feu de camp
+	obj_Interaction INTERAC_BALLADE_OBJECT $49 $98 $d8 ; les remerciements, sur le panneau
+	obj_Interaction INTERAC_BALLADE_OBJECT $4b $98 $18 ; les musiques, dans un coquillage
+	obj_Interaction INTERAC_BALLADE_OBJECT $4a $98 $38 ; les bruitages, dans l'autre
 	obj_End

@@ -57,6 +57,7 @@ dispatch:
 	.dw @friend		; $30-$32 la salle secrète : Marine, Zelda, Tarkin (balladeFoule.s)
 	.dw @friend
 	.dw @friend
+	.dw @campfire		; $33 son feu de camp
 
 @creuse:
 	jpab balladeCreuse.main
@@ -114,6 +115,8 @@ dispatch:
 	jpab balladeFin.volleyDigit
 @friend:
 	jpab balladeFoule.friend
+@campfire:
+	jpab balladeFoule.campfire
 @volleyHeart:
 	jpab balladeFin.volleyHeart
 @follower:
