@@ -127,14 +127,14 @@ paletteData4098:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $12 $15 $1c
-	m_RGB16 $10 $12 $19
-	m_RGB16 $0e $10 $17
+	m_RGB16 $0f $12 $19
+	m_RGB16 $0e $11 $17
 	m_RGB16 $0a $0c $10
 
 	m_RGB16 $14 $17 $1f
 	m_RGB16 $12 $14 $1c
 	m_RGB16 $10 $13 $19
-	m_RGB16 $0e $11 $17
+	m_RGB16 $0f $11 $17
 
 	m_RGB16 $16 $19 $1f
 	m_RGB16 $13 $17 $1f
@@ -169,19 +169,19 @@ paletteData40d8:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $13 $11 $17
-	m_RGB16 $13 $0d $10
+	m_RGB16 $12 $0d $11
 	m_RGB16 $0f $09 $12
 	m_RGB16 $0c $05 $05
 
-	m_RGB16 $14 $15 $1c
+	m_RGB16 $14 $14 $1c
 	m_RGB16 $16 $0f $15
 	m_RGB16 $1a $0e $0b
 	m_RGB16 $16 $0c $0a
 
 	m_RGB16 $15 $19 $1d
 	m_RGB16 $0c $19 $1d
-	m_RGB16 $13 $14 $18
-	m_RGB16 $11 $0e $17
+	m_RGB16 $14 $14 $18
+	m_RGB16 $11 $0f $17
 
 paletteData4118:
 	m_RGB16 $15 $11 $02
@@ -4866,12 +4866,83 @@ paletteDataRexHit:
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $1f $1f $1f
 
+; BALLADE: la salle secrète (5:ef, tools/make_foule.py) : les palettes 2 à 4 du décor $2b, puis la foule :
+; le tapis, le noir, le bleu, le rouge ou l'orange, la crème
+paletteDataFoule:
+	m_RGB16 $11 $11 $09
+	m_RGB16 $1c $12 $00
+	m_RGB16 $10 $08 $02
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $1e $17 $0e
+	m_RGB16 $13 $0d $06
+	m_RGB16 $0a $07 $00
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $1c $19 $0f
+	m_RGB16 $11 $10 $09
+	m_RGB16 $08 $0a $06
+	m_RGB16 $00 $00 $00
+
+	m_RGB16 $0d $06 $0f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $03 $10 $1f
+	m_RGB16 $1f $1a $11
+
+	m_RGB16 $0d $06 $0f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $01 $05
+	m_RGB16 $1f $1a $11
+
+	m_RGB16 $0d $06 $0f
+	m_RGB16 $00 $00 $00
+	m_RGB16 $1f $0f $01
+	m_RGB16 $1f $1a $11
+
 paletteDataPassTree: ; l'Arbre-Passage : le vert des sprites (la palette 0), mais à lui (l'Anneau Caméléon
 	; recolore la palette 0 : la tunique de Link ; Denis : l'arbre devenait rose)
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $00 $00 $00
 	m_RGB16 $02 $15 $08
 	m_RGB16 $1f $1a $11
+
+paletteDataVolley: ; l'écran du volley (3:2c), les palettes 2 à 7 (tools/make_terrain_volley.py les vérifie)
+	; 2
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $08 $17 $06
+	m_RGB16 $01 $0c $05
+	; 3
+	m_RGB16 $1f $1b $11
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $1a $14 $0b
+	m_RGB16 $05 $03 $04
+	; 4
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $08 $17 $06
+	m_RGB16 $01 $0c $05
+	m_RGB16 $0f $08 $03
+	; 5
+	m_RGB16 $0f $18 $1f
+	m_RGB16 $03 $0b $19
+	m_RGB16 $0b $15 $1f
+	m_RGB16 $0f $08 $03
+	; 6
+	m_RGB16 $03 $0b $19
+	m_RGB16 $0b $15 $1f
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $0f $08 $03
+	; 7
+	m_RGB16 $1f $1b $11
+	m_RGB16 $0f $08 $03
+	m_RGB16 $1a $14 $0b
+	m_RGB16 $1f $1f $1f
+
+paletteDataVolleyBall: ; le ballon de volley : bleu, rouge, blanc
+	m_RGB16 $1f $1f $1f
+	m_RGB16 $02 $07 $18
+	m_RGB16 $1f $02 $04
+	m_RGB16 $1f $1f $1f
 
 paletteDataTarkin: ; Tarkin, les couleurs de Tarin dans Link's Awakening DX (PAL2 : noir, rouge, peau)
 	m_RGB16 $1f $1f $1f

@@ -709,7 +709,7 @@ tilesetData:
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x77
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x78
 	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x79
-	.db $0f $01 $00 $00 $00 $00 $00 $00 ; Tileset 0x7a
+	.db $1f, $04, UNIQUE_GFXH_NONE, GFXH_TILESET_INDOORS, PALH_BALLADE_FOULE, $15, $03, $ff ; Tileset 0x7a BALLADE: la salle secrète et sa foule (tools/make_foule.py)
 	.db $0f, $81, UNIQUE_GFXH_LYNNA_CITY_1, GFXH_TILESET_OVERWORLD_PRESENT, PALH_TILESET_LYNNA_CITY, $00, $02, $00 ; Tileset 0x7b BALLADE: Réel
 	.db $0f, $01, UNIQUE_GFXH_LYNNA_CITY_1, GFXH_TILESET_OVERWORLD_PRESENT, PALH_SONGE_GRELOT, $00, $00, $00 ; Tileset 0x7c BALLADE: Songe
 	.db $0f, $01, UNIQUE_GFXH_LYNNA_CITY_2, GFXH_TILESET_OVERWORLD_PAST, PALH_SONGE_VILLAGE, $0f, $00, $00 ; Tileset 0x7d BALLADE: Songe

@@ -3,8 +3,10 @@
 ; musiques qu'on a composées, sur l'île de Marine » ; « c'est Zelda qui doit nous dire si on veut
 ; écouter de la musique »). Zelda, en visite (balladeFin.zeldaVisit), l'ouvre : c'est le menu de voyage
 ; (MENU_BALLADE_VOYAGE ; la banque 2 est pleine) qui passe la main ici quand l'objet est elle.
-; Haut / Bas : l'air ; Gauche / Droite : huit d'un coup ; A : écouter ; B, Start ou Select : fini, la
-; musique de l'île revient.
+; Haut / Bas : l'air ; Gauche / Droite : huit d'un coup ; A : écouter ; B, Start ou Select : retour sur
+; l'île, et la chanson continue (Denis : « quand on fait B, on puisse retourner sur l'île et écouter la
+; chanson ») : wBalladeSong remplace la musique de l'île, dehors et chez Marine (roomMusic), jusqu'à ce
+; qu'on reprenne le bateau, ou qu'on choisisse la Ballade de la Mouette (celle de l'île).
 ;
 ; Les 32 noms ne tiennent pas ensemble en mémoire vidéo : huit places de 32 tuiles (banque 1), l'air n
 ; va dans la place n modulo 8. Une seule chose par image : la carte, ou deux noms (1 Ko). Un nom pas
@@ -15,9 +17,8 @@
 .define musicScroll wMenuUnionStart+1	; le premier air à l'écran (0-24)
 .define musicPlaying wMenuUnionStart+2	; l'air qu'on écoute ; $ff : aucun de la liste
 .define musicDirty wMenuUnionStart+3	; la carte est à refaire
-.define musicChanged wMenuUnionStart+4	; on a lancé un air : en partant, celui de l'île revient
-.define musicSlots wMenuUnionStart+5	; (8 octets) l'air dans chaque place ; $ff : rien
-.define musicRow wMenuUnionStart+13	; la ligne qu'on dessine
+.define musicSlots wMenuUnionStart+4	; (8 octets) l'air dans chaque place ; $ff : rien
+.define musicRow wMenuUnionStart+12	; la ligne qu'on dessine
 
 main:
 	call clearOam
@@ -165,19 +166,17 @@ main:
 @play:
 	ld a,$01
 	ld (musicDirty),a
-	ld (musicChanged),a
 	ld a,(musicCursor)
 	ld (musicPlaying),a
 	ld hl,musicNumbers
 	rst_addAToHl
 	ld a,(hl)
+	ld (wBalladeSong),a
+	ld (wActiveMusic2),a
+	ld (wActiveMusic),a
 	jp playSound
 
 @close:
-	ld a,(musicChanged)
-	or a
-	ld a,(wActiveMusic)
-	call nz,playSound
 	xor a
 	ld (wcbaa+1),a
 	ld a,SND_CLOSEMENU
@@ -465,5 +464,26 @@ main:
 	ld de,w2TilesetSprPalettes
 	ld b,$40
 	jp copyMemory
+
+;;
+; La musique d'une salle (bank1.s checkPlayRoomMusic) : sur l'île de Marine (les seules salles qui ont la
+; Ballade), celle qu'on a choisie ; dehors ailleurs, on est parti : plus rien de choisi
+roomMusic:
+	ld a,(wActiveMusic2)
+	cp MUS_BALLADE_THEME
+	jr z,@island
+	ld a,(wActiveGroup)
+	dec a
+	ret nz
+	ld (wBalladeSong),a
+	ret
+@island:
+	ld a,(wBalladeSong)
+	or a
+	ret z
+	cp $4c
+	ret nc
+	ld (wActiveMusic2),a
+	ret
 
 .include "code/ages/balladeMusiquesData.s"

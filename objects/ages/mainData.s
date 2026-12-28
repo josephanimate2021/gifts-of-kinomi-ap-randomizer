@@ -397,7 +397,6 @@ group3Map1bObjectData:
 group3Map1cObjectData:
 group3Map1dObjectData:
 group3Map1eObjectData:
-group3Map2cObjectData:
 group3Map2dObjectData:
 group3Map2fObjectData:
 group3Map30ObjectData:
@@ -4240,6 +4239,11 @@ group3Map2aObjectData:
 group3Map2bObjectData:
 	obj_Interaction INTERAC_BALLADE_CREUSE $25 $48 $28
 	obj_End
+group3Map2cObjectData:
+	obj_Interaction INTERAC_BALLADE_CREUSE $16 $08 $08 ; le volley
+	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $0c ; le score de Link
+	obj_Interaction INTERAC_BALLADE_CREUSE $2e $0a $94 ; le score de Marine
+	obj_End
 group3Map5eObjectData:
 	obj_Interaction $47 $03 $28 $50 ; le bouclier (50 ; puis le bouclier de fer 150, le miroir 300)
 	obj_Interaction $47 $09 $28 $68 ; la fée en bouteille (60)
@@ -4962,18 +4966,13 @@ group5MapeeObjectData:
 	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
 	obj_End
 group5MapefObjectData:
-	obj_Interaction INTERAC_BALLADE_OBJECT $48 $88 $78 ; le miroir du retour
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans le mur du bas, à droite (Denis)
+	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; tout le monde : la foule, le bestiaire (code/ages/balladeFoule.s)
+	obj_Interaction INTERAC_BALLADE_CREUSE $30 $98 $b8 ; Marine
+	obj_Interaction INTERAC_BALLADE_CREUSE $31 $98 $a8 ; Zelda
+	obj_Interaction INTERAC_BALLADE_CREUSE $32 $98 $98 ; Tarkin
 	obj_Interaction INTERAC_BALLADE_OBJECT $49 $28 $18 ; les remerciements
 	obj_Interaction INTERAC_BALLADE_OBJECT $49 $28 $c8
 	obj_Interaction INTERAC_BALLADE_OBJECT $4b $18 $58 ; le music test
 	obj_Interaction INTERAC_BALLADE_OBJECT $4a $18 $98 ; le sound test
-	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; le bestiaire
-	obj_SpecificEnemyA $00 ENEMY_LYNEL $00 $58 $28
-	obj_SpecificEnemyA     ENEMY_SWORD_DARKNUT $00 $58 $58
-	obj_SpecificEnemyA     ENEMY_MASKED_MOBLIN $00 $58 $98
-	obj_SpecificEnemyA     ENEMY_STALFOS $00 $58 $c8
-	obj_SpecificEnemyA     ENEMY_OCTOROK $00 $78 $28
-	obj_SpecificEnemyA     ENEMY_GHINI $00 $78 $58
-	obj_SpecificEnemyA     ENEMY_ROPE $00 $78 $98
-	obj_SpecificEnemyA     ENEMY_KEESE $00 $78 $c8
 	obj_End

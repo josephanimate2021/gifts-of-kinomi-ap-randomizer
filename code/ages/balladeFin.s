@@ -603,16 +603,10 @@ islandMarine:
 	ret
 
 @idle:
-	; pendant une partie de volley, elle est sur le terrain ($18) : celle-ci se cache
+	; (on part jouer au volley)
 	ld a,(wBalladeVolleyState)
 	or a
-	ld h,d
-	ld l,Interaction.visible
-	set 7,(hl)
-	jr z,+
-	res 7,(hl)
-	ret
-+
+	ret nz
 	; solide : Link ne lui passe pas à travers (Denis, 1:5c)
 	call objectPreventLinkFromPassing
 	; de temps en temps, elle chante la Ballade du Poisson-Rêve
@@ -677,7 +671,12 @@ islandMarine:
 	ld e,Interaction.state
 	ld a,$01
 	ld (de),a
+	; les règles ; Zelda arbitre, si on l'a invitée
+	ld a,GLOBALFLAG_BALLADE_ZELDA
+	call checkGlobalFlag
 	ld bc,TX_5b11
+	jp nz,showText
+	ld bc,TX_5c50
 	jp showText
 +
 	dec a
@@ -691,8 +690,19 @@ islandMarine:
 	ld bc,TX_5b24
 	jp showText
 @chat:
-	; parler : une de ses phrases, au hasard
+	; parler : le reflet du développeur, d'abord (TX_5c4f : la salle secrète, tant qu'on ne l'a pas
+	; trouvée ; une fois par visite), puis une de ses phrases, au hasard
 	call interactionIncState
+	ld a,(wGroup5RoomFlags+$ef)
+	and ROOMFLAG_VISITED
+	jr nz,+
+	ld h,d
+	ld l,Interaction.var3b
+	bit 7,(hl)
+	ld bc,TX_5c4f
+	set 7,(hl)
+	jp z,showText
++
 	call getRandomNumber
 	and $03
 	add <TX_5b19
@@ -756,14 +766,16 @@ shell:
 
 @idle:
 	call objectPreventLinkFromPassing
-	; l'appel fini (plus de texte) : la musique de l'île revient
+	; l'appel fini (plus de texte) : la musique de l'île revient (ou celle qu'on a choisie)
 	ld a,(wTextIsActive)
 	or a
 	jr nz,+
+	ld a,(wActiveMusic2)
+	ld b,a
 	ld a,(wActiveMusic)
-	cp MUS_BALLADE_BERCEUSE
-	jr nz,+
-	ld a,MUS_BALLADE_THEME
+	cp b
+	jr z,+
+	ld a,b
 	ld (wActiveMusic),a
 	call playSound
 +
@@ -854,11 +866,12 @@ shell:
 
 ;;
 ; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
-; téléphone) : immobile, solide ; A : « On écoute de la musique ? » (Denis : « c'est Zelda qui doit nous
-; dire si on veut écouter de la musique »).
-; Oui : la liste (balladeMusiques.s), en plein écran ; au retour, tant que la salle derrière le miroir
-; n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il reste une salle cachée, non ? »).
-; Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
+; téléphone) : immobile, solide ; A : « On fait quoi ? » (Denis : « c'est Zelda qui doit nous dire si on
+; veut écouter de la musique » ; « Zelda c'est une cérébrale, il faudrait un picross pour elle »).
+; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran ; au
+; retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il
+; reste une salle cachée, non ? »). Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
+; var38 : l'écran choisi (0 ou 1) ; var39 : les picross finis en y entrant
 zeldaVisit:
 	ld e,Interaction.state
 	ld a,(de)
@@ -878,13 +891,25 @@ zeldaVisit:
 	jr z,@idle
 	dec a
 	jr z,@answer
+	dec a
+	jr z,@open
 
-	; la liste est refermée
+	; l'écran est refermé
 	ld a,(wOpenedMenuType)
 	or a
 	ret nz
 	ld (wDisabledObjects),a
 	call @backToIdle
+	; la 20e grille, pour la première fois
+	ld e,Interaction.var39
+	ld a,(de)
+	cp $14
+	jr nc,+
+	ld a,(wBalladePicross)
+	cp $14
+	ld bc,TX_5c5a
+	jp nc,showText
++
 	call @secretFound
 	ret nz
 	ld bc,TX_5c4d
@@ -898,16 +923,41 @@ zeldaVisit:
 	xor a
 	ld (de),a
 	call interactionIncState
+	; tant qu'aucune grille n'est finie, elle présente son carnet de picross
 	ld bc,TX_5c4c
+	ld a,(wBalladePicross)
+	or a
+	jp nz,showText
+	ld c,<TX_5c5f
 	jp showText
 
 @answer:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	; la musique (0), les picross (1 ; la règle, tant qu'on n'en a fini aucun), ou rien
 	ld a,(wSelectedTextOption)
+	cp $02
+	jr nc,@chat
+	ld e,Interaction.var38
+	ld (de),a
+	ld b,a
+	inc e
+	ld a,(wBalladePicross)
+	ld (de),a
+	call interactionIncState
+	ld a,(wBalladePicross)
 	or a
-	jr nz,@chat
+	ret nz
+	or b
+	ret z
+	ld bc,TX_5c59
+	jp showText
+
+@open:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
 	call interactionIncState
 	ld a,$91
 	ld (wDisabledObjects),a
@@ -1125,325 +1175,695 @@ createFinPuffAt:
 
 
 ; ==================================================================================================
-; Le volley contre Marine (1:5c) : le terrain ($16) arbitre ; le ballon ($17) ; Marine ($18).
-; Vu de côté, comme Blobby Volley (Denis) : Link et Marine restent sur la ligne de fond (y = VOLLEY_Y),
-; chacun dans sa moitié (le filet au milieu, x = VOLLEY_NET) ; le ballon a une hauteur (z) et une
-; ombre. Il rebondit sur la tête de celui qui est dessous ; s'il touche le sol, le point est pour
-; l'autre. On saute pour smasher : Link avec la Cape de Roc (la plume), Marine toute seule.
-; Premier à 5 points.
-; wBalladeVolleyState : 0 rien, 1 la partie commence, 2 en jeu, 3 un point, 4 fini
-; wBalladeVolleyScore : Link, Marine
+; Le volley contre Marine : l'arbitrage ($16, dans 1:5c et 3:2c), le ballon ($17), Marine ($18), Zelda
+; arbitre ($2d), les chiffres du score ($2e), les cœurs ($2f). Refait le 28/12/2026, tout simple, comme
+; Blobby Volley (Denis : « tu vois bien qu'y a pas de fioritures ») : sur la plage (1:5c), Marine dit les
+; règles ; la partie a son écran à elle (3:2c, tools/make_terrain_volley.py), vu de côté : le ciel, la
+; mer, le sable, un poteau au milieu, le score en haut dans les coins.
+;
+; Link et Marine restent au sol (y = VOLLEY_Y), chacun dans son camp ; le ballon a une hauteur et une
+; ombre. Il rebondit sur la tête de celui qui est dessous, et part selon l'endroit où il le touche (vers
+; l'arrière de la tête : court, vers l'avant : loin). Le poteau monte jusqu'au milieu de l'écran (Denis :
+; « le filet fait la moitié de l'écran sur Blobby ») ; le saut est haut et flotte un peu ; en haut du
+; saut, on smashe : plus vite et plus à plat.
+; Les règles (Denis : « 2 toucher c'est mort, c'est l'autre qui a le point ») : une touche par camp ; la
+; deuxième de suite, ou le ballon dans le sable de son camp : le point est pour l'autre, qui sert.
+; Premier à VOLLEY_WIN. Link gagne : un double bisou, des cœurs, et sa vie remonte (« rien, c'est tout »).
+;
+; wBalladeVolleyState : 0 rien, 1 les règles à l'écran, 2 on y va (fondu), 3 l'écran apparaît, 4 en jeu,
+;                       5 un point, 6 fini (Marine parle), 7 on rentre (fondu), 8 le bisou
+; wBalladeVolleyScore : Link, Marine ; wBalladeVolleyServe : 1 Link sert (il a marqué), 0 Marine
 ; ==================================================================================================
-.define VOLLEY_Y	$58
-.define VOLLEY_NET	$48	; le filet : la colonne 4 (story/salles/ile_marine.txt)
-.define VOLLEY_WIN	5
+.define VOLLEY_Y		$68
+.define VOLLEY_NET		$50	; le poteau
+.define VOLLEY_NET_HEIGHT	44
+.define VOLLEY_SMASH		24	; à cette hauteur de saut
+.define VOLLEY_WIN		5
+.define VOLLEY_LINK_MIN		$0a
+.define VOLLEY_LINK_MAX		$42
+.define VOLLEY_MARINE_MIN	$5e
+.define VOLLEY_MARINE_MAX	$96
+.define VOLLEY_LINK_SERVE	$28
+.define VOLLEY_MARINE_SERVE	$78
+.define VOLLEY_UMPIRE_Y		$37	; Zelda, sur sa chaise haute, derrière le poteau
+.define VOLLEY_UMPIRE_X		$60
 
 ;;
-; Le terrain ($16)
+; Le déroulement ($16). var30 le temps qui reste (après un point, pendant le bisou), var31 Link est en l'air
 volley:
-	; En entrant dans la salle : pas de partie. (Link s'endormait avec la Lanterne, ou mourait, en
-	; plein match : au retour, plus de ballon ni de Marine, et il restait colle a la ligne de fond)
+	ld a,(wActiveGroup)
+	cp $03
+	jr z,@match
+
+; Sur la plage (1:5c) : les règles lues, on y va
 	ld e,Interaction.state
 	ld a,(de)
 	or a
 	jr nz,+
+	; en entrant dans la salle : pas de partie
 	call interactionIncState
 	xor a
+	ld (wLinkTurningDisabled),a
 	ld (wBalladeVolleyState),a
 	ret
 +
 	ld a,(wBalladeVolleyState)
-	rst_jumpTable
-	.dw @nothing
-	.dw @start
-	.dw @playing
-	.dw @point
-	.dw @nothing
-
-@nothing:
-	ret
-
-@start:
+	dec a
+	ret nz
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+	ld a,$02
+	ld bc,$832c
+	ld l,$72
+; Fondu vers la salle bc, à la case l ; wBalladeVolleyState = a
+@warp:
+	ld (wBalladeVolleyState),a
+	ld a,b
+	ld (wWarpDestGroup),a
+	ld a,c
+	ld (wWarpDestRoom),a
+	ld a,l
+	ld (wWarpDestPos),a
 	xor a
-	ld (wBalladeVolleyScore),a
-	ld (wBalladeVolleyScore+1),a
-	; Marine sur le terrain, et le ballon (Link sert)
-	ld hl,(VOLLEY_Y << 8) | $78
+	ld (wDisabledObjects),a
+	ld (wWarpTransition),a
+	ld a,$03
+	ld (wWarpTransition2),a
+	ret
+
+; Le match (3:2c)
+@match:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,@run
+	call interactionIncState
+	; Chacun à sa place, derrière le fondu
+	ld hl,wBalladeVolleyScore
+	xor a
+	ldi (hl),a
+	ldi (hl),a
+	ld (hl),$01		; (Link sert : wBalladeVolleyServe)
+	ld a,$03
+	ld (wBalladeVolleyState),a
+	ld a,VOLLEY_LINK_SERVE
+	ld (w1Link.xh),a
+	ld hl,(VOLLEY_Y<<8)|VOLLEY_MARINE_SERVE
 	ld b,$18
 	call createFinObjectAt
-	ld a,$01
-	ld (wBalladeVolleyServe),a
-	call @serve
-	ld a,$02
-	ld (wBalladeVolleyState),a
-	ret
+	; Zelda arbitre, derrière le filet (« comme dans Mario Tennis »), si on l'a invitée
+	ld a,GLOBALFLAG_BALLADE_ZELDA
+	call checkGlobalFlag
+	ld hl,(VOLLEY_UMPIRE_Y<<8)|VOLLEY_UMPIRE_X
+	ld b,$2d
+	call nz,createFinObjectAt
+@run:
+	call @keepLink
+	ld a,(wBalladeVolleyState)
+	sub $03
+	rst_jumpTable
+	.dw @ready
+	.dw @nothing
+	.dw @point
+	.dw @over
+	.dw @nothing
+	.dw @kiss
 
-@serve:
-	ld a,(wBalladeVolleyServe)
-	or a
-	ld l,$28
-	jr nz,+
-	ld l,$78
-+
-	ld h,VOLLEY_Y
-	ld b,$17
-	jp createFinObjectAt
-
-@playing:
-	; Link reste sur la ligne de fond, dans sa moitié
+; Link : rien que la plume (Denis : « juste la plume »), sur sa ligne, dans son camp ; il regarde
+; toujours Marine, même en reculant (Denis : « ils doivent se faire face »)
+@keepLink:
+	callab balladeCreuse.setFeatherLoadout
 	ld a,VOLLEY_Y
 	ld (w1Link.yh),a
-	ld a,(w1Link.xh)
-	cp $10
+	ld hl,w1Link.xh
+	ld a,(hl)
+	cp VOLLEY_LINK_MIN
 	jr nc,+
-	ld a,$10
+	ld (hl),VOLLEY_LINK_MIN
 +
-	cp VOLLEY_NET-$08
+	cp VOLLEY_LINK_MAX+1
 	jr c,+
-	ld a,VOLLEY_NET-$08
+	ld (hl),VOLLEY_LINK_MAX
 +
-	ld (w1Link.xh),a
+	; son saut (Denis : « un peu flottant ») : il part plus vite (-$260, 38 pixels de haut) et retombe plus
+	; doucement ($13 au lieu de $20)
+	ld a,(wLinkInAir)
+	or a
+	ld e,Interaction.var31
+	jr z,@onGround
+	ld a,(de)
+	or a
+	ld hl,w1Link.speedZ
+	jr nz,+
+	inc a
+	ld (de),a
+	ld a,<(-$260)
+	ldi (hl),a
+	ld (hl),>(-$260)
+	jr ++
++
+	ld a,(hl)
+	sub $0d
+	ldi (hl),a
+	ld a,(hl)
+	sbc $00
+	ld (hl),a
+	jr ++
+@onGround:
+	ld (de),a
+++
+	ld a,(wBalladeVolleyState)
+	cp $08
+	ld b,DIR_DOWN		; (le bisou : il nous regarde)
+	jr z,+
+	ld b,DIR_RIGHT
++
+	ld a,$80
+	ld (wLinkTurningDisabled),a
+	ld a,b
+	ld (w1Link.direction),a
+@nothing:
 	ret
 
-; Un point : le score, puis on sert à nouveau (ou c'est fini)
+@ready:
+	; (la barre du haut s'est dessinée avant la plume : encore)
+	ld a,(wFrameCounter)
+	and $07
+	jr nz,+
+	dec a
+	ld (wStatusBarNeedsRefresh),a
++
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+@serve:
+	; le ballon attend un instant en l'air, au-dessus de celui qui sert
+	ld a,(wBalladeVolleyServe)
+	or a
+	ld c,VOLLEY_LINK_SERVE
+	jr nz,+
+	ld c,VOLLEY_MARINE_SERVE
++
+	ld e,Interaction.var30
+	ld a,75
+	ld (de),a
+	ld a,$04
+	ld (wBalladeVolleyState),a
+	call findVolleyBall
+	jr z,+
+	ld h,VOLLEY_Y
+	ld l,c
+	ld b,$17
+	jp createFinObjectAt
++
+	ld l,Interaction.state
+	ld (hl),$00
+	ld l,Interaction.xh
+	ld (hl),c
+	ret
+
 @point:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld h,d
+	ld l,Interaction.var30
+	dec (hl)
+	jr z,@next
+	; Marine a marqué : elle se moque (Denis : « elle se fout de notre gueule, c'est son caractère »)
+	ld a,(hl)
+	cp 30
+	ret nz
+	ld a,(wBalladeVolleyServe)
+	or a
+	ret nz
+	ld a,(wBalladeVolleyScore+1)
+	cp VOLLEY_WIN
+	ret nc
+	dec a
+	add a
+	ld c,a
+	call getRandomNumber
+	and $01
+	add c
+	add <TX_5c51
+	ld c,a
+	ld b,>TX_5c51
+	jp showText
+@next:
+	ld bc,TX_5b12
+	ld a,(wBalladeVolleyScore)
+	cp VOLLEY_WIN
+	jr nc,+
+	ld bc,TX_5b13
+	ld a,(wBalladeVolleyScore+1)
+	cp VOLLEY_WIN
+	jr c,@serve
++
+	ld a,$06
+	ld (wBalladeVolleyState),a
+	jp showText
+
+@over:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
 	ld a,(wBalladeVolleyScore)
 	cp VOLLEY_WIN
-	jr nc,@linkWins
-	ld a,(wBalladeVolleyScore+1)
-	cp VOLLEY_WIN
-	jr nc,@marineWins
-	call @serve
-	ld a,$02
+	jr c,@leave
+	; Link a gagné : elles viennent à côté de lui
+	ld a,DISABLE_LINK
+	ld (wDisabledObjects),a
+	ld a,$08
 	ld (wBalladeVolleyState),a
-	ret
-@linkWins:
-	ld bc,TX_5b12
-	jr @over
-@marineWins:
-	ld bc,TX_5b13
-@over:
-	ld a,$04
-	ld (wBalladeVolleyState),a
-	call showText
-	; (Marine, sur le terrain, s'en va ; celle qui parle revient)
-	xor a
-	ld (wBalladeVolleyState),a
+	ld e,Interaction.var30
+	ld a,240
+	ld (de),a
 	ret
 
+; Le double bisou (Denis : « un double bisou à gagner, qui fait juste monter nos cœurs ») : d'un côté,
+; de l'autre, deux cœurs s'envolent, sa vie se remplit
+@kiss:
+	ld h,d
+	ld l,Interaction.var30
+	dec (hl)
+	ld a,(hl)
+	jr z,@leave
+	ld c,$09
+	cp 110
+	jr z,@heart
+	ld c,-$09
+	cp 80
+	ret nz
+	call @heart
+	ld a,TREASURE_HEART_REFILL
+	ld c,$40
+	jp giveTreasure
+@heart:
+	ld a,(w1Link.xh)
+	add c
+	ld l,a
+	ld h,VOLLEY_Y-$10
+	ld b,$2f
+	call createFinObjectAt
+	ld a,SND_GAINHEART
+	jp playSound
+
+; On rentre sur la plage, à côté de Marine ; Link y retrouve ses objets (objectLoading.s)
+@leave:
+	ld a,$07
+	ld bc,$815c
+	ld l,$37
+	jp @warp
+
 ;;
-; Le ballon ($17) : var30-31 hauteur (8.8), var32 vitesse en hauteur (1/16 de pixel par image),
-; var33 vitesse en x
+; Un point pour b (1 Link, 2 Marine) : le score, et il servira
+volleyPoint:
+	ld hl,wBalladeVolleyScore
+	ld a,b
+	dec a
+	jr z,+
+	inc hl
++
+	inc (hl)
+	xor $01
+	ld (wBalladeVolleyServe),a
+	ld a,$05
+	ld (wBalladeVolleyState),a
+	ld a,SND_WHISTLE
+	jp playSound
+
+;;
+; Le ballon ($17) : var30-31 sa hauteur (8.8), var32 sa vitesse en hauteur (1/16 de pixel par image),
+; var33-34 sa vitesse en x (8.8), var35 qui l'a touché (0 personne, 1 Link, 2 Marine), var36 le x où il
+; retombera à hauteur de tête, var37 le nombre de touches, var38 l'angle, var39 l'attente du service,
+; var3a un smash, var3b le temps avant qu'une deuxième touche compte, var3e-3f l'image montrée
 volleyBall:
+	ld a,(wBalladeVolleyState)
+	or a
+	jp z,interactionDelete
 	ld e,Interaction.state
 	ld a,(de)
 	or a
 	jr nz,@run
 	call finObjectInit
+	call objectSetVisiblec1
+	ld a,PALH_BALLADE_BALL
+	call loadPaletteHeader
 	ld h,d
+	ld l,Interaction.var30
+	ld b,$10
+	xor a
+-
+	ldi (hl),a
+	dec b
+	jr nz,-
 	ld l,Interaction.var31
-	ld (hl),40		; à 40 pixels de haut
-	inc l
-	ld (hl),$00		; il tombe
-	inc l
-	ld (hl),$00
-	ret
+	ld (hl),60
+	ld l,Interaction.var39
+	ld (hl),40
+	jp @draw
 
 @run:
-	ld a,(wBalladeVolleyState)
-	cp $02
-	jp nz,interactionDelete
-	ld a,(wTextIsActive)
-	or a
-	ret nz
-	; la pesanteur
 	ld h,d
+	ld l,Interaction.var3b
+	ld a,(hl)
+	or a
+	jr z,+
+	dec (hl)
++
+	ld l,Interaction.var39
+	ld a,(hl)
+	or a
+	jr z,+
+	dec (hl)
+	jp @draw
++
+	; la pesanteur ; hauteur += vitesse / 16 (en 8.8 : vitesse x 16)
 	ld l,Interaction.var32
 	dec (hl)
 	ld a,(hl)
-	; hauteur += vitesse / 16 (en 8.8 : vitesse x 16)
 	ld c,a
-	ld b,$00
-	bit 7,a
-	jr z,+
-	dec b
-+
-	; bc = vitesse (signée), x 16
+	rlca
+	sbc a
+	ld b,a
+	ld a,$04
+-
 	sla c
 	rl b
-	sla c
-	rl b
-	sla c
-	rl b
-	sla c
-	rl b
+	dec a
+	jr nz,-
 	ld l,Interaction.var30
 	ld a,(hl)
 	add c
 	ldi (hl),a
 	ld a,(hl)
 	adc b
-	ld (hl),a		; var31 : la hauteur (pixels)
+	ld (hl),a
 	bit 7,a
-	jr nz,@ground
+	call nz,@ground
+	; en x (b : où il était)
+	ld h,d
+	ld l,Interaction.var33
+	ld a,(hl)
+	inc l
+	ld c,(hl)
+	ld l,Interaction.xh
+	ld b,(hl)
+	dec l
+	add (hl)
+	ldi (hl),a
+	ld a,(hl)
+	adc c
+	ld (hl),a
+	; le filet : il s'y arrête, et retombe du côté d'où il vient
+	ld c,a
+	ld l,Interaction.var31
+	ld a,(hl)
+	cp VOLLEY_NET_HEIGHT
+	jr nc,@noNet
+	ld a,b
+	cp VOLLEY_NET
+	sbc a
+	ld b,a
+	ld a,c
+	cp VOLLEY_NET
+	sbc a
+	cp b
+	jr z,@noNet
+	ld a,b
 	or a
+	ld a,VOLLEY_NET-$0a
 	jr nz,+
+	ld a,VOLLEY_NET+$0a
++
+	ld l,Interaction.xh
+	ld (hl),a
+	ld l,Interaction.var33
+	xor a
+	ldi (hl),a
+	ld (hl),a
+	ld a,SND_CLINK
+	call playSound
+@noNet:
+	; il tourne, dans le sens où il va : la vitesse / 32
+	ld h,d
+	ld l,Interaction.var33
+	ld c,(hl)
+	inc l
+	ld a,(hl)
+	sla c
+	rla
+	sla c
+	rla
+	sla c
+	rla
+	ld l,Interaction.var38
+	add (hl)
+	ld (hl),a
+	; une tête dessous ? Il tombe, et la partie est en cours
+	ld a,(wBalladeVolleyState)
+	cp $04
+	jr nz,@draw
 	ld l,Interaction.var32
 	bit 7,(hl)
-	jr nz,@ground
-+
-	; en x
-	ld l,Interaction.var33
-	ld b,(hl)
-	ld l,Interaction.xh
-	ld a,(hl)
-	add b
-	ld (hl),a
-	; les bords : il rebondit
-	cp $0c
-	jr c,@bounceX
-	cp $95
-	jr c,+
-@bounceX:
-	ld l,Interaction.var33
-	ld a,(hl)
+	jr z,@draw
+	ld a,(w1Link.zh)
 	cpl
 	inc a
-	ld (hl),a
-+
-	; le filet (haut de 20 pixels) : il rebondit
+	ld c,a			; la hauteur du saut
+	ld a,(w1Link.xh)
+	ld b,$01
+	call @head
+	jr c,@draw
+	ld a,(wBalladeVolleyMarineJump)
+	ld c,a
+	ld a,(wBalladeVolleyMarineX)
+	ld b,$02
+	call @head
+
+@draw:
 	ld h,d
 	ld l,Interaction.var31
 	ld a,(hl)
-	cp 20
-	jr nc,+
-	ld l,Interaction.xh
-	ld a,(hl)
-	sub VOLLEY_NET-$04
-	cp $08
-	jr nc,+
-	ld l,Interaction.var33
-	ld a,(hl)
-	cpl
-	inc a
-	ld (hl),a
-	ld l,Interaction.xh
-	ld a,(hl)
-	cp VOLLEY_NET
-	ld a,VOLLEY_NET-$05
-	jr c,++
-	ld a,VOLLEY_NET+$05
-++
-	ld (hl),a
-+
-	; on le dessine en l'air
-	ld h,d
-	ld l,Interaction.var31
-	ld a,(hl)
-	ld (wBalladeVolleyBallHeight),a
 	cpl
 	inc a
 	ld l,Interaction.zh
 	ld (hl),a
-	; une tête dessous ? Link (il saute avec la Cape de Roc), puis Marine (elle saute aussi)
-	ld a,(w1Link.zh)
-	bit 7,a
-	jr nz,+
-	xor a
+	; l'image : huit huitièmes de tour, les quatre derniers la tête en bas (l'animation 7)
+	ld l,Interaction.var38
+	ld a,(hl)
+	swap a
+	rrca
+	and $07
+	ld b,a
+	and $03
+	add a
+	add a
+	call showRelativeTile
+	ld l,Interaction.var3f
+	ld a,b
+	and $04
+	cp (hl)
+	ret z
+	ld (hl),a
+	or a
+	jr z,+
+	ld a,$07
 +
+	jp interactionSetAnimation
+
+; Il touche le sable : le point est pour l'autre camp ; il rebondit encore un peu
+@ground:
+	ld h,d
+	ld l,Interaction.var30
+	xor a
+	ldi (hl),a
+	ldi (hl),a
+	ld a,(hl)
 	cpl
 	inc a
-	ld c,a			; c = la hauteur de son saut
-	ld a,(w1Link.xh)
-	ld b,$01
-	call @head
-	ret c
-	ld a,(wBalladeVolleyMarineJump)
-	ld c,a
-	ld a,(wBalladeVolleyMarineX)
-	ld b,$ff
-	jp @head
-
-; Le ballon touche le sol : le point est pour l'autre
-@ground:
-	ld a,SND_BOMB_LAND
-	call playSound
-	ld h,d
-	ld l,Interaction.xh
-	ld a,(hl)
-	cp VOLLEY_NET
-	ld hl,wBalladeVolleyScore+1	; chez Link : point pour Marine
-	ld b,$00
-	jr c,+
-	ld hl,wBalladeVolleyScore	; chez Marine : point pour Link
-	ld b,$01
-+
-	inc (hl)
-	ld a,b
-	ld (wBalladeVolleyServe),a
-	ld a,$03
-	ld (wBalladeVolleyState),a
-	; le score : Link \num1, Marine \num2
-	ld a,(wBalladeVolleyScore)
-	ld (wTextNumberSubstitution),a
-	ld a,(wBalladeVolleyScore+1)
-	ld ($cbaa),a
+	srl a
+	cp $05
+	jr nc,+
 	xor a
-	ld (wTextNumberSubstitution+1),a
-	ld ($cbab),a
-	ld bc,TX_5b18
-	call showText
-	jp interactionDelete
++
+	ldi (hl),a	; (var32)
+	inc l
+	sra (hl)
+	dec l
+	rr (hl)
+	or a
+	ld a,SND_BOMB_LAND
+	call nz,playSound
+	ld a,(wBalladeVolleyState)
+	cp $04
+	ret nz
+	ld e,Interaction.xh
+	ld a,(de)
+	cp VOLLEY_NET
+	ld b,$02
+	jp c,volleyPoint
+	dec b
+	jp volleyPoint
 
 ;;
-; Une tête sous le ballon ? a = son x, b = le sens du renvoi (1 vers la droite, $ff vers la gauche),
-; c = la hauteur de son saut. En sautant, on smashe : plus vite, plus à plat.
-; @param[out]	cflag	set s'il rebondit
+; Une tête sous le ballon ? a = son x, b = qui (1 Link, 2 Marine), c = la hauteur de son saut
+; @param[out]	cflag	set s'il l'a touché
 @head:
 	ld h,d
 	ld l,Interaction.xh
-	sub (hl)
+	ld e,a
+	ld a,(hl)
+	sub e
+	ld e,a			; e = de combien le ballon est à droite de sa tête
 	call finAbs
 	cp $0c
 	ret nc			; trop loin
 	ld l,Interaction.var31
 	ld a,(hl)
 	sub c
-	jr c,@noHead		; sous ses pieds
-	cp 20
+	jr c,@noHead
+	cp $10
 	ret nc			; trop haut
-	ld l,Interaction.var32
-	bit 7,(hl)
-	jr z,@noHead		; il monte : rien
-	; il rebondit : vers le haut, et vers l'autre camp
-	ld a,c
-	cp $06
-	jr nc,@smash
-	ld (hl),$28
-	ld l,Interaction.var33
-	ld (hl),b
-	sla (hl)
-	jr +
-@smash:
-	ld (hl),$1c
-	ld l,Interaction.var33
+	cp $03
+	jr c,@noHead		; à ses pieds
+	ld l,Interaction.var35
+	ld a,(hl)
+	cp b
+	jr nz,@fair
+	; sa deuxième touche de suite : le point est pour l'autre
+	ld l,Interaction.var3b
+	ld a,(hl)
+	or a
+	jr nz,@noHead
 	ld a,b
-	add a
-	add b
-	ld (hl),a		; 3 pixels par image
-+
-	ld a,SND_SWORDSLASH
-	call playSound
+	xor $03
+	ld b,a
+	call volleyPoint
+	ld h,d
+	ld l,Interaction.var32
+	ld (hl),$10
 	scf
 	ret
 @noHead:
 	and a
+	ret
+
+@fair:
+	ld (hl),b
+	ld l,Interaction.var37
+	inc (hl)
+	ld l,Interaction.var3b
+	ld (hl),30
+	; en haut de son saut : un smash
+	ld a,c
+	cp VOLLEY_SMASH
+	ld l,Interaction.var3a
+	ld (hl),$00
+	ld l,Interaction.var32
+	ld (hl),$32
+	ld c,$05
+	ld a,SND_JUMP
+	jr c,+
+	ld (hl),$08
+	ld l,Interaction.var3a
+	ld (hl),$01
+	ld c,$06
+	ld a,SND_STRIKE
++
+	call playSound
+	; où il va tomber : Link, selon l'endroit de sa tête ; Marine, au hasard
+	ld a,b
+	dec a
+	jr nz,+
+	ld a,e
+	add $0c
+	srl a
+	ld hl,@linkTargets
+	jr ++
++
+	call getRandomNumber
+	and $07
+	ld hl,@marineTargets
+++
+	rst_addAToHl
+	ld a,(hl)
+	; la vitesse : la distance x 2,5 (une cloche : 100 images de vol), x 6 (un smash : 43 images)
+	ld h,d
+	ld l,Interaction.xh
+	sub (hl)
+	ld b,a			; b = le sens (bit 7 : vers la gauche)
+	call finAbs
+	push de
+	ld e,a
+	ld d,$00
+	ld hl,$0000
+	push bc
+-
+	add hl,de
+	dec c
+	jr nz,-
+	pop bc
+	push bc
+	ld a,c
+	cp $05
+	jr nz,+
+	srl h
+	rr l
++
+	pop bc
+	bit 7,b
+	jr z,+
+	ld a,l
+	cpl
+	ld l,a
+	ld a,h
+	cpl
+	ld h,a
+	inc hl
++
+	ld a,e			; la distance
+	ld b,h
+	ld c,l
+	pop de
+	ld h,d
+	ld l,Interaction.var33
+	ld (hl),c
+	inc l
+	ld (hl),b
+	; à hauteur de tête : tout le chemin
+	bit 7,b
+	jr z,+
+	cpl
+	inc a
++
+	ld l,Interaction.xh
+	add (hl)
+	ld l,Interaction.var36
+	ld (hl),a
+	scf
+	ret
+
+; De l'arrière de la tête de Link à l'avant (tout à l'arrière : le filet)
+@linkTargets:
+	.db $50 $5e $62 $66 $6b $70 $75 $7b $81 $87 $8d $92
+@marineTargets:
+	.db $0f $15 $1b $22 $28 $2e $35 $3e
+
+;;
+; Montre l'image a (en tuiles) de l'objet, en relatif : le jeu recale oamTileIndexBase selon la place des
+; images en mémoire vidéo. var3e l'image montrée. Rend h = d
+showRelativeTile:
+	ld h,d
+	ld l,Interaction.var3e
+	ld c,(hl)
+	ld (hl),a
+	sub c
+	ld l,Interaction.oamTileIndexBase
+	add (hl)
+	ld (hl),a
 	ret
 
 finAbs:
@@ -1454,107 +1874,247 @@ finAbs:
 	ret
 
 ;;
-; Marine sur le terrain ($18) : elle court sous le ballon quand il est dans sa moitié, et saute
-; quand il tombe vers elle. var30 la hauteur de son saut, var31 sa vitesse vers le haut
+; Marine sur le terrain ($18) : elle lit où le ballon va tomber (en se trompant un peu), y court après un
+; temps de réaction, et parfois saute pour smasher (plus souvent quand Link mène).
+; var31 où elle en est de son saut, var32 son temps de réaction, var33 où elle va, var34 la dernière touche
+; vue, var35 1 : elle va smasher, var36 où le ballon va tomber, d'après elle
+; Link a gagné : elle va lui faire un bisou
 volleyMarine:
-	call finObjectInit
 	ld a,(wBalladeVolleyState)
 	or a
-	jp z,@leave
-	cp $04
-	jp z,@leave
-	ld h,d
-	ld l,Interaction.yh
-	ld (hl),VOLLEY_Y
-	; le ballon : où courir
-	ld b,$78
-	call findBallX
 	jr nz,+
-	cp VOLLEY_NET
-	jr c,+
-	ld b,a
+	ld (wBalladeVolleyMarineJump),a
+	jp interactionDelete
 +
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call finObjectInit
+	ld e,Interaction.var33
+	ld a,VOLLEY_MARINE_SERVE
+	ld (de),a
++
+	call findVolleyBall
+	jp nz,@move
+	ld b,h
+	; une nouvelle touche ?
+	ld l,Interaction.var37
+	ld a,(hl)
 	ld h,d
-	ld l,Interaction.xh
+	ld l,Interaction.var34
+	cp (hl)
+	jr z,@wait
+	ld (hl),a
+	or a
+	jr z,@wait
+	ld h,b
+	ld l,Interaction.var35
 	ld a,(hl)
-	cp b
-	jr z,++
-	jr c,+
-	dec (hl)
-	jr ++
+	cp $02
+	jr z,@home
+	; Link l'a renvoyé : où il va tomber, à peu près
+	ld l,Interaction.var36
+	ld c,(hl)
+	ld l,Interaction.var3a
+	ld b,(hl)
+	call getRandomNumber
+	and $0f
+	ld hl,@errors
+	rst_addAToHl
+	ld a,(hl)
+	add c
+	ld h,d
+	ld l,Interaction.var36
+	ld (hl),a
+	; le temps de réagir : 10 à 17 images, 14 à 21 pour un smash
+	call getRandomNumber
+	and $07
+	add 10
+	bit 0,b
+	jr z,+
+	add $04
 +
-	inc (hl)
-++
-	ld a,(hl)
-	cp VOLLEY_NET+$08
-	jr nc,+
-	ld (hl),VOLLEY_NET+$08
-+
-	ld a,(hl)
-	ld (wBalladeVolleyMarineX),a
-	; son saut
-	ld l,Interaction.var30
+	ld l,Interaction.var32
+	ld (hl),a
+	jr @move
+
+; Elle l'a renvoyé : elle se replace, pas toujours au même endroit
+@home:
+	call getRandomNumber
+	and $0f
+	add VOLLEY_MARINE_SERVE-$08
+	ld h,d
+	ld l,Interaction.var33
+	ld (hl),a
+	ld l,Interaction.var35
+	ld (hl),$00
+	jr @move
+
+@wait:
+	; personne n'y a encore touché : c'est peut-être à elle de servir
+	ld h,b
+	ld l,Interaction.var35
 	ld a,(hl)
 	or a
-	jr nz,@inAir
-	; au sol : elle saute quand le ballon arrive au-dessus d'elle, en tombant
-	call findBallX
-	jr nz,@draw
-	ld h,d
-	ld l,Interaction.xh
-	sub (hl)
-	call finAbs
-	cp $10
-	jr nc,@draw
-	ld a,(wBalladeVolleyBallHeight)
-	cp 28
-	jr c,@draw
-	cp 56
-	jr nc,@draw
-	ld h,d
-	ld l,Interaction.var31
-	ld (hl),$04
-@inAir:
-	; la hauteur monte de sa vitesse ; la vitesse baisse toutes les 4 images
-	ld h,d
-	ld l,Interaction.var31
-	ld b,(hl)
-	ld a,(wFrameCounter)
-	and $03
 	jr nz,+
-	dec (hl)
-+
-	ld l,Interaction.var30
-	ld a,(hl)
-	add b
-	bit 7,a
-	jr z,+
-	xor a
-	ld l,Interaction.var31
-	ld (hl),a
-	ld l,Interaction.var30
-+
-	ld (hl),a
-@draw:
 	ld h,d
-	ld l,Interaction.var30
+	ld l,Interaction.var33
+	ld (hl),VOLLEY_MARINE_SERVE
+	jr @move
++
+	ld h,d
+	ld l,Interaction.var32
 	ld a,(hl)
+	or a
+	jr z,@move
+	dec (hl)
+	jr nz,@move
+	ld l,Interaction.var36
+	ld a,(hl)
+	ld l,Interaction.var33
+	ld (hl),a
+	; un smash ? 4 fois sur 16, une de plus par point de Link
+	ld a,(wBalladeVolleyScore)
+	add $04
+	ld c,a
+	call getRandomNumber
+	and $0f
+	cp c
+	jr nc,@move
+	ld l,Interaction.var35
+	ld (hl),$01
+	; (elle le prendra plus haut, avant qu'il arrive : un peu plus près du filet)
+	ld l,Interaction.var33
+	ld a,(hl)
+	sub $0a
+	ld (hl),a
+
+@move:
+	ld h,d
+	ld a,(wBalladeVolleyState)
+	cp $08
+	jr z,@kiss
+	cp $05
+	jr nc,@still
+	ld l,Interaction.var33
+	ld a,(hl)
+	cp VOLLEY_MARINE_MIN
+	jr nc,+
+	ld a,VOLLEY_MARINE_MIN
++
+	cp VOLLEY_MARINE_MAX
+	jr c,+
+	ld a,VOLLEY_MARINE_MAX
++
+@goTo:
+	call volleyWalk
+	jr z,@still
+	call volleyWalkPose
+	jr @pose
+; (à droite de Link)
+@kiss:
+	ld a,(w1Link.xh)
+	add $0b
+	jr @goTo
+@still:
+	ld a,$02
+@pose:
+	ld b,a
+	ld a,(wBalladeVolleyState)
+	cp $05
+	jr nz,@jump
+	; un point : si c'est le sien, elle saute de joie
+	ld a,(wBalladeVolleyServe)
+	or a
+	jr nz,@jump
+	ld l,Interaction.var31
+	ld a,(hl)
+	or a
+	jr nz,@jump
+	inc (hl)
+
+@jump:
+	ld l,Interaction.xh
+	ld a,(hl)
+	ld (wBalladeVolleyMarineX),a
+	push bc
+	call @jumpHeight
+	pop bc
 	ld (wBalladeVolleyMarineJump),a
 	cpl
 	inc a
+	ld h,d
 	ld l,Interaction.zh
 	ld (hl),a
+	ld a,b
+	ld b,$00
+	jp humanShow
+
+; @param[out]	a	la hauteur de son saut
+@jumpHeight:
+	ld h,d
+	ld l,Interaction.var31
+	ld a,(hl)
+	or a
+	jr nz,@inAir
+	; au sol : elle saute quand elle a prévu un smash, qu'elle est en place, et que le ballon commence à
+	; retomber : elle le prend en haut de son saut
+	ld l,Interaction.var35
+	ld a,(hl)
+	or a
+	ret z
+	call findVolleyBall
+	ld a,$00
+	ret nz
+	ld l,Interaction.var32
+	ld a,(hl)
+	add 13
+	cp 5			; (de -13 à -9)
+	ld a,$00
+	ret nc
+	ld h,d
+	ld l,Interaction.var33
+	ld a,(hl)
+	ld l,Interaction.xh
+	sub (hl)
+	call finAbs
+	cp $04
+	ld a,$00
+	ret nc
+	ld l,Interaction.var35
+	ld (hl),a
+	ld l,Interaction.var31
+	inc (hl)
 	ret
-@leave:
+@inAir:
+	inc (hl)
+	ld bc,@jumpTable-1
+	add c
+	ld c,a
+	jr nc,+
+	inc b
++
+	ld a,(bc)
+	cp $ff
+	ret nz
 	xor a
-	ld (wBalladeVolleyMarineJump),a
-	jp interactionDelete
+	ld (hl),a
+	ret
+
+@jumpTable:
+	.db 2 5 7 9 11 13 15 17 18 20 22 23 25 26 27 29 30 31 32 33 34 34
+	.db 35 36 36 37 37 37 38 38 38 38 38 38 38 37 37 37 36 36 35 34 34 33
+	.db 32 31 30 29 27 26 25 23 22 20 18 17 15 13 11 9 7 5 2 $ff
+
+; Elle se trompe un peu : 3 fois sur 16, assez pour rater une cloche
+@errors:
+	.db 0 0 1 $ff 2 $fe 3 $fd 4 $fc 5 $fa 6 $f3 13 $f2
 
 ;;
-; @param[out]	a	Le x du ballon ; zflag set s'il y a un ballon
-findBallX:
-	push hl
-	ld h,$d0
+; @param[out]	h	Le ballon ; zflag set s'il y en a un
+findVolleyBall:
+	ld h,$d2
 -
 	ld l,Interaction.enabled
 	ld a,(hl)
@@ -1567,19 +2127,190 @@ findBallX:
 	inc l
 	ld a,(hl)
 	cp $17
-	jr nz,+
-	ld l,Interaction.xh
-	ld a,(hl)
-	pop hl
-	cp a
-	ret
+	ret z
 +
 	inc h
 	ld a,h
 	cp $e0
 	jr c,-
-	pop hl
-	or $01
+	or a
+	ret
+
+;;
+; L'objet va vers x = a, un pixel par image ; z : il y est
+volleyWalk:
+	ld h,d
+	ld l,Interaction.xh
+	cp (hl)
+	ret z
+	jr c,+
+	inc (hl)
+	ret nz
+	dec (hl)	; (jamais : x = $ff)
++
+	dec (hl)
+	or d
+	ret
+
+; Les deux pas du profil : l'image 2 ou 3
+volleyWalkPose:
+	ld a,(wFrameCounter)
+	rrca
+	rrca
+	rrca
+	and $01
+	add $02
+	ret
+
+
+;;
+; Zelda, l'arbitre ($2d ; Denis : « c'est Zelda qui fait l'arbitre, comme dans Mario Tennis ») : sur sa
+; chaise haute, elle suit le ballon des yeux ; à chaque point, elle se tourne vers celui qui marque. Link a
+; gagné : elle vient lui faire un bisou, à sa gauche
+volleyUmpire:
+	ld a,(wBalladeVolleyState)
+	or a
+	jp z,interactionDelete
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call finObjectInit
+	ld a,PALH_ZELDA
+	call loadPaletteHeader
++
+	ld a,(wBalladeVolleyState)
+	cp $08
+	jr z,@kiss
+	cp $05
+	jr nc,@point
+	call findVolleyBall
+	jr nz,@front
+	ld l,Interaction.xh
+	ld a,(hl)
+	cp VOLLEY_NET-$0c
+	jr c,@left
+	cp VOLLEY_NET+$0c
+	jr nc,@right
+@front:
+	xor a
+	ld b,a
+	jp humanShow
+@point:
+	ld a,(wBalladeVolleyServe)
+	or a
+	jr z,@right
+@left:
+	ld b,$00
+	jr +
+@right:
+	ld b,$01
++
+	ld a,$02
+	jp humanShow
+
+@kiss:
+	ld a,(w1Link.xh)
+	sub $0b
+	call volleyWalk
+	ld b,a			; (le x où elle va)
+	jr nz,+
+	; arrivée derrière lui : elle descend sur la ligne
+	ld l,Interaction.yh
+	ld a,(hl)
+	cp VOLLEY_Y
+	jr z,@right
+	inc (hl)
+	call volleyWalkPose
+	ld b,$01
+	jp humanShow
++
+	call volleyWalkPose
+	ld b,$00
+	jp humanShow
+
+;;
+; Un cœur du bisou ($2f) : il monte en se balançant, puis disparaît. var30 le temps qui reste
+volleyHeart:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call finObjectInit
+	call objectSetVisiblec0
+	ld h,d
+	ld l,Interaction.var30
+	ld (hl),64
++
+	ld h,d
+	ld l,Interaction.var30
+	dec (hl)
+	jp z,interactionDelete
+	ld a,(hl)
+	rrca
+	ret c
+	ld l,Interaction.yh
+	dec (hl)
+	and $0f
+	cp $08
+	ld l,Interaction.xh
+	jr c,+
+	inc (hl)
+	ret
++
+	dec (hl)
+	ret
+
+;;
+; Un chiffre du score ($2e), en haut dans son coin : à gauche Link (vert), à droite Marine (orange). Quand
+; il change, il clignote. var30 le temps qui reste à clignoter, var31 le chiffre montré
+volleyDigit:
+	ld e,Interaction.state
+	ld a,(de)
+	or a
+	jr nz,+
+	call finObjectInit
+	ld e,Interaction.xh
+	ld a,(de)
+	cp VOLLEY_NET
+	jr c,+
+	ld h,d
+	ld l,Interaction.oamFlagsBackup
+	ld a,$03
+	ldi (hl),a
+	ld (hl),a
++
+	ld e,Interaction.xh
+	ld a,(de)
+	cp VOLLEY_NET
+	ld a,(wBalladeVolleyScore)
+	jr c,+
+	ld a,(wBalladeVolleyScore+1)
++
+	ld b,a
+	ld h,d
+	ld l,Interaction.var31
+	cp (hl)
+	jr z,+
+	ld (hl),a
+	dec l
+	ld (hl),60
+	ld a,b
+	add a
+	call showRelativeTile
++
+	ld h,d
+	ld l,Interaction.var30
+	ld a,(hl)
+	or a
+	ret z
+	dec (hl)
+	ld a,(hl)
+	ld l,Interaction.visible
+	set 7,(hl)
+	and $08
+	ret z
+	res 7,(hl)
 	ret
 
 
@@ -2359,6 +3090,10 @@ postGameChest:
 ; Marine chante la Ballade du Poisson-Rêve (MUS_TITLESCREEN : la Ballade chantée par Marine) ; des
 ; notes s'envolent. var35 la musique d'avant, var36 elle chante, var37 le temps avant la note
 startSinging:
+	; (une musique choisie avec Zelda : elle l'écoute, elle ne la coupe pas)
+	ld a,(wBalladeSong)
+	or a
+	ret nz
 	ld e,Interaction.var36
 	ld a,(de)
 	or a

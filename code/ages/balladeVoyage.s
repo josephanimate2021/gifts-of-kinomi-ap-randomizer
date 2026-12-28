@@ -17,7 +17,8 @@
 .define voyageScroll wMenuUnionStart+3	; 1 : la liste commence à la 2e île
 
 main:
-	; Ouvert par Zelda (balladeFin.zeldaVisit), pas par le Bateau-Rondin : la liste des musiques
+	; Ouvert par Zelda (balladeFin.zeldaVisit), pas par le Bateau-Rondin : la liste des musiques, ou
+	; ses picross (var38)
 	ld a,$01
 	ld ($ff00+R_SVBK),a
 	ld a,(wcbaa+1)
@@ -26,7 +27,13 @@ main:
 	ld a,(hl)
 	cp INTERAC_BALLADE_CREUSE
 	jr nz,+
+	ld l,Interaction.var38
+	ld a,(hl)
+	or a
+	jr nz,++
 	jpab balladeMusiques.main
+++
+	jpab balladePicross.main
 +
 	call clearOam
 	ld a,(wMenuActiveState)

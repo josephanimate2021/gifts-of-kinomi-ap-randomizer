@@ -7,7 +7,7 @@
 ; - PALH_SPR:     Loads sprite palettes only
 ; - PALH:         If none of the above, could load both sprite & bg palettes (or not yet categorized)
 
-.define NUM_PALETTE_HEADERS $e8 ; BALLADE: + film, Songe, titre
+.define NUM_PALETTE_HEADERS $eb ; BALLADE: + film, Songe, titre
 
 paletteHeaderTable:
 	.repeat NUM_PALETTE_HEADERS index COUNT
@@ -929,6 +929,17 @@ m_PaletteHeaderStart $e3, PALH_REX_STUN
 m_PaletteHeaderStart $e4, PALH_REX_HIT
 	m_PaletteHeaderBg 5, 1, paletteDataRexHit
 	m_PaletteHeaderBg 1, 1, paletteDataRexHit
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e8, PALH_BALLADE_VOLLEY ; l'écran du volley (3:2c, code/ages/loadTilesetData.s)
+	m_PaletteHeaderBg  2, 6, paletteDataVolley
+	m_PaletteHeaderBg  0, 1, paletteData48e0
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $e9, PALH_BALLADE_BALL ; le ballon de volley
+	m_PaletteHeaderSpr 6, 1, paletteDataVolleyBall
+	m_PaletteHeaderEnd
+m_PaletteHeaderStart $ea, PALH_BALLADE_FOULE ; la salle secrète (5:ef, tools/make_foule.py)
+	m_PaletteHeaderBg  2, 6, paletteDataFoule
+	m_PaletteHeaderBg  0, 1, paletteData48e0
 	m_PaletteHeaderEnd
 m_PaletteHeaderStart $e5, PALH_TARKIN
 	m_PaletteHeaderSpr 6, 1, paletteDataTarkin

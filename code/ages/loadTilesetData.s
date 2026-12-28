@@ -67,6 +67,17 @@ loadTilesetData_body:
 	; HACK-BASE: Set wLayoutGroupOverride (usually $ff for no override)
 	ldh a,(<hFF8B)
 	ld (wLayoutGroupOverride),a
+
+	; BALLADE: l'écran du volley (3:2c, tools/make_terrain_volley.py) : le décor de l'île de Marine, avec
+	; ses couleurs à lui (le ciel, la mer, le sable, les palmiers)
+	ld a,(wActiveGroup)
+	cp $03
+	ret nz
+	ld a,(wActiveRoom)
+	cp $2c
+	ret nz
+	ld a,PALH_BALLADE_VOLLEY
+	ld (wTilesetPalette),a
 	ret
 
 ;;

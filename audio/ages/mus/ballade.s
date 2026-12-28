@@ -33160,3 +33160,212 @@ sndBalladeGullChannel2:
 	cmdff
 
 .ends
+
+m_section_superfree Ballade_sndBravo
+
+sndBalladeBravoStart:
+
+sndBalladeBravoChannel7:
+	cmdf0 $31
+	note $45 $02
+	note $36 $02
+	cmdf0 $41
+	note $25 $03
+	cmdf0 $31
+	note $35 $02
+	cmdf0 $51
+	note $36 $02
+	cmdf0 $41
+	note $34 $02
+	cmdf0 $51
+	note $34 $02
+	note $44 $03
+	cmdf0 $31
+	note $45 $02
+	cmdf0 $51
+	note $44 $04
+	cmdf0 $71
+	note $34 $02
+	cmdf0 $51
+	note $34 $01
+	cmdf0 $81
+	note $34 $02
+	note $34 $01
+	cmdf0 $51
+	note $34 $01
+	cmdf0 $81
+	note $34 $02
+	note $36 $02
+	note $36 $02
+	cmdf0 $61
+	note $24 $01
+	cmdf0 $91
+	note $44 $01
+	cmdf0 $a1
+	note $44 $01
+	cmdf0 $71
+	note $35 $02
+	cmdf0 $a1
+	note $36 $01
+	note $35 $01
+	note $24 $02
+	note $35 $02
+	note $36 $02
+	cmdf0 $71
+	note $24 $01
+	cmdf0 $a1
+	note $45 $02
+	note $34 $01
+	cmdf0 $71
+	note $25 $01
+	cmdf0 $a1
+	note $45 $01
+	note $45 $02
+	note $45 $01
+	note $34 $01
+	note $24 $01
+	note $25 $01
+	cmdf0 $91
+	note $25 $01
+	cmdf0 $71
+	note $24 $02
+	note $45 $02
+	cmdf0 $91
+	note $45 $01
+	cmdf0 $a1
+	note $35 $02
+	note $34 $01
+	note $35 $01
+	cmdf0 $91
+	note $25 $01
+	cmdf0 $a1
+	note $24 $01
+	cmdf0 $91
+	note $24 $01
+	note $24 $01
+	note $34 $01
+	cmdf0 $a1
+	note $25 $01
+	cmdf0 $91
+	note $24 $01
+	note $36 $01
+	cmdf0 $71
+	note $24 $02
+	cmdf0 $a1
+	note $25 $02
+	cmdf0 $91
+	note $34 $01
+	cmdf0 $a1
+	note $24 $01
+	cmdf0 $91
+	note $44 $02
+	cmdf0 $71
+	note $44 $01
+	note $34 $02
+	cmdf0 $a1
+	note $35 $01
+	cmdf0 $71
+	note $34 $01
+	cmdf0 $a1
+	note $35 $01
+	note $34 $01
+	cmdf0 $71
+	note $45 $01
+	cmdf0 $91
+	note $25 $01
+	cmdf0 $a1
+	note $45 $01
+	note $34 $01
+	note $25 $01
+	note $34 $01
+	note $34 $01
+	cmdf0 $71
+	note $25 $01
+	note $36 $02
+	note $35 $01
+	cmdf0 $91
+	note $34 $01
+	cmdf0 $a1
+	note $34 $01
+	note $25 $02
+	cmdf0 $71
+	note $24 $01
+	note $36 $02
+	note $34 $02
+	cmdf0 $a1
+	note $35 $01
+	note $34 $01
+	note $45 $01
+	note $25 $02
+	cmdf0 $91
+	note $36 $01
+	note $25 $01
+	note $45 $01
+	cmdf0 $a1
+	note $36 $02
+	note $36 $01
+	note $34 $02
+	cmdf0 $71
+	note $25 $02
+	cmdf0 $91
+	note $34 $01
+	note $34 $01
+	cmdf0 $a1
+	note $45 $02
+	note $34 $01
+	note $45 $01
+	note $25 $01
+	note $44 $01
+	note $34 $01
+	note $34 $01
+	cmdf0 $91
+	note $34 $01
+	cmdf0 $71
+	note $44 $01
+	cmdf0 $91
+	note $24 $01
+	note $34 $02
+	note $24 $02
+	cmdf0 $61
+	note $25 $02
+	cmdf0 $81
+	note $25 $02
+	cmdf0 $61
+	note $36 $01
+	cmdf0 $91
+	note $44 $01
+	cmdf0 $51
+	note $36 $01
+	cmdf0 $71
+	note $45 $01
+	cmdf0 $81
+	note $25 $02
+	note $35 $01
+	cmdf0 $51
+	note $35 $02
+	note $36 $02
+	cmdf0 $71
+	note $34 $01
+	note $36 $02
+	cmdf0 $41
+	note $44 $03
+	note $25 $02
+	cmdf0 $61
+	note $34 $04
+	note $25 $02
+	cmdf0 $51
+	note $45 $02
+	note $44 $02
+	note $35 $04
+	cmdf0 $41
+	note $36 $03
+	cmdf0 $51
+	note $35 $04
+	cmdf0 $41
+	note $36 $04
+	note $44 $03
+	cmdf0 $31
+	note $24 $02
+	cmdff
+
+.ends

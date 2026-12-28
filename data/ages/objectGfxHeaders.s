@@ -249,3 +249,4 @@ objectGfxHeaderTable:
 	/* $ef */ m_ObjectGfxHeader spr_ballade_pnj_4 ; Grand-mère Ulrira, Richard
 	/* $f0 */ m_ObjectGfxHeader spr_ballade_moulin ; les moulins du Nid des Vents (art/moulin.txt)
 	/* $f1 */ m_ObjectGfxHeader spr_ballade_forain ; les coffres du forain et leurs icônes (art/forain.txt)
+	/* $f2 */ m_ObjectGfxHeader spr_ballade_volley ; le volley : le ballon, les chiffres, le cœur (art/volley.txt)

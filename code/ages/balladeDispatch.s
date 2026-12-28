@@ -51,6 +51,12 @@ dispatch:
 	.dw @pattern		; $2a une énigme de blocs (balladePuzzles.s)
 	.dw @refill		; $2b un pot : toujours des bombes (balladePuzzles.s)
 	.dw @refill		; $2c un pot : toujours des graines de feu (balladePuzzles.s)
+	.dw @volleyUmpire	; $2d-$2f le volley : Zelda arbitre, un chiffre du score, un cœur (balladeFin.s)
+	.dw @volleyDigit
+	.dw @volleyHeart
+	.dw @friend		; $30-$32 la salle secrète : Marine, Zelda, Tarkin (balladeFoule.s)
+	.dw @friend
+	.dw @friend
 
 @creuse:
 	jpab balladeCreuse.main
@@ -102,6 +108,14 @@ dispatch:
 	jpab balladeFin.volleyBall
 @volleyMarine:
 	jpab balladeFin.volleyMarine
+@volleyUmpire:
+	jpab balladeFin.volleyUmpire
+@volleyDigit:
+	jpab balladeFin.volleyDigit
+@friend:
+	jpab balladeFoule.friend
+@volleyHeart:
+	jpab balladeFin.volleyHeart
 @follower:
 	jpab balladeFin.follower
 @followSpawner:

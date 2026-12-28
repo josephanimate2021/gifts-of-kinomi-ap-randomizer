@@ -411,3 +411,8 @@ sndBalladeGull:
 	.db $02
 	.dw sndBalladeGullChannel2
 	.db $ff
+
+sndBalladeBravo:
+	.db $a7
+	.dw sndBalladeBravoChannel7
+	.db $ff

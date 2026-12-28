@@ -329,6 +329,25 @@ darkEyesGfx:
 		.include "code/ages/balladeMusiquesEn.s"
 	.ends
 
+	 ; BALLADE: la salle secrète de l'île de Marine, quand tout le monde y est
+	 m_section_superfree Ballade_Foule namespace balladeFoule
+		.include "code/ages/balladeFoule.s"
+	.ends
+
+	 ; BALLADE: les picross de Zelda (tools/make_picross.py) ; les noms : une banque par langue
+	 m_section_superfree Ballade_Picross namespace balladePicross
+		.include "code/ages/balladePicross.s"
+	.ends
+	 m_section_superfree Ballade_PicrossGfx ALIGN $10
+		.include "code/ages/balladePicrossGfx.s"
+	.ends
+	 m_section_superfree Ballade_PicrossFr ALIGN $10
+		.include "code/ages/balladePicrossFr.s"
+	.ends
+	 m_section_superfree Ballade_PicrossEn ALIGN $10
+		.include "code/ages/balladePicrossEn.s"
+	.ends
+
 	 ; BALLADE: la progression vers le 100 % (le menu, 3e page, B)
 	 m_section_superfree Ballade_Tracker namespace balladeTracker
 		.include "code/ages/balladeTracker.s"
@@ -1278,28 +1297,9 @@ data_5951:
 ; In Seasons these sprites are located elsewhere
 
 titlescreenMakuSeedSprite:
-	; BALLADE: pas de graine Bojo sur l'écran titre de Gulls of Life
+	; BALLADE: pas de graine Bojo sur l'écran titre de Gulls of Life (ses 19 sprites sont enlevés : la
+	; banque était pleine)
 	.db $00
-	.db $13
-	.db $48 $90 $62 $06
-	.db $42 $8e $68 $06
-	.db $51 $7a $56 $04
-	.db $50 $82 $74 $04
-	.db $58 $7a $6a $07
-	.db $58 $82 $6c $07
-	.db $58 $8a $6e $07
-	.db $54 $8a $54 $03
-	.db $54 $82 $52 $03
-	.db $54 $7a $50 $03
-	.db $64 $7a $70 $03
-	.db $64 $82 $72 $03
-	.db $64 $8a $70 $23
-	.db $40 $86 $66 $06
-	.db $40 $7f $64 $06
-	.db $41 $70 $60 $06
-	.db $55 $76 $5a $06
-	.db $44 $68 $5e $26
-	.db $74 $00 $46 $02
 
 titlescreenPressStartSprites:
 	.db $0a

@@ -4241,6 +4241,8 @@ checkPlayRoomMusic:
 	ld a, MUS_SADNESS
 	ld (wActiveMusic2),a
 ++
+	; BALLADE: sur l'île de Marine, la musique choisie avec Zelda
+	callab balladeMusiques.roomMusic
 .endif
 
 	ld a,(wActiveMusic2)
@@ -4268,6 +4270,11 @@ checkDisplayEraOrSeasonInfo:
 	ld a,(wSentBackByStrangeForce)
 	dec a
 	ret z
+
+	; BALLADE: pas de soleil sur l'écran du volley (code/ages/balladeFin.s)
+	ld a,(wBalladeVolleyState)
+	or a
+	ret nz
 
 	ld a,(wTilesetFlags)
 	bit TILESETFLAG_BIT_LARGE_INDOORS,a

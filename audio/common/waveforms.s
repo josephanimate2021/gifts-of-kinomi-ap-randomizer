@@ -4,7 +4,7 @@
 ; If adding a new waveform, remember to add a reference to it at the end of waveformTable.
 
 
-.define NUM_WAVEFORMS $30 ; BALLADE: +2 (voix du « HEY ! », violon)
+.define NUM_WAVEFORMS $31 ; BALLADE: +3 (voix du « HEY ! », violon, flûte)
 
 ; Table of pointers to waveform data
 waveformTable:
@@ -185,3 +185,8 @@ m_waveform $2e, WF_BALLADE_VOIX
 ; d'éclat sur les premières) : la Vallée Gerudo du forain (music/gerudo.txt)
 m_waveform $2f, WF_BALLADE_VIOLON
 	.db $7c $ca $88 $87 $77 $76 $66 $67 $76 $65 $55 $54 $44 $43 $32 $02
+
+; BALLADE: une flûte ronde (une sinusoïde, un peu d'octave et de quinte), celle de la musique de la page
+; web (tools/make_page_music_douce.py) : le générique (music/generique.txt)
+m_waveform $30, WF_BALLADE_FLUTE
+	.db $8a $cd $ef $ff $ee $dc $cb $a9 $86 $54 $33 $21 $10 $00 $12 $35

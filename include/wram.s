@@ -498,7 +498,15 @@ wBalladeLoadoutB: ; $c5bc
 wBalladeWake: ; $c5bd
 	db
 
-; $c5be-$c5bf unused?
+; BALLADE: la musique choisie avec Zelda sur l'île de Marine (code/ages/balladeMusiques.s) : elle
+; remplace celle de l'île tant qu'on y reste ; 0 : aucune
+wBalladeSong: ; $c5be
+	db
+
+; BALLADE: les picross de Zelda (code/ages/balladePicross.s) : combien de grilles finies ; 20 et plus :
+; toutes, on les refait (39 + 1 : retour à 20)
+wBalladePicross: ; $c5bf
+	db
 
 .ENDS
 
@@ -3619,7 +3627,9 @@ w2Filler4:			dsb $50
 ; Each $40 bytes is one floor
 w2DungeonLayout:	dsb $100	; $dc00
 
-w2Filler2: dsb $100
+; BALLADE: la grille du picross en cours (code/ages/balladePicross.s) : l'octet y*16+x : 0 vide,
+; 1 noircie, 2 une croix ; $f0 : son numéro (1-20), 0 : aucune
+w2BalladePicross: dsb $100
 
 w2GbaModePaletteData:	dsb $80		; $de00
 

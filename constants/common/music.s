@@ -423,6 +423,7 @@
 .define MUS_BALLADE_GERUDO $0b ; la Vallée Gerudo (music/gerudo.txt ; au lieu du village de Lynna) : le forain, et la 4e manche du boss en rythme du Terrier
 ; MUS_BOSS ($2e) joue le thème du jeu (music/theme.txt), MUS_MINIBOSS ($2d) music/miniboss.txt
 .define SND_BALLADE_GULL  $d6
+.define SND_BALLADE_BRAVO $97 ; la salle secrète applaudit (tools/make_music.py applause ; au lieu de SND_97, vide)
 
 ; Part of the implementation for "SNDCTRL_STOPMUSIC"?
 .define SNDCTRL_DE		$de

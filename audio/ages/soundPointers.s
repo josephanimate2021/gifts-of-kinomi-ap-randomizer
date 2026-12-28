@@ -153,7 +153,7 @@ soundPointers:
 	/* 0x94 */ m_soundPointer snd94
 	/* 0x95 */ m_soundPointer sndWarpStart
 	/* 0x96 */ m_soundPointer sndGhost
-	/* 0x97 */ m_soundPointer snd97
+	/* 0x97 */ m_soundPointer sndBalladeBravo ; BALLADE: les bravos de la salle secrète
 	/* 0x98 */ m_soundPointer sndPoof
 	/* 0x99 */ m_soundPointer sndBaseball
 	/* 0x9a */ m_soundPointer sndBecomeBaby

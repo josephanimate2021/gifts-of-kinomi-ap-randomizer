@@ -807,7 +807,7 @@ interaction4bAnimations:
 	.dw interactionAnimation5a3e9
 interaction4cAnimations:
 interactione3Animations:
-interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite, 2 une grande image (32 x 32), 3-4 le boss du Terrier qui marche (avec, sans blindage), 5 une image retournée (Marine humaine vers la droite), 6 les quatre cibles du boss en rythme
+interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite, 2 une grande image (32 x 32), 3-4 le boss du Terrier qui marche (avec, sans blindage), 5 une image retournée (Marine humaine vers la droite), 6 les quatre cibles du boss en rythme, 7 une image la tête en bas (le ballon de volley)
 	.dw interactionAnimationBalladeTwo
 	.dw interactionAnimationBalladeOne
 	.dw interactionAnimationBalladeBig
@@ -815,6 +815,7 @@ interactionebAnimations: ; BALLADE: 0 une image (deux sprites), 1 un seul sprite
 	.dw interactionAnimationRexHurt
 	.dw interactionAnimationBalladeMirror
 	.dw interactionAnimationBalladeDanseCibles
+	.dw interactionAnimationBalladeTurn
 
 interactionAnimationBalladeTwo:
 	.db $7f $00 $00
@@ -831,6 +832,10 @@ interactionAnimationBalladeBig:
 interactionAnimationBalladeDanseCibles:
 	.db $7f $10 $00
 	m_AnimationLoop interactionAnimationBalladeDanseCibles
+
+interactionAnimationBalladeTurn:
+	.db $7f $12 $00
+	m_AnimationLoop interactionAnimationBalladeTurn
 
 interactionAnimationBalladeMirror:
 	.db $7f $0e $00
@@ -3615,6 +3620,7 @@ interactionebOamDataPointers: ; BALLADE: Ghost Babel, le Terrier des Serpents
 	.dw interactionOamDataRexHurtB
 	.dw interactionOamData502a7 ; (une image retournée)
 	.dw interactionOamDataBalladeDanseCibles
+	.dw interactionOamDataBalladeTurn
 
 interactione7OamDataPointers: ; BALLADE
 	.dw interactionOamData5020e

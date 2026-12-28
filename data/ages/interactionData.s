@@ -886,7 +886,7 @@ interactionebSubidData:
 	m_InteractionSubidData $e2 $00 $30 ; $14 Marine sur son île
 	m_InteractionSubidData $e9 $1c $30 ; $15 le téléphone qui appelle Zelda (spr_ballade_braise image 7, palette 3)
 	m_InteractionSubidData $00 $00 $00 ; $16 le volley : le terrain (invisible)
-	m_InteractionSubidData $e4 $1c $20 ; $17 le ballon de volley
+	m_InteractionSubidData $f2 $00 $60 ; $17 le ballon de volley (spr_ballade_volley, palette 6 : PALH_BALLADE_BALL)
 	m_InteractionSubidData $e2 $00 $30 ; $18 Marine sur le terrain de volley
 	m_InteractionSubidData $e2 $00 $30 ; $19 Marine qui suit Link (son île)
 	m_InteractionSubidData $00 $00 $00 ; $1a elle arrive avec Link dans la salle (invisible)
@@ -910,6 +910,13 @@ interactionebSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $2a une énigme de blocs (invisible : code/ages/balladePuzzles.s)
 	m_InteractionSubidData $00 $00 $00 ; $2b un pot : toujours des bombes (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $2c un pot : toujours des graines de feu (invisible)
+	m_InteractionSubidData $11 $00 $70 ; $2d Zelda, l'arbitre du volley (palette 7, PALH_ZELDA)
+	m_InteractionSubidData $f2 $10 $01 ; $2e un chiffre du score (un sprite, palette 0 ou 3)
+	m_InteractionSubidData $f2 $1c $61 ; $2f un cœur (le bisou ; palette 6, comme le ballon)
+	; la salle secrète, avec la foule (code/ages/balladeFoule.s)
+	m_InteractionSubidData $e2 $00 $30 ; $30 Marine
+	m_InteractionSubidData $11 $00 $70 ; $31 Zelda (palette 7, PALH_ZELDA)
+	m_InteractionSubidData $eb $00 $20 ; $32 Tarkin (la palette rouge : la 6 est celle de la porte)
 	m_InteractionSubidDataEnd
 
 ; BALLADE: les objets de nos îles (INTERAC_BALLADE_OBJECT) : spr_ballade_objects ($e3), image n =

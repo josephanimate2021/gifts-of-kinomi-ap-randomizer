@@ -23048,10 +23048,9 @@ groups:
   - name: TX_5a4c
     index: 0x4c
     text: |-
-      Ramasse les
-      rubis! Avec une
-      gemme, tu bats
-      les Lynels!\stop
+      10 rubis! Avec
+      une gemme, tu
+      bats les Lynels!\stop
       \opt()J'y vais \opt()Non
 
   - name: TX_5a4e
@@ -25559,19 +25558,21 @@ groups:
   - name: TX_5b11
     index: 0x11
     text: |-
-      \col(1)Marine\col(0): Le
-      premier à 5!\stop
-      Le ballon ne
-      doit pas toucher
-      le sable de ton
-      camp!
+      \col(1)Marine\col(0): Une
+      touche chacun!
+      Deux de suite:
+      point pour
+      l'autre!\stop
+      A pour sauter.
+      Premier à 5!
+      Zelda arbitre!
   - name: TX_5b12
     index: 0x12
     text: |-
-      \col(1)Marine\col(0):
-      Quoi?! Tu as
-      gagné?!\stop
-      ...Revanche!
+      \col(1)Marine\col(0): Tu
+      as gagné?!\stop
+      Bon... Ça mérite
+      un double bisou!
   - name: TX_5b13
     index: 0x13
     text: |-
@@ -25619,12 +25620,6 @@ groups:
       Maintenant, tu
       n'as aucune
       chance!
-
-  - name: TX_5b18
-    index: 0x18
-    text: |-
-      Link: \num1
-      Marine: \num2
 
   # Marine, sur son île : ce qu'elle dit
   - name: TX_5b19
@@ -27712,31 +27707,295 @@ groups:
       Un coup à la
       fois!
   # Zelda en visite, la musique (Denis : « c'est Zelda qui doit nous dire si on veut écouter de la
-  # musique »), puis la salle derrière le miroir de Marine (« il reste une salle cachée, non ? ») :
+  # musique »), puis la salle secrète (« il reste une salle cachée, non ? » ; ni la bague ni le miroir :
+  # « ce serait abusé ») :
   # TX_5c4d tant que Link n'y est pas entré, TX_5c4e après
   - name: TX_5c4c
     index: 0x4c
     text: |-
       \col(1)Zelda\col(0): J'ai
       apporté de la
-      musique!\stop
-      On en écoute?
-        \opt()Oui \opt()Non
+      musique, et des
+      picross!\stop
+      On fait quoi?
+        \opt()Musique
+        \opt()Picross \opt()Non
   - name: TX_5c4d
     index: 0x4d
     text: |-
       \col(1)Zelda\col(0): Il
       reste une salle
-      cachée, non?\stop
-      Le miroir de
-      Marine...\stop
-      Mets sa bague,
-      et pousse-le,
-      pour voir!
+      cachée, non?
   - name: TX_5c4e
     index: 0x4e
     text: |-
-      \col(1)Zelda\col(0): Une
-      salle derrière
-      le miroir! J'en
-      étais sûre!
+      \col(1)Zelda\col(0): Tu
+      l'as trouvée, la
+      salle cachée!\stop
+      J'en étais sûre!
+  # Marine, sur son île, « Parler », tant qu'on n'est pas passé de l'autre côté du miroir (Denis)
+  - name: TX_5c4f
+    index: 0x4f
+    text: |-
+      \col(1)Marine\col(0): J'ai ouï
+      dire que ce jeu
+      n'est pas fini...\stop
+      Le développeur
+      n'est que le
+      reflet de
+      lui-même, tant
+      que tu ne l'as
+      pas trouvé.\stop
+      Moi, je suis au
+      courant... Mais
+      toi, tu n'es pas
+      moi! Hi hi!
+  # Le volley (TX_5b11), tant que Zelda n'est pas invitée : pas d'arbitre
+  - name: TX_5c50
+    index: 0x50
+    text: |-
+      \col(1)Marine\col(0): Une
+      touche chacun!
+      Deux de suite:
+      point pour
+      l'autre!\stop
+      A pour sauter.
+      Premier à 5!
+      Sans arbitre...
+  # Le volley : Marine marque un point, elle se moque (deux par point, au hasard)
+  - name: TX_5c51
+    index: 0x51
+    text: |-
+      \col(1)Marine\col(0): Hi hi!
+      Trop lent!
+  - name: TX_5c52
+    index: 0x52
+    text: |-
+      \col(1)Marine\col(0): Tu
+      dors, Link?
+  - name: TX_5c53
+    index: 0x53
+    text: |-
+      \col(1)Marine\col(0): Le
+      ballon, c'est le
+      truc rond, hein!
+  - name: TX_5c54
+    index: 0x54
+    text: |-
+      \col(1)Marine\col(0): Tu
+      creuses le sable
+      ou tu joues?
+  - name: TX_5c55
+    index: 0x55
+    text: |-
+      \col(1)Marine\col(0): C'est
+      l'épée qui te
+      manque?
+  - name: TX_5c56
+    index: 0x56
+    text: |-
+      \col(1)Marine\col(0): Même
+      une mouette fait
+      mieux que toi!
+  - name: TX_5c57
+    index: 0x57
+    text: |-
+      \col(1)Marine\col(0): Encore
+      un et je gagne!
+      Tu pleures?
+  - name: TX_5c58
+    index: 0x58
+    text: |-
+      \col(1)Marine\col(0): Et
+      c'est ça, le
+      héros?
+  - name: TX_5c59
+    index: 0x59
+    text: |-
+      Les chiffres
+      disent combien
+      de cases noircir
+      à la suite.\stop
+      A: noircir.
+      B: une croix.
+      Start: pause, je
+      garde ta grille.
+  - name: TX_5c5a
+    index: 0x5a
+    text: |-
+      \col(1)Zelda\col(0): 20
+      sur 20! Et moi
+      qui les croyais
+      difficiles...\stop
+      Tu caches bien
+      ton jeu, \Link!
+  # Zelda présente son carnet de picross (Denis), tant qu'on n'a fini aucune grille ; puis TX_5c4c
+  - name: TX_5c5f
+    index: 0x5f
+    text: |-
+      \col(1)Zelda\col(0): Tu
+      sais, je suis
+      l'Oracle de la
+      Sagesse.\stop
+      Du coup, j'ai un
+      cerveau, moi!\stop
+      Et comme je suis
+      en vacances ici,
+      j'ai apporté mon
+      carnet de
+      picross!\stop
+      Tu m'aides à les
+      faire? J'ai de
+      la musique,
+      aussi.\stop
+      On fait quoi?
+        \opt()Musique
+        \opt()Picross \opt()Non
+  # La salle secrète (5:ef) : l'acclamation, Marine, Zelda, Tarkin, puis la foule, dans l'ordre de
+  # tools/make_foule.py CELLS (code/ages/balladeFoule.s)
+  - name: TX_5c5b
+    index: 0x5b
+    text: |-
+      \col(1)Tout le monde\col(0):
+      BRAVO! 100 %!\stop
+      Tu as tout
+      trouvé, \Link!
+      Même nous!
+  - name: TX_5c5c
+    index: 0x5c
+    text: |-
+      \col(1)Marine\col(0): Tu m'as
+      trouvée.\stop
+      Tout le reste,
+      c'était du
+      bonus!
+  - name: TX_5c5d
+    index: 0x5d
+    text: |-
+      \col(1)Zelda\col(0): 100 %?
+      Pas mal. Moi,
+      j'aurais fait
+      101.
+  - name: TX_5c5e
+    index: 0x5e
+    text: |-
+      \col(1)Tarkin\col(0): Bravo,
+      mon garçon! J'ai
+      fait griller des
+      champignons!
+  - name: TX_5c60
+    index: 0x60
+    text: |-
+      Une chambre?
+      Pour toi, c'est
+      gratuit! À vie!
+  - name: TX_5c61
+    index: 0x61
+    text: |-
+      \col(1)Pinceau\col(0): On ne
+      bouge plus! Je
+      vous peins tous!
+  - name: TX_5c62
+    index: 0x62
+    text: |-
+      \col(1)Noé\col(0): Mamie
+      chante mieux que
+      Marine! ...Chut!
+  - name: TX_5c63
+    index: 0x63
+    text: |-
+      \col(1)Mme Bonnet\col(0): Et
+      ils vécurent
+      heureux. Fin!
+  - name: TX_5c64
+    index: 0x64
+    text: |-
+      \col(1)Gaspard\col(0): Elle a
+      encore dit oui!
+      Encore!
+  - name: TX_5c65
+    index: 0x65
+    text: |-
+      Ce soir, tout
+      est gratuit!
+      ...Je plaisante.
+  - name: TX_5c66
+    index: 0x66
+    text: |-
+      \col(1)Lila\col(0): Sire
+      Bouchon t'a
+      gardé une place!
+  - name: TX_5c67
+    index: 0x67
+    text: |-
+      \col(1)Héloïse\col(0): Gaspard
+      a mis ses
+      palmes! Ce soir,
+      on danse!
+  - name: TX_5c68
+    index: 0x68
+    text: |-
+      \col(1)Bulle\col(0): Glou! Il
+      manque un
+      bassin, ici.
+      Mais BRAVO!
+  - name: TX_5c69
+    index: 0x69
+    text: |-
+      \col(1)Le facteur\col(0): Une
+      lettre pour toi!
+      C'est signé...
+      tout le monde!
+  - name: TX_5c6a
+    index: 0x6a
+    text: |-
+      \col(1)Brasia\col(0): Bong!
+      Une médaille!
+      Aucune pareille!
+  - name: TX_5c6b
+    index: 0x6b
+    text: |-
+      \col(1)Bêche\col(0): J'ai posé
+      ma pelle. Pour
+      t'applaudir.
+  - name: TX_5c6c
+    index: 0x6c
+    text: |-
+      \col(1)Le sonneur\col(0):
+      Ding! Dong! Ce
+      soir, je sonne
+      pour toi!
+  - name: TX_5c6d
+    index: 0x6d
+    text: |-
+      \col(1)Le roi\col(0): Moi
+      aussi, je veux
+      une salle
+      secrète! Gardes!
+  - name: TX_5c6e
+    index: 0x6e
+    text: |-
+      \col(1)Tic\col(0): Tac est
+      caché ici. Ne
+      dis rien!
+  - name: TX_5c6f
+    index: 0x6f
+    text: |-
+      \col(1)Meunier\col(0): Qui
+      garde les
+      moulins, ce
+      soir?\stop
+      ...Oh.
+  - name: TX_5c70
+    index: 0x70
+    text: |-
+      \col(1)Fée\col(0): Hé! Ho!
+      Écoute-moi!
+      ...Bravo!
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      Grrr...\stop
+      (Il applaudit.
+      Avec les
+      griffes.)

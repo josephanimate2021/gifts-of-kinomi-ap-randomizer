@@ -23046,9 +23046,9 @@ groups:
   - name: TX_5a4c
     index: 0x4c
     text: |-
-      Grab the rupees!
-      With a gem, you
-      beat the Lynels!\stop
+      10 rupees! With
+      a gem, you beat
+      the Lynels!\stop
       \opt()Let's go \opt()No
 
   - name: TX_5a4e
@@ -25468,18 +25468,21 @@ groups:
   - name: TX_5b11
     index: 0x11
     text: |-
-      \col(1)Marin\col(0): First
-      to 5!\stop
-      Don't let the
-      ball touch the
-      sand on your
-      side!
+      \col(1)Marin\col(0): One
+      touch each! Two
+      in a row: point
+      to the other!\stop
+      A to jump.
+      First to 5!
+      Zelda referees!
   - name: TX_5b12
     index: 0x12
     text: |-
-      \col(1)Marin\col(0): What?!
-      You won?!\stop
-      ...Rematch!
+      \col(1)Marin\col(0): You
+      won?!\stop
+      Well... that
+      earns you a
+      double kiss!
   - name: TX_5b13
     index: 0x13
     text: |-
@@ -25525,12 +25528,6 @@ groups:
       \col(1)Marin\col(0): Now
       you don't stand
       a chance!
-
-  - name: TX_5b18
-    index: 0x18
-    text: |-
-      Link: \num1
-      Marin: \num2
 
   # Marin, on her island: what she says
   - name: TX_5b19
@@ -27570,31 +27567,286 @@ groups:
       Make an effort!
       One hit at a
       time!
-  # Zelda visiting: the music (code/ages/balladeMusiques.s), then the room behind Marin's mirror:
+  # Zelda visiting: the music (code/ages/balladeMusiques.s), then the secret room (no clue: Denis):
   # TX_5c4d until Link has been inside, TX_5c4e afterwards
   - name: TX_5c4c
     index: 0x4c
     text: |-
       \col(1)Zelda\col(0): I
-      brought some
-      music!\stop
-      Shall we listen?
-        \opt()Yes \opt()No
+      brought music,
+      and picross
+      puzzles!\stop
+      What shall it be?
+        \opt()Music
+        \opt()Picross \opt()No
   - name: TX_5c4d
     index: 0x4d
     text: |-
       \col(1)Zelda\col(0): Isn't
       there one hidden
-      room left?\stop
-      Marin's
-      mirror...\stop
-      Wear her ring,
-      and push it, to
-      see!
+      room left?
   - name: TX_5c4e
     index: 0x4e
     text: |-
-      \col(1)Zelda\col(0): A room
-      behind the
-      mirror! I knew
-      it!
+      \col(1)Zelda\col(0): You
+      found the hidden
+      room! I knew it!
+  # Marin, on her island, "Talk", until Link has gone through the mirror
+  - name: TX_5c4f
+    index: 0x4f
+    text: |-
+      \col(1)Marin\col(0): I hear
+      this game isn't
+      over yet...\stop
+      The developer is
+      only his own
+      reflection, until
+      you find him.\stop
+      Me, I know all
+      about it... But
+      you are not me!
+      Hee hee!
+  # Volleyball (TX_5b11) while Zelda has not been invited: no referee
+  - name: TX_5c50
+    index: 0x50
+    text: |-
+      \col(1)Marin\col(0): One
+      touch each! Two
+      in a row: point
+      to the other!\stop
+      A to jump.
+      First to 5!
+      No referee...
+  # Volleyball: Marin scores a point and teases Link (two per point, at random)
+  - name: TX_5c51
+    index: 0x51
+    text: |-
+      \col(1)Marin\col(0): Hee
+      hee! Too slow!
+  - name: TX_5c52
+    index: 0x52
+    text: |-
+      \col(1)Marin\col(0): Are
+      you asleep,
+      Link?
+  - name: TX_5c53
+    index: 0x53
+    text: |-
+      \col(1)Marin\col(0): The
+      ball is the
+      round thing!
+  - name: TX_5c54
+    index: 0x54
+    text: |-
+      \col(1)Marin\col(0): Are
+      you digging, or
+      playing?
+  - name: TX_5c55
+    index: 0x55
+    text: |-
+      \col(1)Marin\col(0): Do you
+      miss your sword?
+  - name: TX_5c56
+    index: 0x56
+    text: |-
+      \col(1)Marin\col(0): Even a
+      gull plays
+      better than you!
+  - name: TX_5c57
+    index: 0x57
+    text: |-
+      \col(1)Marin\col(0): One
+      more and I win!
+      Are you crying?
+  - name: TX_5c58
+    index: 0x58
+    text: |-
+      \col(1)Marin\col(0): And
+      that's the hero?
+  - name: TX_5c59
+    index: 0x59
+    text: |-
+      The numbers say
+      how many cells
+      to fill in a
+      row.\stop
+      A: fill a cell.
+      B: a cross.
+      Start: pause, I
+      keep your grid.
+  - name: TX_5c5a
+    index: 0x5a
+    text: |-
+      \col(1)Zelda\col(0): 20
+      out of 20! And I
+      thought they
+      were hard...\stop
+      You're full of
+      surprises,
+      \Link!
+  # Zelda introduces her picross book, as long as no puzzle is done; then TX_5c4c
+  - name: TX_5c5f
+    index: 0x5f
+    text: |-
+      \col(1)Zelda\col(0): You
+      know, I'm the
+      Oracle of
+      Wisdom.\stop
+      So yes, I do
+      have a brain!\stop
+      And since I'm on
+      holiday here, I
+      brought my
+      picross book!\stop
+      Will you help me
+      with it? I've
+      got music, too.\stop
+      What shall it be?
+        \opt()Music
+        \opt()Picross \opt()No
+  # The secret room (5:ef): the cheers, Marin, Zelda, Tarin, then the crowd, in the order of
+  # tools/make_foule.py CELLS (code/ages/balladeFoule.s)
+  - name: TX_5c5b
+    index: 0x5b
+    text: |-
+      \col(1)Everyone\col(0): BRAVO!
+      100 %!\stop
+      You found it
+      all, \Link! Even
+      us!
+  - name: TX_5c5c
+    index: 0x5c
+    text: |-
+      \col(1)Marin\col(0): You found
+      me.\stop
+      All the rest was
+      just a bonus!
+  - name: TX_5c5d
+    index: 0x5d
+    text: |-
+      \col(1)Zelda\col(0): 100 %?
+      Not bad. I'd
+      have got 101.
+  - name: TX_5c5e
+    index: 0x5e
+    text: |-
+      \col(1)Tarin\col(0): Well
+      done, my boy! I
+      grilled some
+      toadstools!
+  - name: TX_5c60
+    index: 0x60
+    text: |-
+      A room? For you,
+      it's free! For
+      life!
+  - name: TX_5c61
+    index: 0x61
+    text: |-
+      \col(1)Pinceau\col(0): Nobody
+      move! I'm
+      painting you
+      all!
+  - name: TX_5c62
+    index: 0x62
+    text: |-
+      \col(1)Noah\col(0): Granny
+      sings better
+      than Marin!
+      ...Shh!
+  - name: TX_5c63
+    index: 0x63
+    text: |-
+      \col(1)Mrs. Bonnet\col(0): And
+      they lived
+      happily ever
+      after. The end!
+  - name: TX_5c64
+    index: 0x64
+    text: |-
+      \col(1)Gaspard\col(0): She
+      said yes again!
+      Again!
+  - name: TX_5c65
+    index: 0x65
+    text: |-
+      Everything is
+      free tonight!
+      ...Just kidding.
+  - name: TX_5c66
+    index: 0x66
+    text: |-
+      \col(1)Lila\col(0): Sir Cork
+      saved you a
+      seat!
+  - name: TX_5c67
+    index: 0x67
+    text: |-
+      \col(1)Heloise\col(0): Gaspard
+      has his flippers
+      on! Tonight, we
+      dance!
+  - name: TX_5c68
+    index: 0x68
+    text: |-
+      \col(1)Bulle\col(0): Blub!
+      This place needs
+      a pool. But
+      BRAVO!
+  - name: TX_5c69
+    index: 0x69
+    text: |-
+      \col(1)Postman\col(0): A
+      letter for you!
+      It's signed...
+      everyone!
+  - name: TX_5c6a
+    index: 0x6a
+    text: |-
+      \col(1)Brasia\col(0): Bong! A
+      medal! One of a
+      kind!
+  - name: TX_5c6b
+    index: 0x6b
+    text: |-
+      \col(1)Spade\col(0): I put
+      down my shovel.
+      To clap for you.
+  - name: TX_5c6c
+    index: 0x6c
+    text: |-
+      \col(1)Bell-ringer\col(0):
+      Ding! Dong!
+      Tonight, I ring
+      for you!
+  - name: TX_5c6d
+    index: 0x6d
+    text: |-
+      \col(1)The king\col(0): I want
+      a secret room
+      too! Guards!
+  - name: TX_5c6e
+    index: 0x6e
+    text: |-
+      \col(1)Tic\col(0): Tac is
+      hiding in here.
+      Not a word!
+  - name: TX_5c6f
+    index: 0x6f
+    text: |-
+      \col(1)Miller\col(0): Who's
+      minding the
+      mills tonight?\stop
+      ...Oh.
+  - name: TX_5c70
+    index: 0x70
+    text: |-
+      \col(1)Fairy\col(0): Hey! Ho!
+      Listen!
+      ...Bravo!
+  - name: TX_5c71
+    index: 0x71
+    text: |-
+      Grrr...\stop
+      (It's clapping.
+      With its claws.)

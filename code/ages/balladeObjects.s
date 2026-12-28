@@ -5849,7 +5849,7 @@ terrierTomb:
 ; Portée, le miroir de sa maison ($48, à coté de l'armoire, 3:2a) se traverse : on fonce dedans
 ; (haut, un moment) et on se retrouve derrière, dans la salle secrète (5:ef, story/salles/
 ; ile_marine.txt) : les remerciements ($49, l'étagère), le sound test et le music test ($4a, $4b :
-; un choix +1, -1, Jouer, Fin), le bestiaire ($4c : les ennemis du jeu, figés). Le miroir de la
+; un choix +1, -1, Jouer, Fin), et tout le monde ($4c : la foule et le bestiaire, balladeFoule.s). La porte de la
 ; salle secrète ramène chez Marine. Sans la bague, ce n'est qu'un miroir.
 ; ==================================================================================================
 
@@ -5858,16 +5858,41 @@ terrierTomb:
 ; Awakening DX (Denis) : avec la bague, Link le pousse, le panneau tourne avec lui (les poses de DX,
 ; art/miroir.txt : Link pousse, aplati, le panneau de biais, la face, de biais) et il passe de
 ; l'autre côté. var31 : les images du tour ; var32 : l'image montrée (4 x la pose).
+; Denis (28/12/2026) : dès que la bague est au doigt, le bruit d'énigme résolue des donjons et le
+; miroir tourne sur lui-même : c'est la porte à sens unique de DX, avec sa flèche (image 5). var33 :
+; 1 = la porte. Bague retirée : le miroir. Une fois la salle secrète vue, plus de bruit : la porte
+; est déjà là en entrant. var34 : le temps d'arriver, avant que le miroir change.
 easterMirror:
+	; dans la salle secrète : sa porte à elle
+	ld a,(wActiveGroup)
+	cp $05
+	jp z,@secretDoor
 	ld e,Interaction.state
 	ld a,(de)
 	dec a
 	jr z,@idle
 	dec a
 	jp z,@turn
+	dec a
+	jp z,@change
 	ld a,$01
 	ld (de),a
 	call interactionInitGraphics
+	ld e,Interaction.var34
+	ld a,40
+	ld (de),a
+	ld a,(wGroup5RoomFlags+$ef)
+	and ROOMFLAG_VISITED
+	jr z,+
+	ld a,(wActiveRing)
+	cp BALLADE_EASTER_RING
+	jr nz,+
+	ld e,Interaction.var33
+	ld a,$01
+	ld (de),a
+	ld a,$14
+	call @setPose
++
 	ld h,d
 	ld l,Interaction.collisionRadiusY
 	ld (hl),$06
@@ -5879,10 +5904,37 @@ easterMirror:
 
 @idle:
 	call objectPreventLinkFromPassing
-	ld e,Interaction.var30
+	ld h,d
+	ld l,Interaction.var34
+	ld a,(hl)
+	or a
+	jr z,+
+	dec (hl)
+	ret
++
+	dec l ; var33
 	ld a,(wActiveRing)
 	cp BALLADE_EASTER_RING
-	jp nz,@reset
+	jr z,+
+	; la bague n'est pas (ou plus) au doigt : un miroir
+	bit 0,(hl)
+	ret z
+	ld (hl),$00
+	xor a
+	jp @setPose
++
+	bit 0,(hl)
+	jr nz,+
+	; la bague vient d'être mise
+	inc (hl)
+	ld l,Interaction.state
+	ld (hl),$03
+	ld l,Interaction.var31
+	ld (hl),$00
+	ld a,SND_SOLVEPUZZLE
+	jp playSound
++
+	ld e,Interaction.var30
 	; Link juste en dessous, tourné vers le haut, qui pousse
 	ld a,(w1Link.direction)
 	or a
@@ -5936,6 +5988,9 @@ easterMirror:
 	ld hl,@turnPoses
 	rst_addAToHl
 	ld a,(hl)
+;;
+; L'image A (4 x la pose)
+@setPose:
 	; en relatif (var32 = l'image montrée) : le jeu recale oamTileIndexBase selon la place des
 	; images en mémoire vidéo
 	ld h,d
@@ -5949,25 +6004,45 @@ easterMirror:
 	ret
 
 @turnPoses:
-	.db $04, $08, $0c, $00, $00, $10, $0c
+	.db $04, $08, $0c, $14, $14, $10, $0c
+
+; Le miroir devient la porte de DX : il tourne sur lui-même (8 images par pose)
+@change:
+	call objectPreventLinkFromPassing
+	ld h,d
+	ld l,Interaction.var31
+	ld a,(hl)
+	inc (hl)
+	cp 6*8-1
+	jr c,+
+	ld l,Interaction.state
+	ld (hl),$01
++
+	rrca
+	rrca
+	rrca
+	and $07
+	ld hl,@changePoses
+	rst_addAToHl
+	ld a,(hl)
+	jr @setPose
+
+@changePoses:
+	.db $0c, $10, $00, $0c, $10, $14
+
+@secretDoor:
+	jpab balladeFoule.door
 
 @through:
 	xor a
 	ld (wDisabledObjects),a
 	ld hl,w1Link.visible
 	set 7,(hl)
-	ld a,(wActiveGroup)
-	cp $03
-	ld bc,$85ef		; chez Marine -> la salle secrète (5:ef)
-	ld a,$97
-	jr z,+
-	ld bc,$832a		; la salle secrète -> chez Marine (3:2a), devant le miroir (2,6)
-	ld a,$26
-+
+	ld a,$9c		; chez Marine -> la salle secrète (5:ef), en bas à droite, devant la porte
 	ld (wWarpDestPos),a
-	ld a,b
+	ld a,$85
 	ld (wWarpDestGroup),a
-	ld a,c
+	ld a,$ef
 	ld (wWarpDestRoom),a
 	xor a
 	ld (wWarpTransition),a
@@ -6337,16 +6412,6 @@ easterJukebox:
 	ret
 
 ;;
-; Le bestiaire ($4c, invisible) : les ennemis de la salle sont figés (statues), sans collisions
+; La foule de la salle secrète, et les monstres du bestiaire ($4c, invisible)
 easterBestiary:
-	ld hl,wDisabledObjects
-	set 2,(hl)
-	ld h,FIRST_ENEMY_INDEX
--
-	ld l,Enemy.collisionType
-	res 7,(hl)
-	inc h
-	ld a,h
-	cp LAST_ENEMY_INDEX+1
-	jr c,-
-	ret
+	jpab balladeFoule.crowd

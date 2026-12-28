@@ -42,9 +42,15 @@ setShovelLoadout:
 	ld b,$01
 	jr setLoadout
 
+; Le volley de l'île de Marine (balladeFin.volley) : la plume sur A, rien sur B
+setFeatherLoadout:
+	ld b,$03
+	jr setLoadout
+
 setSwordLoadout:
 	ld b,$02
-
+;;
+; b : 1 la Pelle, 2 l'épée, 3 la plume
 setLoadout:
 	; On ne quitte pas la partie (Denis : on pouvait s'en aller avec la Pelle)
 	ld a,$01
@@ -70,6 +76,14 @@ setLoadout:
 	ld (wInventoryB),a
 	jr @refresh
 @sword:
+	dec b
+	jr z,+
+	ld a,ITEM_FEATHER
+	ld (wInventoryA),a
+	xor a
+	ld (wInventoryB),a
+	jr @refresh
++
 	xor a
 	ld (wInventoryA),a
 	ld a,TREASURE_SWORD
@@ -154,10 +168,19 @@ main:
 	jr z,@gameChosen
 	dec b
 	jp z,@offer		; le niveau vient d'être choisi
-	; Le Labyrinthe des Lynels (TX_5a4c) : « J'y vais » -> la salle 5:e9 (code/ages/balladePac.s)
+	; Le Labyrinthe des Lynels (TX_5a4c) : « J'y vais » -> la salle 5:e9 (code/ages/balladePac.s) ; 10
+	; rubis, comme le niveau facile des deux autres jeux (Denis : « qu'on paye bien pour chacun »)
 	ld a,(wSelectedTextOption)
 	or a
 	ret nz
+	ld a,RUPEEVAL_010
+	call cpRupeeValue
+	jr z,+
+	ld bc,TX_5a45		; pas assez de rubis
+	jp showText
++
+	ld a,RUPEEVAL_010
+	call removeRupeeValue
 	ld a,$85
 	ld (wWarpDestGroup),a
 	ld a,$e9

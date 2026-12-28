@@ -535,6 +535,7 @@
 	m_GfxData spr_ballade_pnj_4
 	m_GfxData spr_ballade_moulin
 	m_GfxData spr_ballade_forain
+	m_GfxData spr_ballade_volley
 	m_GfxData spr_film
 	m_GfxData gfx_film_bg
 	m_GfxData map_film_bg
