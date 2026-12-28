@@ -387,21 +387,15 @@ screenTransitionState2:
 	jr c,@fail
 
 .ifdef ROM_AGES
-	; BALLADE: dehors (groupes 0 et 1), jamais de changement d'écran sur la mer profonde ($fc),
-	; même avec les Écailles de Sirène : les îles ne se rejoignent qu'en Bateau-Rondin
-	ld a,(wActiveGroup)
-	cp $02
-	jr nc,+
+	; BALLADE: jamais de changement d'écran sur la mer profonde ($fc), même avec les Écailles de
+	; Sirène : les îles ne se rejoignent qu'en Bateau-Rondin, et de l'arène du forain (5:ea) on nageait
+	; jusque dans une salle d'Ages (tools/test_bords.py)
 	ld a,(wObjectTileIndex)
 	cp TILEINDEX_DEEP_WATER
 	jr z,@fail
-+
 	ld a,TREASURE_MERMAID_SUIT
 	call checkTreasureObtained
 	ret c
-	ld a,(wObjectTileIndex)
-	cp TILEINDEX_DEEP_WATER
-	jr z,@fail
 .endif
 
 	ld a,TREASURE_FLIPPERS
