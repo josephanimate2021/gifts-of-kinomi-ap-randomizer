@@ -17,6 +17,17 @@
 .define voyageScroll wMenuUnionStart+3	; 1 : la liste commence à la 2e île
 
 main:
+	; Ouvert par Zelda (balladeFin.zeldaVisit), pas par le Bateau-Rondin : la liste des musiques
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.id
+	ld a,(hl)
+	cp INTERAC_BALLADE_CREUSE
+	jr nz,+
+	jpab balladeMusiques.main
++
 	call clearOam
 	ld a,(wMenuActiveState)
 	or a

@@ -27570,3 +27570,31 @@ groups:
       Make an effort!
       One hit at a
       time!
+  # Zelda visiting: the music (code/ages/balladeMusiques.s), then the room behind Marin's mirror:
+  # TX_5c4d until Link has been inside, TX_5c4e afterwards
+  - name: TX_5c4c
+    index: 0x4c
+    text: |-
+      \col(1)Zelda\col(0): I
+      brought some
+      music!\stop
+      Shall we listen?
+        \opt()Yes \opt()No
+  - name: TX_5c4d
+    index: 0x4d
+    text: |-
+      \col(1)Zelda\col(0): Isn't
+      there one hidden
+      room left?\stop
+      Marin's
+      mirror...\stop
+      Wear her ring,
+      and push it, to
+      see!
+  - name: TX_5c4e
+    index: 0x4e
+    text: |-
+      \col(1)Zelda\col(0): A room
+      behind the
+      mirror! I knew
+      it!

@@ -27711,3 +27711,32 @@ groups:
       Fais un effort!
       Un coup à la
       fois!
+  # Zelda en visite, la musique (Denis : « c'est Zelda qui doit nous dire si on veut écouter de la
+  # musique »), puis la salle derrière le miroir de Marine (« il reste une salle cachée, non ? ») :
+  # TX_5c4d tant que Link n'y est pas entré, TX_5c4e après
+  - name: TX_5c4c
+    index: 0x4c
+    text: |-
+      \col(1)Zelda\col(0): J'ai
+      apporté de la
+      musique!\stop
+      On en écoute?
+        \opt()Oui \opt()Non
+  - name: TX_5c4d
+    index: 0x4d
+    text: |-
+      \col(1)Zelda\col(0): Il
+      reste une salle
+      cachée, non?\stop
+      Le miroir de
+      Marine...\stop
+      Mets sa bague,
+      et pousse-le,
+      pour voir!
+  - name: TX_5c4e
+    index: 0x4e
+    text: |-
+      \col(1)Zelda\col(0): Une
+      salle derrière
+      le miroir! J'en
+      étais sûre!

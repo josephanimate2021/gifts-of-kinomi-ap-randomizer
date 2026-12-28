@@ -854,32 +854,101 @@ shell:
 
 ;;
 ; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
-; téléphone) : immobile, solide ; A : une de ses répliques (TX_5c0b-0e)
+; téléphone) : immobile, solide ; A : « On écoute de la musique ? » (Denis : « c'est Zelda qui doit nous
+; dire si on veut écouter de la musique »).
+; Oui : la liste (balladeMusiques.s), en plein écran ; au retour, tant que la salle derrière le miroir
+; n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il reste une salle cachée, non ? »).
+; Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
 zeldaVisit:
 	ld e,Interaction.state
 	ld a,(de)
 	or a
-	jr nz,@idle
+	jr nz,@run
 	ld a,GLOBALFLAG_BALLADE_ZELDA
 	call checkGlobalFlag
 	jp z,interactionDelete
 	ld a,PALH_ZELDA
 	call loadPaletteHeader
 	jp npcLikeInit
-@idle:
+@run:
 	call objectPreventLinkFromPassing
+	ld e,Interaction.state
+	ld a,(de)
+	dec a
+	jr z,@idle
+	dec a
+	jr z,@answer
+
+	; la liste est refermée
+	ld a,(wOpenedMenuType)
+	or a
+	ret nz
+	ld (wDisabledObjects),a
+	call @backToIdle
+	call @secretFound
+	ret nz
+	ld bc,TX_5c4d
+	jp showText
+
+@idle:
 	ld e,Interaction.pressedAButton
 	ld a,(de)
 	or a
 	ret z
 	xor a
 	ld (de),a
+	call interactionIncState
+	ld bc,TX_5c4c
+	jp showText
+
+@answer:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld a,(wSelectedTextOption)
+	or a
+	jr nz,@chat
+	call interactionIncState
+	ld a,$91
+	ld (wDisabledObjects),a
+	ld a,d
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_VOYAGE
+	jp openMenu
+
+@chat:
+	call @backToIdle
 	call getRandomNumber
+	and $07
+	ld c,a
+	; la salle cachée : une fois sur deux tant qu'elle ne l'est plus, sinon une sur huit
+	call @secretFound
+	ld a,c
+	jr nz,+
+	cp $04
+	ld bc,TX_5c4d
+	jp nc,showText
++
+	cp $04
+	ld bc,TX_5c4e
+	jp z,showText
 	and $03
 	add <TX_5c0b
 	ld c,a
 	ld b,>TX_5c0b
 	jp showText
+
+@backToIdle:
+	ld e,Interaction.state
+	ld a,$01
+	ld (de),a
+	ret
+
+; @param[out]	zflag	nz : Link est déjà passé derrière le miroir de Marine (5:ef)
+@secretFound:
+	ld a,(wGroup5RoomFlags+$ef)
+	and ROOMFLAG_VISITED
+	ret
 
 ;;
 ; Un anneau gagné ($26, créé par balladeRingReward ; var30-31 : l'objet du trésor) : il attend que

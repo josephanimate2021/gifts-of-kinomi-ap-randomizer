@@ -315,6 +315,20 @@ darkEyesGfx:
 		.include "code/ages/balladeVoyageGfx.s"
 	.ends
 
+	 ; BALLADE: la liste des musiques, sur l'île de Marine (tools/make_musiques.py) ; les noms : une banque par langue
+	 m_section_superfree Ballade_Musiques namespace balladeMusiques
+		.include "code/ages/balladeMusiques.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesGfx ALIGN $10
+		.include "code/ages/balladeMusiquesGfx.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesFr ALIGN $10
+		.include "code/ages/balladeMusiquesFr.s"
+	.ends
+	 m_section_superfree Ballade_MusiquesEn ALIGN $10
+		.include "code/ages/balladeMusiquesEn.s"
+	.ends
+
 	 ; BALLADE: la progression vers le 100 % (le menu, 3e page, B)
 	 m_section_superfree Ballade_Tracker namespace balladeTracker
 		.include "code/ages/balladeTracker.s"
