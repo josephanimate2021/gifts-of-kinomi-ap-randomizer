@@ -763,7 +763,7 @@ shell:
 	ld a,(wActiveMusic)
 	cp MUS_BALLADE_BERCEUSE
 	jr nz,+
-	ld a,MUS_BALLADE_ILE
+	ld a,MUS_BALLADE_THEME
 	ld (wActiveMusic),a
 	call playSound
 +
