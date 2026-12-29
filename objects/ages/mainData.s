@@ -3937,6 +3937,7 @@ group1Map3aObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $18 $28 $48
 	obj_End
 group1Map3bObjectData:
+	obj_Interaction $dc $07 $18 $88
 	obj_End
 group1Map3cObjectData:
 	obj_End
@@ -3977,6 +3978,7 @@ group1Map56ObjectData:
 	obj_End
 group1Map57ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+	obj_Interaction $dc $07 $48 $18 ; un quart de cœur sur l'îlot (drapeau $20 de la salle)
 	obj_End
 group1Map58ObjectData:
 	obj_End

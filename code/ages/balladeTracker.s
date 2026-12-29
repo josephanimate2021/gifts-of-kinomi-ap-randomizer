@@ -3,13 +3,13 @@
 ; Dans le menu, 3e page, B : le menu se ferme et l'écran de la progression
 ; s'ouvre (MENU_BALLADE_PROGRESS).
 ; - les couplets (les essences, 7, + le 8e, chanté à Zelda à la fin : GLOBALFLAG_BALLADE_FIN) ;
-; - les cœurs (11 au plus : 3 + 6 réceptacles + 10 quarts, les deux derniers restent des quarts) et les quarts
-;   du cœur suivant ;
+; - les cœurs (12 au plus : 3 + 6 réceptacles + 12 quarts) et les quarts trouvés, sur les 12 du jeu
+;   (progressTrackerHearts) ;
 ; - les objets (@items, 15, et 3 améliorations : la Cape, la Master Sword, le Bracelet des Âmes) ;
 ; - les anneaux (les 5 de la Ballade) ;
 ; - les coffres (balladeTrackerChests.s, tools/make_tracker.py : le drapeau $20 de leur salle).
 ; Le pour cent : 20 points par sorte, au prorata (les cœurs : les quarts gagnés depuis les 3 du
-; départ, sur 34 : 6 réceptacles et 10 quarts, le 10e enterré en 1:89). Une salle de boss doit
+; départ, sur 36 : 6 réceptacles et 12 quarts). Une salle de boss doit
 ; porter le mot « boss » dans son plan : sinon il revient après la fin et redonne son réceptacle.
 ; var30-36 : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent.
 ; ==================================================================================================
@@ -49,14 +49,34 @@ main:
 	ld e,Interaction.var30
 	ld a,c
 	ld (de),a
-	; Les cœurs, et les quarts du suivant
+	; Les cœurs
 	ld a,(wLinkMaxHealth)
 	srl a
 	srl a
 	inc e
 	ld (de),a
-	ld a,(wNumHeartPieces)
-	inc e
+	; Les quarts trouvés
+	ld hl,progressTrackerHearts
+	ld c,$00
+	ld b,BALLADE_TRACKER_HEARTS
+-
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	push hl
+	ld h,a
+	ld l,e
+	ld a,(hl)
+	pop hl
+	and (hl)
+	inc hl
+	jr z,+
+	inc c
++
+	dec b
+	jr nz,-
+	ld e,Interaction.var32
+	ld a,c
 	ld (de),a
 	; Les objets
 	ld hl,@items
@@ -152,7 +172,7 @@ main:
 	xor a
 +
 	ld b,a
-	ld c,34
+	ld c,24+BALLADE_TRACKER_HEARTS
 	call @points
 	call @addPoints
 	ld e,Interaction.var33

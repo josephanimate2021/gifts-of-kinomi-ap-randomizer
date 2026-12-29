@@ -12,6 +12,12 @@ mapMarks:
 	.db $00, $20, 1
 	.dw wGroup1RoomFlags+$20
 	.db $20 ; Tic et Tac (les cinq cachettes)
+	.db $00, $3b, 1
+	.dw wGroup1RoomFlags+$3b
+	.db $20 ; la plage noire, derrière les rochers
+	.db $00, $57, 1
+	.dw wGroup1RoomFlags+$57
+	.db $20 ; l'îlot du pont de nuages
 	.db $00, $62, 1
 	.dw wGroup0RoomFlags+$62
 	.db $20 ; la grand-mère de Noé (le Songe)
@@ -39,7 +45,7 @@ mapMarks:
 	.db 1<<(BALLADE_EASTER_RING&7) ; Marine, sur son île
 	.db $01, $ac, 3
 	.dw wRingsObtained+(POWER_RING_L1>>3)
-	.db 1<<(POWER_RING_L1&7) ; le 1er Labyrinthe des Lynels
+	.db 1<<(POWER_RING_L1&7) ; le 2e Labyrinthe des Lynels
 	.dw wRingsObtained+(CHARGE_RING>>3)
 	.db 1<<(CHARGE_RING&7) ; le Mamono
 	.dw wRingsObtained+(BALLADE_CAMELEON_RING>>3)

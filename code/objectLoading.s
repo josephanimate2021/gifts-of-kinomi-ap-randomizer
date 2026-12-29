@@ -74,6 +74,11 @@ parseObjectData:
 	ld a,GLOBALFLAG_OBTAINED_RING_BOX
 	call setGlobalFlag
 +
+	; (elle est un des 18 objets de l'écran de progression : notée comme obtenue, aussi dans les
+	; parties déjà commencées)
+	ld a,TREASURE_RING_BOX
+	ld hl,wObtainedTreasureFlags
+	call setFlag
 	ld a,(wNumUnappraisedRingsBcd)
 	or a
 	jr z,+

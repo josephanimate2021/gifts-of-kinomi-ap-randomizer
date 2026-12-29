@@ -61,3 +61,32 @@ progressTrackerChests:
 	.db $05, $3d
 	.db $05, $37
 	.db $05, $39
+
+; Les quarts de cœur : l'octet, le bit (pris)
+.define BALLADE_TRACKER_HEARTS 12
+
+progressTrackerHearts:
+	.dw wGroup1RoomFlags+$ac
+	.db $80 ; le coffre à la bombe du forain (le démineur en Difficile)
+	.dw wGroup5RoomFlags+$ea
+	.db $80 ; le coffre au monstre du forain (le Mamono en Dur sans être blessé)
+	.dw wGroup5RoomFlags+$ee
+	.db $80 ; le coffre au Lynel du forain (le 2e Labyrinthe des Lynels)
+	.dw wGroup1RoomFlags+$74
+	.db $40 ; la carte au trésor
+	.dw wGroup0RoomFlags+$62
+	.db $20 ; la grand-mère de Noé (le Songe)
+	.dw wGroup1RoomFlags+$b3
+	.db $02 ; la chanteuse du Grand Sommeil
+	.dw wGroup5RoomFlags+$d2
+	.db $20 ; la Fosse de Bulle, à 3 m
+	.dw wGroup1RoomFlags+$20
+	.db $20 ; Tic et Tac (les cinq cachettes)
+	.dw wBoughtShopItems2
+	.db $40 ; la boutique de Pépin
+	.dw wGroup1RoomFlags+$89
+	.db $40 ; enterré au milieu du motif
+	.dw wGroup1RoomFlags+$3b
+	.db $20 ; la plage noire, derrière les rochers
+	.dw wGroup1RoomFlags+$57
+	.db $20 ; l'îlot du pont de nuages

@@ -1091,7 +1091,7 @@ progress:
 
 ; Le maximum de chaque sorte (balladeTracker.s)
 @maximums:
-	.db 8, 11, 4, 18, 5, BALLADE_TRACKER_CHESTS
+	.db 8, 12, BALLADE_TRACKER_HEARTS, 18, 5, BALLADE_TRACKER_CHESTS
 
 	; A, B ou Start : on revient (comme closeMenu, bank2.s)
 @wait:
