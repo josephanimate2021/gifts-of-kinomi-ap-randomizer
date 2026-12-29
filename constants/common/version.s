@@ -74,6 +74,7 @@
 ; 0 = comme d'habitude.
 .define BALLADE_OPTIONS_ADDR		$3fe0
 .define BALLADE_OPT_HUD_BAS		$3ff0 ; 1 = la barre d'état en bas de l'écran
+.define BALLADE_OPT_LANGUE		$3ff1 ; 0 = demandée sur la plage, 1 = l'anglais, 2 = l'autre langue de la ROM
 
 ; BALLADE: la barre d'état en bas (code/ages/balladeHudBas.s) : prochain événement de l'interruption
 ; d'affichage (wBalladeHudPhase)

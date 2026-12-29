@@ -216,7 +216,12 @@ getFileDisplayVariableAddress_paramE:
 ;;
 ; BALLADE: avant de choisir un fichier, la langue n'est pas connue : les menus prennent celle du
 ; dernier fichier sauvé (écrite par saveFile en SRAM $bff0). 1 = français, sinon anglais.
+; (une ROM faite dans une langue : toujours celle-là, BALLADE_OPT_LANGUE)
 balladeMenuLanguage:
+	ld a,(BALLADE_OPT_LANGUE)
+	dec a
+	cp $02
+	jr c,+
 	ld a,$0a
 	ld ($1111),a
 	ld a,($bff0)

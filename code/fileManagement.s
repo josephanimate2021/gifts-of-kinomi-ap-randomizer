@@ -125,6 +125,14 @@ loadFile:
 	ld h,b
 	ld de,wFileStart
 	call copyFileFromHlToDe
+
+	; BALLADE: une ROM faite dans une langue : ses sauvegardes aussi, même d'une autre version du jeu
+	ld a,(BALLADE_OPT_LANGUE)
+	dec a
+	cp $02
+	jr nc,+
+	ld (wActiveLanguage),a
++
 	pop af
 	ret
 

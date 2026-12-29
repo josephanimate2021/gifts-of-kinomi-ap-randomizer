@@ -27,8 +27,12 @@ marineBeachScript:
 
 	; La langue du jeu (gardée dans la sauvegarde) : 0 = anglais, 1 = français. Link est
 	; allongé sur le sable ; Marine arrive juste après.
+	; (une ROM faite dans une langue : pas de question)
+	jumpifmemoryeq BALLADE_OPT_LANGUE, $01, @english
+	jumpifmemoryeq BALLADE_OPT_LANGUE, $02, @french
 	showtext TX_5a17
 	jumpiftextoptioneq $00, @french
+@english:
 	writememory wActiveLanguage, $00
 	scriptjump @languageChosen
 @french:
