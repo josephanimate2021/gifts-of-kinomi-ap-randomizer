@@ -43,6 +43,7 @@ picrossLevels:
 	.dw picross18
 	.dw picross19
 	.dw picross20
+	.dw picrossLesson_level ; la leçon (tools/make_lecon.py)
 
 ; Largeur, hauteur, la place de la grille (x, y), les chiffres par rangée, par colonne ; la solution
 ; (un mot par rangée, la case de gauche dans le bit 0) ; les couleurs du sprite ; les chiffres des

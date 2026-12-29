@@ -3782,6 +3782,10 @@ w5NameEntryCharacterGfx:	dsb $800 ; $d000
 ; plan d'un donjon l'effaçait dès qu'on y entrait.)
 w5BalladePicross:	dsb $100 ; $d800
 
+; BALLADE: la petite grille de la leçon de picross, pareil (elle ne touche pas à celle en cours) ; elle ne
+; sert que pendant la leçon
+w5BalladeLecon:		dsb $100 ; $d900
+
 .ENDS
 
 ; ==================================================================================================

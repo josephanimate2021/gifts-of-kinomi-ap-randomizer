@@ -10,6 +10,12 @@
 ; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : la suivante.
 ;
 ; La grille : w5BalladePicross. Les grilles, les images : tools/make_picross.py.
+;
+; La leçon (Denis : « en gros c'est un picross commenté ») : la première fois, et chaque fois qu'on la
+; demande (var38 de Zelda : 2). Une petite grille à part (w5BalladeLecon) ; Zelda, en grand à droite, explique
+; une idée, montre des cases en jaune, et attend qu'on les remplisse ; ailleurs, elle râle. À la fin, la
+; Triforce devient d'or, et on passe à la vraie grille. Les étapes, ses visages : tools/make_lecon.py ; ses
+; phrases : TX_5c59, TX_5c8d-5c95.
 ; ==================================================================================================
 .define picrossLevel wMenuUnionStart	; la grille (0-19)
 .define picrossCursor wMenuUnionStart+1	; la case choisie : y*16 + x
@@ -22,8 +28,11 @@
 .define picrossData wMenuUnionStart+8	; (2 octets) son adresse
 .define picrossPaint wMenuUnionStart+10	; ce qu'on pose tant que le bouton est tenu ; $ff : rien
 .define picrossFrom wMenuUnionStart+11	; ... sur les cases qui sont comme ça
-.define picrossMode wMenuUnionStart+12	; 0 on joue, 1 juste !, 2 le dessin se déroule, 3 il est là, 4 la suivante
+.define picrossMode wMenuUnionStart+12	; 0 on joue, 1 juste !, 2 le dessin se déroule, 3 il est là, 4 la suivante ;
+					; la leçon : 5 une étape, 6 Zelda parle, 7 à Link, 8 bien !, 9 raté, 10 fini
 .define picrossTimer wMenuUnionStart+13
+.define picrossLesson wMenuUnionStart+14	; la leçon : son étape (1...) ; 0 : une vraie grille
+.define picrossFace wMenuUnionStart+15	; ... le visage de Zelda
 
 .define PICROSS_SOLUTION 6		; dans une grille : la solution, les couleurs, les chiffres
 .define PICROSS_COLORS PICROSS_SOLUTION+30
@@ -38,6 +47,15 @@ main:
 	jr nz,@run
 	ld hl,wMenuActiveState
 	inc (hl)
+	; les grilles (var38 de Zelda : 1), ou la leçon (2)
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.var38
+	ld a,(hl)
+	dec a
+	ld (picrossLesson),a
 
 ; Une grille : l'écran éteint, tout est chargé
 @begin:
@@ -59,7 +77,12 @@ main:
 	ldh (<hCameraY),a
 	ld (wScreenOffsetX),a
 	ld (wScreenOffsetY),a
-	call @drawCursor
+	ld a,(picrossLesson)
+	or a
+	push af
+	call z,@drawCursor
+	pop af
+	call nz,@lessonSprites
 	jp fastFadeinFromWhite
 
 @run:
@@ -70,6 +93,12 @@ main:
 	.dw @unroll
 	.dw @shown
 	.dw @next
+	.dw @lessonStep
+	.dw @lessonTalk
+	.dw @lessonPlay
+	.dw @lessonWell
+	.dw @lessonWrong
+	.dw @lessonLeave
 
 ;;
 ; On joue
@@ -175,6 +204,9 @@ main:
 	call @getCell
 	ld hl,picrossFrom
 	cp (hl)
+	jr nz,+
+	; (la leçon : seulement les cases qu'elle demande)
+	call @allowed
 	jr z,@put
 +
 	call @drawClues
@@ -184,14 +216,22 @@ main:
 @press:
 	ld a,(picrossCursor)
 	ld e,a
+	call @allowed
+	jp nz,@lessonRefuse
 	call @getCell
 	ld c,$00
 	cp b
 	jr nz,+
+	; (la leçon n'efface rien)
+	ld a,(picrossLesson)
+	or a
+	ld a,b
+	jr nz,++
 	ld c,b
 	ld b,$00
 +
 	ld a,b
+++
 	ld (picrossPaint),a
 	ld a,c
 	ld (picrossFrom),a
@@ -202,7 +242,7 @@ main:
 @put:
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
-	ld h,>w5BalladePicross
+	call @page
 	ld l,e
 	ld (hl),b
 	ld a,b
@@ -219,6 +259,9 @@ main:
 	pop de
 	call @drawClues
 	call @copyMap
+	ld a,(picrossLesson)
+	or a
+	jp nz,@lessonCheck
 
 	; tout est juste ?
 	ld a,(picrossH)
@@ -359,6 +402,10 @@ main:
 ;;
 ; La grille du moment : ses nombres, son nom, ses couleurs, ce qu'on y avait déjà fait
 @loadLevel:
+	ld a,(picrossLesson)
+	or a
+	ld a,PICROSS_COUNT	; (la dernière de la table : celle de la leçon)
+	jr nz,+
 	ld a,(wBalladePicross)
 -
 	cp PICROSS_COUNT
@@ -387,6 +434,8 @@ main:
 
 	; le nom : 640 octets chacun
 	pop af
+	cp PICROSS_COUNT
+	jp z,@lessonLoad
 	ld b,a
 	ld h,a
 	ld l,$00
@@ -451,6 +500,12 @@ main:
 ;;
 ; Toute la carte
 @drawAll:
+	ld a,(picrossLesson)
+	or a
+	jr z,+
+	call @lessonScreen
+	jr @drawNumbers
++
 	ld a,:w4TileMap
 	ld ($ff00+R_SVBK),a
 	ld hl,w4TileMap
@@ -471,6 +526,7 @@ main:
 	ld (hl),PICROSS_NUMBER+PICROSS_COUNT
 
 	; les chiffres des rangées, puis des colonnes
+@drawNumbers:
 	ld a,PICROSS_CLUES
 	call @data
 	ld d,h
@@ -501,6 +557,7 @@ main:
 	call @copyBlock
 
 	; les cases, et les couleurs des chiffres
+@drawCells:
 	ld a,(picrossH)
 	dec a
 	swap a
@@ -622,9 +679,19 @@ main:
 @getCell:
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
-	ld h,>w5BalladePicross
+	call @page
 	ld l,e
 	ld a,(hl)
+	ret
+
+;;
+; @param[out]	h	Où est la grille : la vraie, ou celle de la leçon
+@page:
+	ld a,(picrossLesson)
+	or a
+	ld h,>w5BalladePicross
+	ret z
+	ld h,>w5BalladeLecon
 	ret
 
 ;;
@@ -665,8 +732,11 @@ main:
 	ld c,a
 	call @mapAddress
 	ld (hl),d
+	call @cellPalette
+	push af
 	call @attributeAddress
-	ld (hl),$00
+	pop af
+	ld (hl),a
 	ret
 @@fifth:
 	cp $04
@@ -794,7 +864,7 @@ main:
 	add e
 	dec a
 	ld l,a
-	ld h,>w5BalladePicross
+	call @page
 	ld bc,$0000
 -
 	ld a,(hl)
@@ -847,7 +917,7 @@ main:
 	ld a,l
 	and $01
 	ld c,a
-	ld h,>w5BalladePicross
+	call @page
 	ld l,e
 	ld a,(hl)
 	cp $01
@@ -894,4 +964,464 @@ main:
 	ld hl,picrossCursorSprites
 	jp addSpritesToOam_withOffset
 
+; --- La leçon
+
+;;
+; @param[out]	hl	L'étape : son texte, celui d'une erreur, ce qu'on pose (+ $80 : à trouver), les cases, $ff
+@step:
+	ld a,(picrossLesson)
+	dec a
+	ld hl,lessonSteps
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	ret
+
+;;
+; @param	e	Une case
+; @param[out]	a	Ce que l'étape y veut (+ $80 : à trouver) ; 0 : rien (bc, de gardés)
+@wanted:
+	push bc
+	call @step
+	inc hl
+	inc hl
+	ldi a,(hl)
+	ld b,a
+-
+	ldi a,(hl)
+	cp e
+	jr z,+
+	inc a
+	jr nz,-
+	ld b,a
++
+	ld a,b
+	pop bc
+	ret
+
+;;
+; @param	b	Ce qu'on veut poser
+; @param	e	La case
+; @param[out]	zflag	z : on peut (toujours, hors de la leçon ; bc, de gardés)
+@allowed:
+	ld a,(picrossLesson)
+	or a
+	ret z
+	call @wanted
+	and $7f
+	cp b
+	ret
+
+;;
+; @param	e	Une case
+; @param[out]	a	Sa palette : dans la leçon, jaune si Zelda la montre (bc, de gardés)
+@cellPalette:
+	ld a,(picrossLesson)
+	or a
+	ret z
+	push bc
+	call @wanted
+	ld b,$05
+	or a
+	jr z,+
+	bit 7,a
+	jr nz,+
+	ld c,a
+	call @getCell
+	cp c
+	jr z,+
+	dec b
++
+	ld a,b
+	pop bc
+	ret
+
+; La fin de @loadLevel : les couleurs, sa grille vide
+@lessonLoad:
+	ld a,$05
+	ld (picrossMode),a
+	xor a
+	ld (picrossFace),a
+	ld (picrossTimer),a
+
+	ld hl,lessonTiles
+	ld de,$8801
+	ldbc LESSON_TILE_BLOCKS-1, :lessonTiles
+	call queueDmaTransfer
+	ld hl,lessonTiles+LESSON_TILE_BLOCKS*16
+	ld de,$9001
+	ldbc LESSON_TILE_BLOCKS_2-1, :lessonTiles
+	call queueDmaTransfer
+	ld hl,lessonSpriteTiles
+	ld de,$8040
+	ldbc LESSON_SPRITE_BLOCKS-1, :lessonSpriteTiles
+	call queueDmaTransfer
+	ld a,(wActiveLanguage)
+	or a
+	ld hl,lessonHintFr
+	jr nz,+
+	ld hl,lessonHintEn
++
+	ld de,LESSON_HINT_ADDRESS+1
+	ldbc 79, :lessonHintFr
+	call queueDmaTransfer
+
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,picrossBgPalettes
+	ld de,w2TilesetBgPalettes
+	ld b,$28
+	call copyMemory
+	ld hl,lessonPalettes
+	ld b,$18
+	call copyMemory
+	ld hl,lessonTextPalette
+	ld de,w2TilesetBgPalettes
+	ld b,$08
+	call copyMemory
+	ld hl,picrossSpritePalette
+	ld de,w2TilesetSprPalettes
+	ld b,$08
+	call copyMemory
+	ld hl,lessonSpritePalettes
+	ld b,$10
+	call copyMemory
+
+	ld a,:w5BalladeLecon
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladeLecon
+	ld b,$00
+	jp clearMemory
+
+; Le fond, Zelda, et l'aide sous la grille (la place de la boîte de texte)
+@lessonScreen:
+	ld a,:w4TileMap
+	ld ($ff00+R_SVBK),a
+	ld hl,w4TileMap
+	ld bc,LESSON_H*$20
+	ld a,PICROSS_BLANK
+	call fillMemoryBc
+	ld bc,$0240-LESSON_H*$20
+	ld a,PICROSS_SOLID+3
+	call fillMemoryBc
+	ld hl,w4AttributeMap
+	ld bc,LESSON_H*$20
+	ld a,$06
+	call fillMemoryBc
+	ld bc,$0240-LESSON_H*$20
+	xor a
+	call fillMemoryBc
+
+	ld d,LESSON_HINT
+	ld b,LESSON_H+1
+--
+	ld c,$00
+	call @mapAddress
+-
+	ld (hl),d
+	inc d
+	set 2,h
+	ld (hl),$08
+	res 2,h
+	inc l
+	inc c
+	ld a,c
+	cp 20
+	jr c,-
+	inc b
+	ld a,b
+	cp LESSON_H+5
+	jr c,--
+
+	ld de,lessonMap
+	ldbc $00, LESSON_X
+	ld hl,LESSON_H<<8|LESSON_W
+	jr @copyBoth
+
+;;
+; @param	a	Le visage de Zelda (LESSON_SOURIT...) ; l'écran : seulement s'il change
+@lessonFace:
+	ld hl,picrossFace
+	cp (hl)
+	ret z
+	ld (hl),a
+	ld hl,lessonFaces
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld d,(hl)
+	ld e,a
+	ldbc LESSON_FACE_Y, LESSON_FACE_X
+	ld hl,LESSON_FACE_H<<8|LESSON_FACE_W
+	call @copyBoth
+	; seulement ces rangées : la boîte de texte n'est pas dans notre carte
+	ld hl,w4TileMap+LESSON_FACE_Y*$20
+	ld de,$9800+LESSON_FACE_Y*$20
+	ldbc LESSON_FACE_H*2-1, :w4TileMap
+	call queueDmaTransfer
+	ld hl,w4AttributeMap+LESSON_FACE_Y*$20
+	ld de,$9801+LESSON_FACE_Y*$20
+	ldbc LESSON_FACE_H*2-1, :w4AttributeMap
+	jp queueDmaTransfer
+
+;;
+; Des tuiles, puis leurs palettes (paramètres : @copyBlock)
+@copyBoth:
+	push bc
+	push hl
+	call @copyBlock
+	pop hl
+	pop bc
+--
+	push hl
+	push bc
+	push hl
+	call @attributeAddress
+	pop bc
+-
+	ld a,(de)
+	inc de
+	ldi (hl),a
+	dec c
+	jr nz,-
+	pop bc
+	pop hl
+	inc b
+	dec h
+	jr nz,--
+	ret
+
+@lessonSprites:
+	ld a,(picrossFace)
+	ld hl,lessonFaceSprites
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld h,(hl)
+	ld l,a
+	jp addSpritesToOam
+
+;;
+; @param	c	Ce que dit Zelda (TX_5cxx) : sans couleurs, la boîte en bas
+@lessonText:
+	ld a,TEXTBOXFLAG_NOCOLORS | TEXTBOXFLAG_DONTCHECKPOSITION
+	ld (wTextboxFlags),a
+	ld a,$03
+	ld (wTextboxPosition),a
+	ld b,>TX_5c59
+	jp showText
+
+;;
+; Une étape commence : la croix rouge sur sa première case, les cases en jaune, et Zelda explique
+@lessonStep:
+	call @lessonSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	ld hl,picrossMode
+	inc (hl)
+	ld a,$ff
+	ld (picrossPaint),a
+	call @step
+	ld c,(hl)
+	push bc
+	inc hl
+	inc hl
+	ldi a,(hl)
+	or a
+	jr nz,+
+	; (rien à poser : elle présente, ou c'est la fin)
+	ld a,(picrossLesson)
+	cp LESSON_STEPS
+	call z,@lessonGold
+	jr ++
++
+	bit 7,a
+	jr nz,++
+	ld a,(hl)
+	ld (picrossCursor),a
+++
+	call @drawCells
+	pop bc
+	jr @lessonText
+
+; Tout est juste : l'encre devient de l'or
+@lessonGold:
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld bc,LESSON_GOLD
+	ld hl,w2TilesetBgPalettes+5*8+6
+	ld (hl),c
+	inc l
+	ld (hl),b
+	ld hl,w2FadingBgPalettes+5*8+6
+	ld (hl),c
+	inc l
+	ld (hl),b
+	ld hl,hDirtyBgPalettes
+	set 5,(hl)
+	ld a,SND_SOLVEPUZZLE
+	jp playSound
+
+;;
+; Elle parle : sa bouche bouge tant que les lettres s'écrivent
+@lessonTalk:
+	call @lessonSprites
+	ld a,(wTextIsActive)
+	or a
+	jr z,@@over
+	ld hl,picrossTimer
+	inc (hl)
+	ld c,(hl)
+	ld a,:w7TextDisplayState
+	ld ($ff00+R_SVBK),a
+	ld a,(w7TextDisplayState)
+	; (2, 4 et $0a : une ligne s'écrit)
+	cp $02
+	jr z,+
+	cp $04
+	jr z,+
+	cp $0a
+	jr z,+
+	ld c,$00
++
+	ld a,(picrossLesson)
+	cp LESSON_STEPS
+	jr z,@@laugh
+	bit 3,c
+	ld a,LESSON_PARLE
+	jr nz,+
+	xor a
++
+	jp @lessonFace
+@@laugh:
+	bit 3,c
+	ld a,LESSON_RIT
+	jr nz,+
+	ld a,LESSON_FERME
++
+	jp @lessonFace
+
+@@over:
+	xor a
+	ld (picrossTimer),a
+	call @step
+	inc hl
+	inc hl
+	ld a,(hl)
+	or a
+	jr z,@lessonNext
+	ld hl,picrossMode
+	inc (hl)
+	xor a
+	jp @lessonFace
+
+; L'étape d'après ; après la dernière : les vraies grilles
+@lessonNext:
+	ld hl,picrossLesson
+	ld a,(hl)
+	cp LESSON_STEPS
+	jr nc,+
+	inc (hl)
+	ld a,$05
+	ld (picrossMode),a
+	ret
++
+	ld a,$0a
+	ld (picrossMode),a
+	ld a,LESSON_CLIN
+	call @lessonFace
+	ld a,SND_SELECTITEM
+	call playSound
+	jp fastFadeoutToWhite
+
+;;
+; À Link de jouer ; de temps en temps, elle ferme les yeux
+@lessonPlay:
+	ld hl,picrossTimer
+	inc (hl)
+	ld a,(hl)
+	cp $f4
+	ld a,$00
+	jr c,+
+	ld a,LESSON_FERME
++
+	call @lessonFace
+	call @lessonSprites
+	jp @play
+
+; Une case posée : est-ce la dernière de l'étape ?
+@lessonCheck:
+	call @step
+	inc hl
+	inc hl
+	ldi a,(hl)
+	and $7f
+	ld b,a
+-
+	ldi a,(hl)
+	cp $ff
+	jr z,+
+	ld e,a
+	push hl
+	call @getCell
+	pop hl
+	cp b
+	jr z,-
+	ret
++
+	ld a,$08
+	ld (picrossMode),a
+	ld a,40
+	ld (picrossTimer),a
+	ld a,LESSON_CLIN
+	call @lessonFace
+	ld a,SND_GETSEED
+	jp playSound
+
+; Bien ! Un clin d'œil, puis l'étape d'après
+@lessonWell:
+	call @lessonSprites
+	ld hl,picrossTimer
+	dec (hl)
+	ret nz
+	xor a
+	call @lessonFace
+	jr @lessonNext
+
+; Pas cette case, ou pas ce bouton
+@lessonRefuse:
+	ld a,$ff
+	ld (picrossPaint),a
+	ld a,$09
+	ld (picrossMode),a
+	ld a,SND_ERROR
+	call playSound
+	ld a,LESSON_RALE
+	call @lessonFace
+	call @step
+	inc hl
+	ld c,(hl)
+	jp @lessonText
+
+@lessonWrong:
+	call @lessonSprites
+	call @drawCursor
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld (picrossTimer),a
+	ld a,$07
+	ld (picrossMode),a
+	xor a
+	jp @lessonFace
+
+@lessonLeave:
+	call @lessonSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	ld (picrossLesson),a
+	jp @begin
+
 .include "code/ages/balladePicrossData.s"
+.include "code/ages/balladeLeconData.s"

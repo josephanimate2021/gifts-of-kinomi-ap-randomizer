@@ -27576,9 +27576,9 @@ groups:
       brought music,
       and picross
       puzzles!\stop
-      What shall it be?
-        \opt()Music
-        \opt()Picross \opt()No
+      What shall it be?\stop
+      \opt()Music \opt()Picross
+      \opt()Lesson \opt()No
   - name: TX_5c4d
     index: 0x4d
     text: |-
@@ -27663,17 +27663,19 @@ groups:
     text: |-
       \col(1)Marin\col(0): And
       that's the hero?
+  # The picross lesson (code/ages/balladePicross.s; tools/make_lecon.py STEPS), step by step: 5c59, 5c8d
+  # to 5c92; the mistakes: 5c93 to 5c95
   - name: TX_5c59
     index: 0x59
     text: |-
-      The numbers say
-      how many cells
-      to fill in a
-      row.\stop
-      A: fill a cell.
-      B: a cross.
-      Start: pause, I
-      keep your grid.
+      A picross is a
+      hidden picture.\stop
+      Each number is a
+      run of black
+      cells.\stop
+      There's always a
+      gap between two
+      numbers.
   - name: TX_5c5a
     index: 0x5a
     text: |-
@@ -27701,9 +27703,9 @@ groups:
       Will you help me
       with it? I've
       got music, too.\stop
-      What shall it be?
-        \opt()Music
-        \opt()Picross \opt()No
+      What shall it be?\stop
+      \opt()Music \opt()Picross
+      \opt()Lesson \opt()No
   # The secret room (5:ef), the campfire on the beach (code/ages/balladeFoule.s): the cheers, Marin's
   # question, Zelda, Tarin, the crowd in the order of tools/make_foule.py CELLS (5c60-5c70); the last word
   # (5c72-73); Soaresden's story (5c75-5c82); 'No' (5c83-5c8a); 'Yes' (5c8b-5c8c)
@@ -28138,3 +28140,95 @@ groups:
     text: |-
       \pos(2)\col(1)Everyone\col(0):
       Awwww! \heart
+  - name: TX_5c8d
+    index: 0x8d
+    text: |-
+      Bottom row: 3
+      and 3. Three
+      black, a gap,
+      three more.\stop
+      That makes 7:
+      the whole row!\stop
+      So fill in the
+      yellow cells
+      with A.
+  - name: TX_5c8e
+    index: 0x8e
+    text: |-
+      The side columns
+      want 1 black
+      cell. They have
+      it already!\stop
+      So the rest is
+      empty: put a
+      cross there,
+      with B.\stop
+      Hold B and move:
+      it's faster.
+  - name: TX_5c8f
+    index: 0x8f
+    text: |-
+      Next to them: 2
+      in a row. One is
+      there, at the
+      bottom.\stop
+      So the other is
+      right above it!
+  - name: TX_5c90
+    index: 0x90
+    text: |-
+      The 2nd row
+      wants 3. Left
+      and right are
+      complete...\stop
+      3 cells are left
+      in the middle. A
+      perfect fit!
+  - name: TX_5c91
+    index: 0x91
+    text: |-
+      Just one more!
+      The middle wants
+      2 in a row.\stop
+      Where's the
+      other one? I'll
+      let you find it.
+  - name: TX_5c92
+    index: 0x92
+    text: |-
+      The Triforce!\stop
+      See? No luck
+      involved: just
+      brains.\stop
+      And here's a
+      trick for the
+      big ones.\stop
+      An 8 in a row of
+      10... Push it
+      left, then
+      right.\stop
+      The 6 in the
+      middle stay
+      black: for sure!\stop
+      Your turn! And
+      if you forget,
+      just ask me.
+  - name: TX_5c93
+    index: 0x93
+    text: |-
+      Hey, not there!
+      A, on the yellow
+      cells.
+  - name: TX_5c94
+    index: 0x94
+    text: |-
+      No, no! B, on
+      the yellow
+      cells.
+  - name: TX_5c95
+    index: 0x95
+    text: |-
+      No! The 3rd row
+      already has its
+      two black cells.
+      Look higher up!

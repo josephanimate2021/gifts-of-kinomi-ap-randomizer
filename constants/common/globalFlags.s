@@ -132,6 +132,7 @@
 	GLOBALFLAG_BALLADE_FORAIN_LYNELS	db ; $69: le 2e Labyrinthe des Lynels gagné : le coffre au Lynel
 	GLOBALFLAG_BALLADE_PRISON		db ; $6a: la Tour Sans-Nuit, Link prisonnier (objets confisqués, Marine en cage : code/ages/balladePrison.s)
 	GLOBALFLAG_BALLADE_ASSOMME		db ; $6b: Link a été assommé à l'entrée de la tour (une seule fois)
+	GLOBALFLAG_BALLADE_LECON		db ; $6c: Zelda a déjà donné sa leçon de picross (ensuite, seulement si on la demande)
 
 .else; ROM_SEASONS
 
