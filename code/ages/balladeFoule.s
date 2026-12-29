@@ -1,5 +1,9 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: la salle secrète de l'île de Marine (5:ef) : la veillée sur la plage (Denis, 28/12/2026). Le
+=======
+; BALLADE: la salle secrète de l'île de Marine (5:ef) : la veillée sur la plage. Le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; soleil se couche, un feu de camp, tous les habitants autour, peints dans le décor (tools/make_foule.py :
 ; la salle, qui est où) ; Marine, Zelda et Tarkin en vrai, au bord de l'eau. La première fois :
 ; Link va s'asseoir près du feu, l'acclamation (« BRAVO! 100 %! »), puis les trois racontent l'histoire de
@@ -144,7 +148,11 @@ crowd:
 	call @startLines
 	jp interactionIncState
 
+<<<<<<< HEAD
 ; L'histoire de Soaresden, racontée par les trois ; puis le dernier mot
+=======
+; L'histoire, racontée par les trois ; puis le dernier mot
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @story:
 	ld hl,storyLines
 	call tellLines
@@ -197,7 +205,11 @@ crowd:
 	ld a,$0a
 	jr @setState
 
+<<<<<<< HEAD
 ; Non : « Tu blagues, en vrai ?! » (Denis). Elle menace d'effacer la sauvegarde (RIEN n'y touche), et avoue
+=======
+; Non : « Tu blagues, en vrai ?! ». Elle menace d'effacer la sauvegarde (RIEN n'y touche), et avoue
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @no:
 	ld hl,noLines
 	call tellLines
@@ -310,7 +322,11 @@ tellLines:
 	cp TELL_MUSIC
 	jr z,@music
 	jr nc,@cheer
+<<<<<<< HEAD
 	; l'écran tremble, une musique de boss (Denis)
+=======
+	; l'écran tremble, une musique de boss
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,60
 	ld (wScreenShakeCounterY),a
 	ld a,MUS_BALLADE_VEILLEUR
@@ -692,7 +708,11 @@ campfire:
 
 ;;
 ; La porte tournante de la salle secrète ($48, balladeObjects.easterMirror), dans la palissade, en bas à
+<<<<<<< HEAD
 ; droite (Denis) : Link arrive, la porte tourne ; il la pousse (bas) : elle tourne, et le ramène chez
+=======
+; droite : Link arrive, la porte tourne ; il la pousse (bas) : elle tourne, et le ramène chez
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Marine. var30 le temps ; var32 l'image montrée
 door:
 	ld e,Interaction.state

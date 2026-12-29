@@ -1,5 +1,9 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: la Tour Sans-Nuit, Link prisonnier (idée de Denis, 01/11/2026).
+=======
+; BALLADE: la Tour Sans-Nuit, Link prisonnier.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; Link passe l'arche de la tour : BONK, il est assommé ; Marine est emportée dans une cage et crie
 ; son nom. Il se réveille au cachot (5:a0, le sous-sol), sans rien : ses objets sont confisqués
@@ -590,7 +594,11 @@ prisonChest:
 ; du haut (tour.txt) ; elle encourage Link (TX_5c3e), crie de temps en temps pendant le combat.
 ; Dark Link battu (drapeau $80 de la salle) : la cage s'ouvre, Marine est libre (TX_5c3f), le point
 ; de retour redevient l'entrée de la tour ; elle vole jusqu'à lui et rentre dans sa tunique (un nuage, son
+<<<<<<< HEAD
 ; cri ; Denis : « il faut qu'elle retourne dans la veste de Link ») ; puis la 8e essence apparaît (INTERAC_ESSENCE ; essence.s ne
+=======
+; cri) ; puis la 8e essence apparaît (INTERAC_ESSENCE ; essence.s ne
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; fait pas sortir de la tour : essenceDone).
 ; ==================================================================================================
 .define CAGE_DOOR_POS	$37

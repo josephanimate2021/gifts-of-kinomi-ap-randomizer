@@ -234,7 +234,11 @@ interactionAnimationTable:
 	.dw interactione8Animations ; BALLADE
 	.dw interactione4Animations ; BALLADE: $e9 (rien à afficher)
 	.dw interactiona0Animations ; BALLADE: $ea (les notes du boss en rythme)
+<<<<<<< HEAD
 	.dw interactionebAnimations ; BALLADE: $eb (Ghost Babel : la boîte, le regard, le radar)
+=======
+	.dw interactionebAnimations ; BALLADE: $eb (la boîte en carton, le regard des gardes)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw interactione4Animations ; BALLADE: $ec (rien à afficher)
 	.dw interactionedAnimations ; BALLADE: $ed, les objets (images fixes des villageois, Bulle)
 
@@ -3610,7 +3614,11 @@ interaction4bOamDataPointers: ; 0x5b00c
 
 interaction4cOamDataPointers: ; 0x5b024
 interactione3OamDataPointers: ; 0x5b024
+<<<<<<< HEAD
 interactionebOamDataPointers: ; BALLADE: Ghost Babel, le Terrier des Serpents
+=======
+interactionebOamDataPointers: ; BALLADE: les gardes de la Tour, le Terrier des Serpents
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw interactionOamData5020e
 	.dw interactionOamDataBalladeOne
 	.dw interactionOamDataBalladeBig

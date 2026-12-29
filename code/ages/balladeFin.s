@@ -1,6 +1,10 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: la fin du jeu et l'après-jeu (INTERAC_BALLADE_CREUSE $10-$18). Voir story/iles.md, « La
 ; fin » : à raconter simplement.
+=======
+; BALLADE: la fin du jeu et l'après-jeu (INTERAC_BALLADE_CREUSE $10-$18).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; 1. En haut de la Tour Sans-Nuit (5:c7), Ganon battu après l'Insomnis ($10) : Zelda apparaît, en
 ;    rêve ($11).
@@ -33,9 +37,14 @@ centerLink:
 
 ;;
 ; La fin, en haut de la tour ($10). Zelda apparaît sur sa berceuse (MUS_BALLADE_BERCEUSE) ; puis le
+<<<<<<< HEAD
 ; duo (MUS_BALLADE_DUO, music/duo.txt ; Denis : « fais en sorte que ce soit les deux qui chantent qui
 ; fait que Marine redevient humaine ; tu la fais chanter en mouette puis en humaine, et les deux
 ; finissent par chanter ensemble ») : la scène suit la musique à l'image près (@duoMoments).
+=======
+; duo (MUS_BALLADE_DUO, music/duo.txt) :
+; la scène suit la musique à l'image près (@duoMoments).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; wBalladeEpilogue pendant le duo : 5 la mouette chante, 6 Zelda chante avec elle, 7 la mouette
 ; redevient Marine (balladeMarine.finale), 4 Marine humaine chante (marine) avec Zelda.
 ; Variables : var30-var31 les images depuis le début du duo, var32 le prochain moment
@@ -57,7 +66,11 @@ towerEnding:
 	.dw @toCenter
 	.dw @centered
 
+<<<<<<< HEAD
 ; Ganon battu (drapeau $80 de 5:c7 ; Denis, 01/11 : le rythme, puis Ganon, le boss final), un
+=======
+; Ganon battu (drapeau $80 de 5:c7 : le rythme, puis Ganon, le boss final), un
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; moment (une seule fois : après la fin, quand on refait la tour, rien)
 @waitBoss:
 	ld a,GLOBALFLAG_BALLADE_FIN
@@ -67,8 +80,12 @@ towerEnding:
 	rlca
 	ret nc
 	; Ganon finit de mourir (son explosion, le fondu blanc) : la scène fige les ennemis ; trop tôt,
+<<<<<<< HEAD
 	; l'explosion restait à l'écran, et ses images occupaient toute la place (huit planches au plus) :
 	; Marine humaine était toute brouillée (Denis, 27/12/2026 : « oula, méchant bug »)
+=======
+	; l'explosion resterait à l'écran, et ses images occuperaient toute la place (huit planches au plus)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld h,FIRST_ENEMY_INDEX
 -
 	ld l,Enemy.enabled
@@ -88,7 +105,11 @@ towerEnding:
 	call refreshObjectGfx
 	ldh a,(<hActiveObject)
 	ld d,a
+<<<<<<< HEAD
 	; La scène au milieu de l'écran (Denis : « on est collé à droite quoi ») : Ganon mort, Link est remis
+=======
+	; La scène au milieu de l'écran : Ganon mort, Link est remis
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; au milieu pendant le fondu blanc (ganon.s) ; revenu plus tard par la porte, un fondu ici. Loin
 	; des bords, l'écran suit Link : il est déjà au milieu
 	ld a,(w1Link.yh)
@@ -188,7 +209,11 @@ towerEnding:
 	call createFinObjectAt
 	ld a,SND_FAIRYCUTSCENE
 	call playSound
+<<<<<<< HEAD
 	; sa berceuse (la partition de Denis, music/berceuse.txt)
+=======
+	; sa berceuse (music/berceuse.txt)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,MUS_BALLADE_BERCEUSE
 	ld (wActiveMusic),a
 	jp playSound
@@ -339,8 +364,13 @@ towerEnding:
 	.db $fe
 	.dw 0
 
+<<<<<<< HEAD
 ; « La Ballade de la Mouette est complète ! » : le huitième couplet, dans l'inventaire (Denis :
 ; « je vais finir par avoir la 8e dans mon inventaire ? » ; la 8e essence d'Ages)
+=======
+; « La Ballade de la Mouette est complète ! » : le huitième couplet, dans l'inventaire
+; (la 8e essence d'Ages)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @complete:
 	ld a,(wTextIsActive)
 	or a
@@ -528,8 +558,13 @@ epilogue:
 	ld bc,TX_5b08
 	jp showText
 
+<<<<<<< HEAD
 ; Le générique (Denis : « c'était d'une tristesse à appuyer sur A... un truc à défilement, comme
 ; DX » ; « pas de barre de texte ! ») : CUTSCENE_BALLADE_GENERIQUE (code/ages/cutscenes/generique.s),
+=======
+; Le générique :
+; CUTSCENE_BALLADE_GENERIQUE (code/ages/cutscenes/generique.s),
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; les crédits qui montent sur un écran noir ; il ramène Link ici, sur la plage, et le jeu continue
 ; (Marine est partie vers son île). Le jeu est fini dès maintenant (GLOBALFLAG_BALLADE_FIN).
 @credits:
@@ -607,7 +642,11 @@ islandMarine:
 	ld a,(wBalladeVolleyState)
 	or a
 	ret nz
+<<<<<<< HEAD
 	; solide : Link ne lui passe pas à travers (Denis, 1:5c)
+=======
+	; solide : Link ne lui passe pas à travers (1:5c)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call objectPreventLinkFromPassing
 	; de temps en temps, elle chante la Ballade du Poisson-Rêve
 	call islandSinging
@@ -618,7 +657,11 @@ islandMarine:
 	xor a
 	ld (de),a
 	call stopSinging
+<<<<<<< HEAD
 	; tout fini (les quatre anneaux des jeux) : sa bague, « comme une bague de fiançailles » (Denis)
+=======
+	; tout fini (les quatre anneaux des jeux) : sa bague
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call @allRings
 	jr nz,+
 	ld e,Interaction.state
@@ -741,9 +784,14 @@ islandMarine:
 
 
 ;;
+<<<<<<< HEAD
 ; Le téléphone qui appelle Zelda ($15), devant la maison de Marine (Denis : « on parle à Zelda depuis
 ; un téléphone ? y'a un sprite de téléphone dans Link DX ! et elle a une seule ligne de dialogue » ;
 ; « propose-la de venir aussi ») : art/braise.txt image 7. « Appeler Zelda ? » ; ça sonne ; une de
+=======
+; Le téléphone qui appelle Zelda ($15), devant la maison de Marine :
+; art/braise.txt image 7. « Appeler Zelda ? » ; ça sonne ; une de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ses six répliques au hasard (TX_5c01-06) ; puis, tant qu'elle n'est pas venue, « je peux venir
 ; vous voir ? » : Oui -> GLOBALFLAG_BALLADE_ZELDA, elle est sur l'île (zeldaVisit, $24) ; venue :
 ; « Retourne-toi ! »
@@ -866,12 +914,22 @@ shell:
 
 ;;
 ; Zelda en visite sur l'île de Marine ($24, 1:5b ; GLOBALFLAG_BALLADE_ZELDA : invitée au
+<<<<<<< HEAD
 ; téléphone) : immobile, solide ; A : « On fait quoi ? » (Denis : « c'est Zelda qui doit nous dire si on
 ; veut écouter de la musique » ; « Zelda c'est une cérébrale, il faudrait un picross pour elle »).
 ; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran, et
 ; la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut (Denis : « si on se
 ; souvient plus, on peut refaire le tuto avec elle ») ; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d ; Denis : « il
 ; reste une salle cachée, non ? »). Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
+=======
+; téléphone) : immobile, solide ; A : « On fait quoi ? ».
+; Musique : la liste (balladeMusiques.s) ; Picross : ses grilles (balladePicross.s), en plein écran, et
+; la toute première fois sa leçon ; Leçon : la leçon, autant de fois qu'on veut ;
+; au retour, tant que la salle secrète (5:ef) n'est pas trouvée, elle en parle (TX_5c4d).
+; Non : une de ses répliques (TX_5c0b-0e), ou la salle cachée.
+; Ses 20 picross finis : elle offre son ocarina (TX_5c99),
+; tout de suite, ou la prochaine fois qu'on lui parle.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; var38 : l'écran choisi (0 à 2, dans l'ordre des choix) ; var39 : les picross finis en y entrant
 zeldaVisit:
 	ld e,Interaction.state
@@ -893,7 +951,13 @@ zeldaVisit:
 	dec a
 	jr z,@answer
 	dec a
+<<<<<<< HEAD
 	jr z,@open
+=======
+	jp z,@open
+	dec a
+	jp nz,@gift
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 	; l'écran est refermé
 	ld a,(wOpenedMenuType)
@@ -908,8 +972,17 @@ zeldaVisit:
 	jr nc,+
 	ld a,(wBalladePicross)
 	cp $14
+<<<<<<< HEAD
 	ld bc,TX_5c5a
 	jp nc,showText
+=======
+	jr c,+
+	ld a,$05
+	ld e,Interaction.state
+	ld (de),a
+	ld bc,TX_5c5a
+	jp showText
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 +
 	call @secretFound
 	ret nz
@@ -923,6 +996,17 @@ zeldaVisit:
 	ret z
 	xor a
 	ld (de),a
+<<<<<<< HEAD
+=======
+	; (toutes ses grilles finies avant que l'ocarina existe)
+	call @owesOcarina
+	jr nz,+
+	ld a,$05
+	ld e,Interaction.state
+	ld (de),a
+	jr @gift
++
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call interactionIncState
 	; tant qu'aucune grille n'est finie, elle présente son carnet de picross
 	ld bc,TX_5c4c
@@ -939,7 +1023,11 @@ zeldaVisit:
 	; la musique (0), les picross (1), la leçon (2), ou rien
 	ld a,(wSelectedTextOption)
 	cp $03
+<<<<<<< HEAD
 	jr nc,@chat
+=======
+	jp nc,@chat
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld b,a
 	dec a
 	jr nz,+
@@ -980,6 +1068,53 @@ zeldaVisit:
 	ld a,MENU_BALLADE_VOYAGE
 	jp openMenu
 
+<<<<<<< HEAD
+=======
+;;
+; Les 20 grilles : elle offre son ocarina (5 : elle le dit, 6 : le voilà)
+@gift:
+	ld a,(wTextIsActive)
+	or a
+	ret nz
+	ld e,Interaction.state
+	ld a,(de)
+	cp $05
+	jr nz,+
+	call @owesOcarina
+	jr nz,@backToIdle
+	call interactionIncState
+	ld bc,TX_5c99
+	jp showText
++
+	ld a,GLOBALFLAG_BALLADE_OCARINA
+	call setGlobalFlag
+	call @backToIdle
+	call getFreeInteractionSlot
+	ret nz
+	ld (hl),INTERAC_TREASURE
+	inc l
+	ld (hl),TREASURE_12
+	ld l,Interaction.yh
+	ld a,(w1Link.yh)
+	ldi (hl),a
+	inc l
+	ld a,(w1Link.xh)
+	ld (hl),a
+	ret
+
+;;
+; @param[out]	zflag	z : ses 20 grilles sont finies, et on n'a pas encore l'ocarina
+@owesOcarina:
+	ld a,(wBalladePicross)
+	cp $14
+	jr c,+
+	ld a,GLOBALFLAG_BALLADE_OCARINA
+	jp checkGlobalFlag
++
+	or $01
+	ret
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @chat:
 	call @backToIdle
 	call getRandomNumber
@@ -1089,8 +1224,13 @@ ringGiver:
 
 
 ;;
+<<<<<<< HEAD
 ; Tarkin, le voisin de Marine ($25, sa maison 3:2b, à côté de celle de Marine ; Denis : « comme
 ; Tarkin sera à côté de chez Marine, il devrait avoir d'autres lignes de dialogue ») : son sprite de
+=======
+; Tarkin, le voisin de Marine ($25, sa maison 3:2b, à côté de celle de Marine) :
+; son sprite de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; DX (PALH_TARKIN), de face ; A : une de ses répliques (TX_5c0f-13)
 tarkinNeighbor:
 	ld e,Interaction.state
@@ -1190,19 +1330,32 @@ createFinPuffAt:
 
 ; ==================================================================================================
 ; Le volley contre Marine : l'arbitrage ($16, dans 1:5c et 3:2c), le ballon ($17), Marine ($18), Zelda
+<<<<<<< HEAD
 ; arbitre ($2d), les chiffres du score ($2e), les cœurs ($2f). Refait le 28/12/2026, tout simple, comme
 ; Blobby Volley (Denis : « tu vois bien qu'y a pas de fioritures ») : sur la plage (1:5c), Marine dit les
+=======
+; arbitre ($2d), les chiffres du score ($2e), les cœurs ($2f). Sur la plage (1:5c), Marine dit les
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; règles ; la partie a son écran à elle (3:2c, tools/make_terrain_volley.py), vu de côté : le ciel, la
 ; mer, le sable, un poteau au milieu, le score en haut dans les coins.
 ;
 ; Link et Marine restent au sol (y = VOLLEY_Y), chacun dans son camp ; le ballon a une hauteur et une
 ; ombre. Il rebondit sur la tête de celui qui est dessous, et part selon l'endroit où il le touche (vers
+<<<<<<< HEAD
 ; l'arrière de la tête : court, vers l'avant : loin). Le poteau monte jusqu'au milieu de l'écran (Denis :
 ; « le filet fait la moitié de l'écran sur Blobby ») ; le saut est haut et flotte un peu ; en haut du
 ; saut, on smashe : plus vite et plus à plat.
 ; Les règles (Denis : « 2 toucher c'est mort, c'est l'autre qui a le point ») : une touche par camp ; la
 ; deuxième de suite, ou le ballon dans le sable de son camp : le point est pour l'autre, qui sert.
 ; Premier à VOLLEY_WIN. Link gagne : un double bisou, des cœurs, et sa vie remonte (« rien, c'est tout »).
+=======
+; l'arrière de la tête : court, vers l'avant : loin). Le poteau monte jusqu'au milieu de l'écran ;
+; le saut est haut et flotte un peu ; en haut du
+; saut, on smashe : plus vite et plus à plat.
+; Les règles : une touche par camp ; la
+; deuxième de suite, ou le ballon dans le sable de son camp : le point est pour l'autre, qui sert.
+; Premier à VOLLEY_WIN. Link gagne : un double bisou, des cœurs, et sa vie remonte.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; wBalladeVolleyState : 0 rien, 1 les règles à l'écran, 2 on y va (fondu), 3 l'écran apparaît, 4 en jeu,
 ;                       5 un point, 6 fini (Marine parle), 7 on rentre (fondu), 8 le bisou
@@ -1286,7 +1439,11 @@ volley:
 	ld hl,(VOLLEY_Y<<8)|VOLLEY_MARINE_SERVE
 	ld b,$18
 	call createFinObjectAt
+<<<<<<< HEAD
 	; Zelda arbitre, derrière le filet (« comme dans Mario Tennis »), si on l'a invitée
+=======
+	; Zelda arbitre, derrière le filet, si on l'a invitée
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,GLOBALFLAG_BALLADE_ZELDA
 	call checkGlobalFlag
 	ld hl,(VOLLEY_UMPIRE_Y<<8)|VOLLEY_UMPIRE_X
@@ -1304,8 +1461,13 @@ volley:
 	.dw @nothing
 	.dw @kiss
 
+<<<<<<< HEAD
 ; Link : rien que la plume (Denis : « juste la plume »), sur sa ligne, dans son camp ; il regarde
 ; toujours Marine, même en reculant (Denis : « ils doivent se faire face »)
+=======
+; Link : rien que la plume, sur sa ligne, dans son camp ; il regarde
+; toujours Marine, même en reculant
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @keepLink:
 	callab balladeCreuse.setFeatherLoadout
 	ld a,VOLLEY_Y
@@ -1320,7 +1482,11 @@ volley:
 	jr c,+
 	ld (hl),VOLLEY_LINK_MAX
 +
+<<<<<<< HEAD
 	; son saut (Denis : « un peu flottant ») : il part plus vite (-$260, 38 pixels de haut) et retombe plus
+=======
+	; son saut : il part plus vite (-$260, 38 pixels de haut) et retombe plus
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; doucement ($13 au lieu de $20)
 	ld a,(wLinkInAir)
 	or a
@@ -1405,7 +1571,11 @@ volley:
 	ld l,Interaction.var30
 	dec (hl)
 	jr z,@next
+<<<<<<< HEAD
 	; Marine a marqué : elle se moque (Denis : « elle se fout de notre gueule, c'est son caractère »)
+=======
+	; Marine a marqué : elle se moque
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(hl)
 	cp 30
 	ret nz
@@ -1456,7 +1626,11 @@ volley:
 	ld (de),a
 	ret
 
+<<<<<<< HEAD
 ; Le double bisou (Denis : « un double bisou à gagner, qui fait juste monter nos cœurs ») : d'un côté,
+=======
+; Le double bisou : d'un côté,
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; de l'autre, deux cœurs s'envolent, sa vie se remplit
 @kiss:
 	ld h,d
@@ -2178,7 +2352,11 @@ volleyWalkPose:
 
 
 ;;
+<<<<<<< HEAD
 ; Zelda, l'arbitre ($2d ; Denis : « c'est Zelda qui fait l'arbitre, comme dans Mario Tennis ») : sur sa
+=======
+; Zelda, l'arbitre ($2d) : sur sa
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; chaise haute, elle suit le ballon des yeux ; à chaque point, elle se tourne vers celui qui marque. Link a
 ; gagné : elle vient lui faire un bisou, à sa gauche
 volleyUmpire:
@@ -2329,8 +2507,13 @@ volleyDigit:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Marine suit Link partout après la fin, avec son épée (Denis : « on lui donne une épée et elle joue
 ; avec nous ») : $19 Marine qui suit, $1a (plus utilisé : followRoomLoad la fait venir dans chaque
+=======
+; Marine suit Link partout après la fin, avec son épée :
+; $19 Marine qui suit, $1a (plus utilisé : followRoomLoad la fait venir dans chaque
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; salle), $1b son coup d'épée. wBalladeMarineFollow : 1 quand elle suit Link.
 ; ==================================================================================================
 
@@ -2398,12 +2581,17 @@ follower:
 	ld a,(wTextIsActive)
 	or a
 	ret nz
+<<<<<<< HEAD
 	call @bombCheck
+=======
+	call @bombThrow
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ret c
 	call @idle
 	call @walk
 	jp @sword
 
+<<<<<<< HEAD
 ; La bombe (Select : Marine l'emporte, INTERAC_MARINE $06) : humaine, elle ne peut pas venir de la
 ; tunique (Denis : « faut désincarner Marine vite fait ») : un nuage, la mouette s'envole de là où
 ; elle est, et la remporte ; la mouette rentrée, Marine réapparaît (un nuage) derrière Link.
@@ -2428,10 +2616,21 @@ follower:
 	ld a,h
 	cp LAST_INTERACTION_INDEX+1
 	jr c,-
+=======
+; La bombe que Link tenait (Select, balladeMarine.checkBombPower) : elle la prend, la lève au-dessus de sa
+; tête et la lance, aussi loin que la mouette l'emportait, devant Link (dans son axe à lui : les énigmes
+; du Coffre à Jouets restent les mêmes), par-dessus tout.
+; var3d : la bombe (l'octet haut de son adresse ; 0 : rien) ; substate : 0 début, 1 elle la prend, 2 elle la
+; lève, 3 la bombe vole ; var32 la direction de Link (4 : vers le haut, en vue de côté), var33-var34 où la
+; bombe doit tomber ; counter1 le temps.
+; @param[out]	cflag	c : elle est occupée
+@bombThrow:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld e,Interaction.var3d
 	ld a,(de)
 	or a
 	ret z
+<<<<<<< HEAD
 	xor a
 	ld (de),a
 	call followPlace
@@ -2462,6 +2661,315 @@ follower:
 	scf
 	ret
 
+=======
+	; toujours une bombe, pas en train d'exploser ?
+	ld h,a
+	ld l,Item.enabled
+	ldi a,(hl)
+	or a
+	jr z,@@over
+	ld a,(hl)
+	cp ITEM_BOMB
+	jr nz,@@over
+	ld l,Item.var2f
+	bit 4,(hl)
+	jr nz,@@over
+	; tant qu'elle la porte ou qu'elle vole, elle ne tombe pas
+	ld l,Item.speedZ
+	xor a
+	ldi (hl),a
+	ld (hl),a
+	ld e,Interaction.substate
+	ld a,(de)
+	rst_jumpTable
+	.dw @@start
+	.dw @@take
+	.dw @@lift
+	.dw @@fly
+
+@@over:
+	ld h,d
+	xor a
+	ld l,Interaction.var3d
+	ld (hl),a
+	ld l,Interaction.substate
+	ld (hl),a
+	ld l,Interaction.zh
+	ld (hl),a
+	scf
+	ret
+
+@@start:
+	call stopSinging
+	ld h,d
+	ld l,Interaction.substate
+	inc (hl)
+	ld l,Interaction.counter1
+	ld (hl),30
+	ld a,(wTilesetFlags)
+	and TILESETFLAG_SIDESCROLL
+	ld a,(w1Link.direction)
+	jr z,+
+	ld a,$04
++
+	ld e,Interaction.var32
+	ld (de),a
+	add a
+	ld hl,@@reach
+	rst_addAToHl
+	ld a,(wRoomEdgeY)
+	ld c,a
+	ld a,(w1Link.yh)
+	call @@target
+	ld e,Interaction.var33
+	ld (de),a
+	inc hl
+	ld a,(wRoomEdgeX)
+	ld c,a
+	ld a,(w1Link.xh)
+	call @@target
+	ld e,Interaction.var34
+	ld (de),a
+	; elle se tourne du même côté
+	ld e,Interaction.var32
+	ld a,(de)
+	add a
+	ld hl,@@poses
+	rst_addAToHl
+	ldi a,(hl)
+	ld b,(hl)
+	call humanShow
+	scf
+	ret
+
+; La bombe vient au-dessus de sa tête
+@@take:
+	ld h,d
+	ld l,Interaction.yh
+	ld b,(hl)
+	ld l,Interaction.xh
+	ld c,(hl)
+	ld a,(wTilesetFlags)
+	and TILESETFLAG_SIDESCROLL
+	jr z,+
+	ld a,b
+	sub 14
+	ld b,a
++
+	call @@bombToward
+	push af
+	ld a,$f2
+	call @@setHeight
+	pop af
+	jr z,+
+	call interactionDecCounter1
+	jr nz,@@busy
+	call @@getBomb
+	ld l,Item.yh
+	ld (hl),b
+	ld l,Item.xh
+	ld (hl),c
++
+	ld h,d
+	ld l,Interaction.substate
+	inc (hl)
+	ld l,Interaction.counter1
+	ld (hl),12
+@@busy:
+	scf
+	ret
+
+; Elle prend son élan
+@@lift:
+	call @@getBomb
+	ld a,$f0
+	call @@setHeight
+	call interactionDecCounter1
+	jr nz,@@busy
+	ld h,d
+	ld l,Interaction.substate
+	inc (hl)
+	ld l,Interaction.counter1
+	ld (hl),$00
+	ld a,SND_THROW
+	call playSound
+	scf
+	ret
+
+; La bombe vole, quatre pixels par image, en cloche ; Marine a sauté pour la lancer
+@@fly:
+	ld h,d
+	ld l,Interaction.counter1
+	inc (hl)
+	ld a,(hl)
+	cp 12
+	jr c,+
+	ld a,12
++
+	ld hl,@@hop
+	rst_addAToHl
+	ld a,(hl)
+	ld e,Interaction.zh
+	ld (de),a
+	ld h,d
+	ld l,Interaction.var33
+	ldi a,(hl)
+	ld c,(hl)
+	ld b,a
+	call @@bombToward
+	jp z,@@over
+	; sa hauteur : 12 + (le temps passé * celui qui reste) / 8
+	push hl
+	ld l,Item.yh
+	ld a,(hl)
+	sub b
+	call finAbs
+	ld e,a
+	ld l,Item.xh
+	ld a,(hl)
+	sub c
+	call finAbs
+	cp e
+	jr nc,+
+	ld a,e
++
+	srl a
+	srl a
+	ld b,a
+	ld e,Interaction.counter1
+	ld a,(de)
+	ld c,a
+	xor a
+	inc b
+-
+	add c
+	jr nc,+
+	ld a,$ff
+	jr ++
++
+	dec b
+	jr nz,-
+++
+	srl a
+	srl a
+	srl a
+	add 12
+	cpl
+	inc a
+	pop hl
+	call @@setHeight
+	scf
+	ret
+
+; @param	a	La hauteur de la bombe (h) ; vue de côté : aucune, elle s'ajouterait à sa place à chaque image
+@@setHeight:
+	ld l,Item.zh
+	ld (hl),a
+	ld a,(wTilesetFlags)
+	and TILESETFLAG_SIDESCROLL
+	ret z
+	ld (hl),$00
+	ret
+
+@@getBomb:
+	ld e,Interaction.var3d
+	ld a,(de)
+	ld h,a
+	ret
+
+; La bombe avance vers un point, quatre pixels par image sur chaque axe
+; @param	bc	Le point (y, x)
+; @param[out]	h	La bombe
+; @param[out]	zflag	z : elle y est
+@@bombToward:
+	call @@getBomb
+	ld l,Item.xh
+	ld a,(hl)
+	ld e,c
+	call @@step
+	ld (hl),a
+	ld l,Item.yh
+	ld a,(hl)
+	ld e,b
+	call @@step
+	ld (hl),a
+	cp b
+	ret nz
+	ld l,Item.xh
+	ld a,(hl)
+	cp c
+	ret
+
+; a va vers e, de quatre au plus
+@@step:
+	cp e
+	ret z
+	jr c,+
+	sub e
+	cp $04
+	jr c,++
+	add e
+	sub $04
+	ret
++
+	push bc
+	ld b,a
+	ld a,e
+	sub b
+	cp $04
+	ld a,b
+	pop bc
+	jr c,++
+	add $04
+	ret
+++
+	ld a,e
+	ret
+
+; Un point devant Link, dans la salle (à huit pixels du bord au moins)
+; @param	a	Où est Link sur cet axe
+; @param	hl	De combien
+; @param	c	Le bord de la salle
+@@target:
+	bit 7,(hl)
+	jr nz,+
+	add (hl)
+	jr c,@@edge
+	ld b,a
+	ld a,c
+	sub $08
+	cp b
+	ret c
+	ld a,b
+	ret
+@@edge:
+	ld a,c
+	sub $08
+	ret
++
+	add (hl)
+	jr nc,+
+	cp $08
+	ret nc
++
+	ld a,$08
+	ret
+
+; Jusqu'où (y, x) : Link regarde en haut, à droite, en bas, à gauche ; vue de côté : au-dessus de lui
+@@reach:
+	.db -BALLADE_CARRY_FRAMES*2, 0
+	.db 0, BALLADE_CARRY_FRAMES*2
+	.db BALLADE_CARRY_FRAMES*2, 0
+	.db 0, -BALLADE_CARRY_FRAMES*2
+	.db -BALLADE_CARRY_FRAMES*3, 0
+; Sa pose (humanShow) : de dos, de profil vers la droite, de face, de profil vers la gauche, de dos
+@@poses:
+	.db $01 $00, $02 $01, $00 $00, $02 $00, $01 $00
+; Son petit saut
+@@hop:
+	.db $00 $fd $fb $f9 $f8 $f7 $f7 $f8 $f9 $fb $fd $ff $00
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @puffHere:
 	ld e,Interaction.yh
 	ld a,(de)
@@ -2533,7 +3041,11 @@ follower:
 	call createFinPuffAt
 	jp interactionDelete
 
+<<<<<<< HEAD
 ; Elle marche derrière Link, comme dans DX (Denis : « elle passe sur l'eau, elle nous suit pas ») :
+=======
+; Elle marche derrière Link, comme dans DX :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; elle vise la case dans le dos de Link, un pixel par image sur chaque axe, sans marcher sur l'eau,
 ; un trou ou un mur ; coincée loin de lui 1,5 s : un nuage, elle réapparaît derrière lui.
 ; var3c : depuis combien de temps elle est coincée
@@ -2710,8 +3222,13 @@ follower:
 	ld b,c
 	jp humanShow
 
+<<<<<<< HEAD
 ; Elle frappe toute seule un ennemi tout près (Denis : « elle ne tape que quand on tape, c'est
 ; débile ») : elle se tourne vers lui ; et aussi quand l'épée de Link sort, devant elle
+=======
+; Elle frappe toute seule un ennemi tout près :
+; elle se tourne vers lui ; et aussi quand l'épée de Link sort, devant elle
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @sword:
 	ld h,d
 	ld l,Interaction.var30
@@ -2861,7 +3378,11 @@ marineSword:
 	cp $02
 	jr nz,+
 	; vers la gauche : retournée, ses deux moitiés échangées (l'animation 5 ; le miroir seul
+<<<<<<< HEAD
 	; (oamFlags bit 5) retournait chaque moitié sur place : l'épée à l'envers que Denis voyait)
+=======
+	; (oamFlags bit 5) retournerait chaque moitié sur place)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,$05
 	call interactionSetAnimation
 +
@@ -2999,7 +3520,11 @@ followPlace:
 ; ses salles, sauf « visitée » ; dans la salle du boss, on garde le réceptacle déjà pris), ses
 ; petites clés et sa clé du boss repartent à zéro. (La Fosse de Bulle, $09, n'en fait pas partie.)
 resetDungeon:
+<<<<<<< HEAD
 	; (Denis) La boussole et la carte : d'office, dans chaque donjon (leurs coffres donnent des
+=======
+	; La boussole et la carte : d'office, dans chaque donjon (leurs coffres donnent des
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; rubis : postGameChest)
 	ld a,(wDungeonIndex)
 	cp $10
@@ -3065,7 +3590,11 @@ resetDungeon:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; Un coffre de boussole ou de carte (on les a d'office) donne 10 rubis (Denis : moins d'argent) ; après la fin, un coffre
+=======
+; Un coffre de boussole ou de carte (on les a d'office) donne 10 rubis (moins d'argent) ; après la fin, un coffre
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; qui donne un objet déjà eu (pas une clé, des rubis ni un quart de cœur) aussi
 ; @param	bc	Le contenu du coffre (le trésor, son sous-type) ; modifié
 postGameChest:

@@ -28,7 +28,11 @@ interactionCodee8:
 	jp z,interactionDelete
 +
 	; Marine humaine ($07, l'auberge du Songe 2:9e) : une fois les retrouvailles vues (le drapeau $40
+<<<<<<< HEAD
 	; de la salle), elle n'est plus toujours au même endroit (Denis) : une place au hasard à chaque
+=======
+	; de la salle), elle n'est plus toujours au même endroit : une place au hasard à chaque
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; visite (pas quand les photos l'attendent : elle fouille les poches de Link, là où il dort)
 	ld e,Interaction.subid
 	ld a,(de)
@@ -81,8 +85,13 @@ interactionCodee8:
 	call objectMarkSolidPosition
 
 @state1:
+<<<<<<< HEAD
 	; Le forain ($08) : pendant une partie, il ne relance pas ses jeux (Denis : « si on reparle au
 	; PNJ un peu vite il refait son speech et on repaye alors qu'on est toujours en jeu ») ; son
+=======
+	; Le forain ($08) : pendant une partie, il ne relance pas ses jeux ;
+	; son
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; texte (lu quand Link appuie sur A : genericNpcScript) change
 	ld e,Interaction.subid
 	ld a,(de)

@@ -1,11 +1,20 @@
 ; ==================================================================================================
 ; BALLADE: le générique de fin (CUTSCENE_BALLADE_GENERIQUE), qui défile comme celui de Link's
+<<<<<<< HEAD
 ; Awakening (Denis : « le générique, il fallait reprendre celui de Link's Awakening ! pas de barre
 ; de texte ! »). Lancé par l'épilogue (balladeFin.epilogue), après Marine. Un écran noir ; les
 ; crédits (story/generique.txt, tools/make_credits.py : la police du jeu, les titres en or) montent
 ; doucement sur la musique de fin (MUS_BALLADE_GENERIQUE), la dernière ligne s'arrête au milieu ;
 ; puis, sur la dernière reprise de la Ballade, la dernière image (tools/make_image_fin.py ; Denis :
 ; « un beau pixel art à la fin », puis « j'aurais bien voulu voir Zelda aussi ») : Zelda, Link et
+=======
+; Awakening.
+; Lancé par l'épilogue (balladeFin.epilogue), après Marine. Un écran noir ; les
+; crédits (story/generique.txt, tools/make_credits.py : la police du jeu, les titres en or) montent
+; doucement sur la musique de fin (MUS_BALLADE_GENERIQUE), la dernière ligne s'arrête au milieu ;
+; puis, sur la dernière reprise de la Ballade, la dernière image (tools/make_image_fin.py) :
+; Zelda, Link et
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Marine, de dos, devant le soleil couchant ; Zelda chante, Marine pose la tête sur l'épaule de
 ; Link, puis lui fait un bisou ; « FIN » ; elle signe, comme la photo de Peach dans Link's Awakening
 ; DX. Un bouton (ou la fin de la reprise suivante) : un
@@ -17,7 +26,11 @@
 ; wTmpcbb3-b4 : les images depuis le début ; wTmpcbb5 : la fraction de pixel ; wTmpcbb6-b7 : le
 ; défilement (pixels) ; wTmpcbb8-b9 : les rangées chargées ; wTmpcbbf : la case de Link (le retour).
 ; La salle secrète (5:ef, balladeFoule.s : on a dit oui à Marine) : le second générique, la vraie fin
+<<<<<<< HEAD
 ; (Denis, 28/12/2026) : l'autre texte (story/generique2.txt), l'autre musique, l'autre image : la photo de
+=======
+; : l'autre texte (story/generique2.txt), l'autre musique, l'autre image : la photo de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; famille (tools/make_image_merci.py, drawMerci), « Merci! » signé Soaresden, « FIN! (Je jure) » (isSecond).
 ; Pendant la dernière image : wTmpcbb3-b4 : les images depuis son début ; wTmpcbb8 : le chargement.
 ; ==================================================================================================
@@ -958,8 +971,13 @@ creditsColors:
 	m_RGB16 $1f $19 $08
 
 ;;
+<<<<<<< HEAD
 ; BALLADE: la progression (MENU_BALLADE_PROGRESS, un menu du jeu ; Denis : « l'écran comme les secrets
 ; d'Ages, et ça te le dit tout simplement »). Demandée dans l'inventaire (3e page, B) : balladeTracker.s
+=======
+; BALLADE: la progression (MENU_BALLADE_PROGRESS, un menu du jeu).
+; Demandée dans l'inventaire (3e page, B) : balladeTracker.s
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; compte, garde les nombres dans son objet (var30-36 : couplets, cœurs, quarts, objets, anneaux,
 ; coffres, pour cent ; son adresse : wcbaa+1) et ouvre ce menu. Un écran noir : le titre en or, une
 ; ligne par sorte (le nombre, son maximum), le total ; A, B ou Start : retour au jeu, comme de
@@ -1091,7 +1109,11 @@ progress:
 
 ; Le maximum de chaque sorte (balladeTracker.s)
 @maximums:
+<<<<<<< HEAD
 	.db 8, 11, 4, 18, 5, BALLADE_TRACKER_CHESTS
+=======
+	.db 8, 12, BALLADE_TRACKER_HEARTS, 18, 5, BALLADE_TRACKER_CHESTS
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 	; A, B ou Start : on revient (comme closeMenu, bank2.s)
 @wait:

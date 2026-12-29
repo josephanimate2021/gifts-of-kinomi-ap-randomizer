@@ -3937,6 +3937,10 @@ group1Map3aObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $18 $28 $48
 	obj_End
 group1Map3bObjectData:
+<<<<<<< HEAD
+=======
+	obj_Interaction $dc $07 $18 $88
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	obj_End
 group1Map3cObjectData:
 	obj_End
@@ -3977,6 +3981,10 @@ group1Map56ObjectData:
 	obj_End
 group1Map57ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $01 $08 $08
+<<<<<<< HEAD
+=======
+	obj_Interaction $dc $07 $48 $18 ; un quart de cœur sur l'îlot (drapeau $20 de la salle)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	obj_End
 group1Map58ObjectData:
 	obj_End
@@ -4230,7 +4238,11 @@ group3Map29ObjectData:
 	obj_Interaction INTERAC_BALLADE_OBJECT $29 $48 $58
 	obj_End
 group3Map2aObjectData:
+<<<<<<< HEAD
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $08 $68 ; au mur (Denis : « le miroir est censé être au mur »)
+=======
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $08 $68 ; au mur
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	obj_Interaction INTERAC_BALLADE_OBJECT $59 $18 $78
 	obj_Interaction INTERAC_BALLADE_OBJECT $5a $68 $18
 	obj_Interaction INTERAC_BALLADE_OBJECT $5b $28 $88
@@ -4622,7 +4634,11 @@ group4Mapd0ObjectData:
 	; « Le Terrier des Serpents » en entrant (INTERAC_DUNGEON_STUFF $00, texte TX_020b)
 	obj_Interaction $12 $00 $88 $78
 	obj_Interaction INTERAC_BALLADE_CREUSE $0a $08 $08
+<<<<<<< HEAD
 	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues : Denis)
+=======
+	obj_SpecificEnemyA $00 ENEMY_ROPE $00 $58 $38 ; (pas sur les statues)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	obj_SpecificEnemyA     ENEMY_ROPE $00 $58 $b8
 	obj_End
 group4Mapd1ObjectData:
@@ -4966,7 +4982,11 @@ group5MapeeObjectData:
 	obj_SpecificEnemyA     ENEMY_LYNEL $06 $58 $88
 	obj_End
 group5MapefObjectData:
+<<<<<<< HEAD
 	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite (Denis)
+=======
+	obj_Interaction INTERAC_BALLADE_OBJECT $48 $a8 $c8 ; la porte du retour, dans la palissade, en bas à droite
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	obj_Interaction INTERAC_BALLADE_OBJECT $4c $08 $08 ; la foule, l'histoire, la question (code/ages/balladeFoule.s)
 	obj_Interaction INTERAC_BALLADE_CREUSE $31 $48 $68 ; Zelda
 	obj_Interaction INTERAC_BALLADE_CREUSE $30 $48 $78 ; Marine

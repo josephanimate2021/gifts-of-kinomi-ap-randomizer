@@ -1,7 +1,12 @@
 ; ==================================================================================================
 ; BALLADE: le menu de voyage du Bateau-Rondin et des Arbres-Passages (MENU_BALLADE_VOYAGE, un menu du
+<<<<<<< HEAD
 ; jeu, comme Select ; Denis : « un full screen qui fait comme Select, avec un menu en vertical où on
 ; choisit la destination »). Une ligne par île : son dessin, son numéro, son nom ; celles pas encore
+=======
+; jeu, comme Select).
+; Une ligne par île : son dessin, son numéro, son nom ; celles pas encore
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; repérées : « ? ». Après la fin, il y en a une 9e : la liste monte d'une ligne pour elle. Le ciel, la
 ; mer, le cadre, la flèche rouge (« tu es ici ») : comme la carte.
 ; Haut / Bas : l'île ; A : on y va ; B, Start ou Select : on reste.
@@ -17,11 +22,22 @@
 .define voyageScroll wMenuUnionStart+3	; 1 : la liste commence à la 2e île
 
 main:
+<<<<<<< HEAD
 	; Ouvert par Zelda (balladeFin.zeldaVisit), pas par le Bateau-Rondin : la liste des musiques, ou
 	; ses picross (var38)
 	ld a,$01
 	ld ($ff00+R_SVBK),a
 	ld a,(wcbaa+1)
+=======
+	; Ouvert par l'ocarina (balladeObjects.playOcarina ; pas d'objet) : la liste des musiques. Par Zelda
+	; (balladeFin.zeldaVisit), pas par le Bateau-Rondin : cette liste, ou ses picross (var38 ; + $80 : la
+	; liste, demandée depuis un picross)
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	cp FIRST_INTERACTION_INDEX
+	jr c,@music
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld h,a
 	ld l,Interaction.id
 	ld a,(hl)
@@ -30,10 +46,19 @@ main:
 	ld l,Interaction.var38
 	ld a,(hl)
 	or a
+<<<<<<< HEAD
 	jr nz,++
 	jpab balladeMusiques.main
 ++
 	jpab balladePicross.main
+=======
+	jr z,@music
+	rlca
+	jr c,@music
+	jpab balladePicross.main
+@music:
+	jpab balladeMusiques.main
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 +
 	call clearOam
 	ld a,(wMenuActiveState)

@@ -10,7 +10,11 @@
 ; Le temps vient de wBalladeRhythmClock, compté par le moteur son lui-même (il tourne sur
 ; l'interruption du minuteur, pas au rythme des images) : le jeu et la musique ne se décalent pas.
 ; Un appui sur A (ou B) à BALLADE_RHYTHM_WINDOW images près d'une note de balladeRhythmNotes (table écrite
+<<<<<<< HEAD
 ; par tools/make_music.py) = coup juste. Tolérant (Denis : « c'est pas un jeu de rythme ») : une
+=======
+; par tools/make_music.py) = coup juste. Tolérant : une
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; note ratée divise l'enchaînement par deux, un coup dans le vide lui retire 2. À la fin d'un tour,
 ; si les notes justes du tour moins les coups dans le vide atteignent BALLADE_RHYTHM_GOAL, Marine
 ; prend son souffle et la chanson monte d'un niveau (MUS_BALLADE_RYTHME, _2 à _5 : un instrument de
@@ -41,8 +45,12 @@
 ;   var3e: images où la note bleue reste dorée (un coup juste)
 ;   var3f: 1 = Marine fait la leçon (TX_5c4b) : le morceau reprend du début quand elle a fini
 ;
+<<<<<<< HEAD
 ; L'aide (27/12/2026 : un joueur est resté devant l'Insomnis sans savoir quoi faire, « Final Boss Room
 ; Does nothing »). Denis : le combat commence comme avant, seuls ceux qui ratent sont aidés. Au premier
+=======
+; L'aide : seuls ceux qui ratent sont aidés. Au premier
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; tour raté, « Non non non ! Tu n'as pas du tout le rythme dans la peau ! » (sa réplique) ; elle chante
 ; la phrase (un tour à écouter), et les notes se voient jusqu'à la fin : des notes rouges glissent vers
 ; la note bleue, fixe en haut de l'écran ; on frappe quand elles la touchent. Ensuite, un tour raté :
@@ -448,9 +456,14 @@ startMusic:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; Le combat se joue à l'épée. En main, sur A ou sur B, elle y reste (jusqu'à la v1.0.2, elle passait
 ; toujours sur A : « the items on A and B act reversed »). Rangée, elle vient sur A, et l'objet qui y
 ; était prend sa place (jusqu'à la v1.0, il était effacé : le Sablier, la Plume... perdus pour de bon).
+=======
+; Le combat se joue à l'épée. En main, sur A ou sur B, elle y reste. Rangée, elle vient sur A, et l'objet qui y
+; était prend sa place.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 giveSword:
 	ld a,TREASURE_SWORD
 	call checkTreasureObtained

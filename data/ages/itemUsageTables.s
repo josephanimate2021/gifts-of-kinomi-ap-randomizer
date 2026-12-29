@@ -37,7 +37,11 @@ itemUsageParameterTable:
 	.db $43, <wGameKeysJustPressed  ; ITEM_SHOOTER
 	.db $00, <wGameKeysJustPressed  ; ITEM_10
 	.db $05, <wGameKeysJustPressed  ; ITEM_HARP
+<<<<<<< HEAD
 	.db $05, <wGameKeysJustPressed  ; ITEM_12 BALLADE: le Carnet des Rêves
+=======
+	.db $05, <wGameKeysJustPressed  ; ITEM_12 BALLADE: l'Ocarina de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $43, <wGameKeysJustPressed  ; ITEM_SLINGSHOT
 	.db $05, <wGameKeysJustPressed  ; ITEM_14 BALLADE: le Sablier
 	.db $13, <wGameKeysJustPressed  ; ITEM_SHOVEL
@@ -80,7 +84,11 @@ linkItemAnimationTable:
 	.db $c6, LINK_ANIM_MODE_21      ; ITEM_SHOOTER
 	.db $80, LINK_ANIM_MODE_NONE    ; ITEM_10
 	.db $70, LINK_ANIM_MODE_HARP_2  ; ITEM_HARP
+<<<<<<< HEAD
 	.db $00, LINK_ANIM_MODE_NONE    ; ITEM_12 BALLADE: le Carnet des Rêves
+=======
+	.db $00, LINK_ANIM_MODE_NONE    ; ITEM_12 BALLADE: l'Ocarina de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $c6, LINK_ANIM_MODE_21      ; ITEM_SLINGSHOT
 	.db $00, LINK_ANIM_MODE_NONE    ; ITEM_14 BALLADE: le Sablier
 	.db $b0, LINK_ANIM_MODE_DIG_2   ; ITEM_SHOVEL

@@ -1,7 +1,12 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: après la fin, sur la carte (Select), ce qui reste à trouver clignote (Denis : « comme on a
 ; fait pour la ROM combined, les quarts de cœur, les anneaux aussi ; et les coffres manquants ») :
 ; des étincelles rouges (les quarts de cœur), un anneau, un petit coffre (les coffres ; ceux d'un
+=======
+; BALLADE: après la fin, sur la carte (Select), ce qui reste à trouver clignote :
+; un cœur (les quarts de cœur), un anneau, un petit coffre (les coffres ; ceux d'un
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; donjon sur son entrée). La table vient de tools/make_map_marks.py. Appelé par bank2.s (la
 ; carte du dehors), comme les marques de la ROM combined (code/crossworldMapMarkers.s).
 ; ==================================================================================================
@@ -68,6 +73,7 @@ draw:
 	pop hl
 	jr @next
 
+<<<<<<< HEAD
 ; Un sprite chacun, parmi ceux de l'écran de la carte (il n'y a pas de cœur) : les étincelles en
 ; rouge (les quarts de cœur, en haut à gauche de la case), l'anneau (à droite), le petit coffre (en
 ; bas)
@@ -75,3 +81,11 @@ draw:
 	.db $01, $0a, $06, $4a, $05
 	.db $01, $0a, $0a, $1c, $07
 	.db $01, $0e, $08, $40, $07
+=======
+; Un sprite chacun (les trois derniers dessins de spr_minimap_icons) : le cœur, en haut à gauche de
+; la case ; l'anneau, à droite ; le petit coffre, en bas
+@sprites:
+	.db $01, $0a, $06, $6c, $07
+	.db $01, $0a, $0a, $6e, $07
+	.db $01, $0e, $08, $70, $03
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

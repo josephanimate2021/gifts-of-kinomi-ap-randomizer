@@ -44,7 +44,11 @@ treasureObjectData:
 	/* $0f */ m_TreasureSubid   $38, $01, $2e, $21, TREASURE_OBJECT_SHOOTER_00
 	/* $10 */ m_TreasureSubid   $00, $00, $ff, $00, TREASURE_OBJECT_10_00
 	/* $11 */ m_TreasurePointer treasureObjectData11
+<<<<<<< HEAD
 	/* $12 */ m_TreasureSubid   $0a, $00, $72, $69, TREASURE_OBJECT_12_00 ; BALLADE: le Carnet des Rêves
+=======
+	/* $12 */ m_TreasureSubid   $0a, $00, $72, $69, TREASURE_OBJECT_12_00 ; BALLADE: l'Ocarina de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	/* $13 */ m_TreasurePointer treasureObjectData13
 	/* $14 */ m_TreasureSubid   $0a, $00, $67, $6a, TREASURE_OBJECT_14_00 ; BALLADE: le Sablier
 	/* $15 */ m_TreasurePointer treasureObjectData15

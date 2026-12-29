@@ -4,7 +4,11 @@
 ; If adding a new waveform, remember to add a reference to it at the end of waveformTable.
 
 
+<<<<<<< HEAD
 .define NUM_WAVEFORMS $31 ; BALLADE: +3 (voix du « HEY ! », violon, flûte)
+=======
+.define NUM_WAVEFORMS $32 ; BALLADE: +4 (voix du « HEY ! », violon, flûte, flûte à mi-voix)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ; Table of pointers to waveform data
 waveformTable:
@@ -176,7 +180,11 @@ m_waveform $2d, WF_2d
 	.db $9b $df $ff $fe $dc $ba $98 $76 $21 $00 $01 $23 $22 $22 $23 $23
 
 ; BALLADE: une voix qui crie « HEY ! » (fondamentale forte, un peu d'éclat vers 1,5-2 kHz comme
+<<<<<<< HEAD
 ; la voyelle « é », d'après l'enregistrement de Denis) : le cri des marins dans la musique du
+=======
+; la voyelle « é ») : le cri des marins dans la musique du
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Phare (music/phare.txt)
 m_waveform $2e, WF_BALLADE_VOIX
 	.db $cf $dc $de $ee $de $ee $dc $df $c8 $55 $44 $41 $01 $44 $45 $58
@@ -190,3 +198,10 @@ m_waveform $2f, WF_BALLADE_VIOLON
 ; web (tools/make_page_music_douce.py) : le générique (music/generique.txt)
 m_waveform $30, WF_BALLADE_FLUTE
 	.db $8a $cd $ef $ff $ee $dc $cb $a9 $86 $54 $33 $21 $10 $00 $12 $35
+<<<<<<< HEAD
+=======
+
+; BALLADE: la même flûte, tout bas (l'onde n'a pas de volume) : le picross de Zelda (music/picross.txt)
+m_waveform $31, WF_BALLADE_FLUTE_DOUCE
+	.db $88 $99 $99 $99 $99 $99 $98 $88 $87 $77 $66 $66 $66 $66 $66 $67
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

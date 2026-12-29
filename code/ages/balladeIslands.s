@@ -1,9 +1,16 @@
 ; ==================================================================================================
 ; BALLADE: pas d'une île à l'autre par les bords de l'écran. Nos îles sont voisines sur la carte
+<<<<<<< HEAD
 ; d'Ages : à pied ou à la nage, on passait dans l'île d'à côté (Denis : de Hameau-Grelot 1:32 vers le
 ; bas, la montagne des Échos 1:42 ; « quand on sait nager on peut se balader partout »). Ni dans un
 ; mur ou l'eau de la salle d'à côté (Denis, 29/10 : « si on passe un écran en faisant une direction,
 ; on peut finir dans l'eau ou bloqué »). Appelé par bank1.s (le changement d'écran, dehors) ; les
+=======
+; d'Ages : à pied ou à la nage, on passerait dans l'île d'à côté (de Hameau-Grelot 1:32 vers le
+; bas, la montagne des Échos 1:42). Ni dans un
+; mur ou l'eau de la salle d'à côté.
+; Appelé par bank1.s (le changement d'écran, dehors) ; les
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; tables viennent de tools/make_islands.py.
 ; ==================================================================================================
 .include "code/ages/balladeIslandTable.s"
@@ -12,7 +19,11 @@
 ; @param	c	La direction du changement d'écran (DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT)
 ; @param[out]	b	1 si le changement est refusé : la salle d'à côté n'est pas de la même île ; ou
 ;			Link y arriverait dans un mur (il y resterait coincé), ou dans l'eau profonde
+<<<<<<< HEAD
 ;			sans les Palmes (il s'y noierait, et reviendrait... dans l'eau) : Denis, 29/10
+=======
+;			sans les Palmes (il s'y noierait, et reviendrait... dans l'eau)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 blockedCrossing:
 	ld b,$00
 	ld a,(wActiveGroup)

@@ -1,12 +1,18 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: le Terrier des Serpents (donjon facultatif, index $0b, salles 4:d0-d7 ; idée de Denis : le
 ; gantelet des âmes d'Onimusha, le nom en clin d'œil à Snake). Voir story/salles/terrier.txt.
+=======
+; BALLADE: le Terrier des Serpents (donjon facultatif, index $0b, salles 4:d0-d7 ; le
+; Gantelet des Âmes). Voir story/salles/terrier.txt.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; - Le Gantelet des âmes ($0d), sur son socle (4:d1) : A devant, Link le prend (bit 0 de
 ;   wBalladeSoulState). Ensuite, chaque ennemi battu laisse une âme ($0b) qui vole jusqu'à Link :
 ;   le gantelet l'absorbe (wBalladeSouls). Une jarre ($0e), dans le coin de l'écran, se remplit.
 ; - Le contrôleur de chaque salle ($0a) : les âmes des ennemis qui meurent ; les ennemis qui
 ;   reviennent toujours (@config) ; les portes des âmes (le volet du haut, $07) qui s'ouvrent à 4, 8
+<<<<<<< HEAD
 ;   et 12 âmes ; dans l'arène (4:d7), à 16 âmes, le boss (Denis : « tu demandes 16 âmes et j'en fais
 ;   à peine 8 » : c'était 6, 12, 18 et 24). Les serpents (ENEMY_ROPE) sont gris (la palette 6) et
 ;   tiennent quatre coups d'épée.
@@ -16,6 +22,16 @@
 ;   bas. Cinq manches gagnées : elle explose ; le gantelet absorbe l'âme du fantôme : une relique,
 ;   le Bracelet des Âmes (bit 1 de wBalladeSoulState ; l'attaque tourbillon aspire les âmes). Puis
 ;   Link revient à l'entrée du Terrier (Denis : pas tout le chemin à l'envers).
+=======
+;   et 12 âmes ; dans l'arène (4:d7), à 16 âmes, le boss. Les serpents (ENEMY_ROPE) sont gris (la palette 6) et
+;   tiennent quatre coups d'épée.
+; - Le boss ($0c) : une machine de guerre, possédée par un fantôme.
+;   Elle danse :
+;   cinq morceaux de la série, des flèches ($27) qui montent vers quatre cibles ($28) ; voir plus
+;   bas. Cinq manches gagnées : elle explose ; le gantelet absorbe l'âme du fantôme : une relique,
+;   le Bracelet des Âmes (bit 1 de wBalladeSoulState ; l'attaque tourbillon aspire les âmes). Puis
+;   Link revient à l'entrée du Terrier (pas tout le chemin à l'envers).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ==================================================================================================
 
 .define TERRIER_BOSS_SOULS	16	; les âmes qu'il faut pour que le boss apparaisse
@@ -662,8 +678,12 @@ jar:
 
 ; ==================================================================================================
 ; Le boss ($0c) : la machine possédée, en grand, au fond de l'arène : 7 x 5 briques du décor
+<<<<<<< HEAD
 ; (tools/make_rex.py) qui sortent de l'ombre quand elle apparaît. Puis elle danse (Denis, 03/11/2026 :
 ; « on devrait en faire un jeu de rythme le boss, genre Dance Dance Revolution ; 5 manches ») :
+=======
+; (tools/make_rex.py) qui sortent de l'ombre quand elle apparaît. Puis elle danse :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; cinq morceaux de la série (balladeDanseRounds, data/ages/balladeDanseCharts.s, écrit par
 ; tools/make_music.py : la Berceuse de Zelda, la Ballade de la Déesse, le Chant des Tempêtes, la
 ; Vallée Gerudo, le Château de Lorule). Des flèches ($27) montent vers les quatre cibles grises ($28,
@@ -1419,7 +1439,11 @@ rex:
 	ret
 
 ; Les textes finis (et la réplique de Marine, INTERAC_MARINE $08) : Link revient à l'entrée du
+<<<<<<< HEAD
 ; Terrier (Denis : pas tout le chemin à l'envers)
+=======
+; Terrier (pas tout le chemin à l'envers)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @relic:
 	ld a,(wTextIsActive)
 	or a
@@ -1739,7 +1763,11 @@ ghost:
 
 
 ;;
+<<<<<<< HEAD
 ; Le Bracelet des Âmes (Denis) : l'attaque tourbillon aspire l'âme des ennemis autour de Link (à
+=======
+; Le Bracelet des Âmes : l'attaque tourbillon aspire l'âme des ennemis autour de Link (à
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; moins de 40 pixels) : une âme vole de chacun jusqu'au gantelet ($0b) et il perd 6 points de vie
 ; (les petits en meurent, les gros sont blessés ; pas les boss). C'est tout : plus de rayon, plus de
 ; vie rendue à chaque coup (object_code/common/itemParents/swordParent.s appelle ceci quand le
@@ -1756,7 +1784,11 @@ soulSpin:
 	jr z,@skip
 	; Jamais un boss ni un mini-boss (ENEMY_$01-$08 : Ramrock et ses bras, Veran... ; $70 et
 	; plus) : Givrolin n'a que 4 points de vie, ses phases se comptent ailleurs ; vidé, il ne
+<<<<<<< HEAD
 	; renvoyait plus ses bras (Denis, bloqué)
+=======
+	; renvoyait plus ses bras (on était bloqué)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld l,Enemy.id
 	ld a,(hl)
 	cp ENEMY_RIVER_ZORA

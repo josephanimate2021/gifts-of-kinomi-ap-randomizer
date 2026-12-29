@@ -127,8 +127,13 @@ paletteData4098:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $12 $15 $1c
+<<<<<<< HEAD
 	m_RGB16 $0f $12 $19
 	m_RGB16 $0e $11 $17
+=======
+	m_RGB16 $10 $12 $19
+	m_RGB16 $0e $10 $17
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_RGB16 $0a $0c $10
 
 	m_RGB16 $14 $17 $1f
@@ -169,19 +174,32 @@ paletteData40d8:
 	m_RGB16 $00 $00 $00
 
 	m_RGB16 $13 $11 $17
+<<<<<<< HEAD
 	m_RGB16 $12 $0d $11
 	m_RGB16 $0f $09 $12
 	m_RGB16 $0c $05 $05
 
 	m_RGB16 $14 $14 $1c
+=======
+	m_RGB16 $13 $0d $10
+	m_RGB16 $0f $09 $12
+	m_RGB16 $0c $05 $05
+
+	m_RGB16 $14 $15 $1c
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_RGB16 $16 $0f $15
 	m_RGB16 $1a $0e $0b
 	m_RGB16 $16 $0c $0a
 
 	m_RGB16 $15 $19 $1d
 	m_RGB16 $0c $19 $1d
+<<<<<<< HEAD
 	m_RGB16 $14 $14 $18
 	m_RGB16 $11 $0f $17
+=======
+	m_RGB16 $13 $14 $18
+	m_RGB16 $11 $0e $17
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 paletteData4118:
 	m_RGB16 $15 $11 $02
@@ -4787,7 +4805,11 @@ paletteDataTitleSpr: ; écran titre : sprites
 ; BALLADE-TITRE-FIN
 
 ; BALLADE: l'Ombre de Marine (PALH_OMBRE)
+<<<<<<< HEAD
 paletteDataOmbre: ; (une ombre gris-noir : elle était violette, Denis)
+=======
+paletteDataOmbre: ; (une ombre gris-noir : elle était violette)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $10 $10 $12
 	m_RGB16 $05 $05 $07
@@ -4901,7 +4923,11 @@ paletteDataFoule: ; la veillée sur la plage (5:ef), les palettes 2 à 7 (tools/
 	m_RGB16 $1f $1a $11
 
 paletteDataPassTree: ; l'Arbre-Passage : le vert des sprites (la palette 0), mais à lui (l'Anneau Caméléon
+<<<<<<< HEAD
 	; recolore la palette 0 : la tunique de Link ; Denis : l'arbre devenait rose)
+=======
+	; recolore la palette 0 : la tunique de Link ; l'arbre devenait rose)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_RGB16 $1f $1f $1f
 	m_RGB16 $00 $00 $00
 	m_RGB16 $02 $15 $08

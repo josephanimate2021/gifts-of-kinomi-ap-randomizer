@@ -408,7 +408,11 @@ armosWarrior_parent_stateD:
 	ld l,Enemy.enemyCollisionMode
 	ld (hl),ENEMYCOLLISION_STANDARD_MINIBOSS
 
+<<<<<<< HEAD
 	; BALLADE: le Soldat de Plomb, 2e phase plus dure (Denis : « trop simple ») : deux fois plus de
+=======
+	; BALLADE: le Soldat de Plomb, 2e phase plus dure : deux fois plus de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; vie (20 au lieu de 10), des charges plus rapides, moins de répit
 	ld l,Enemy.health
 	ld (hl),20

@@ -1,6 +1,11 @@
 ; Généré par tools/make_musiques.py (ne pas modifier à la main) : la liste des musiques
+<<<<<<< HEAD
 .define MUSIC_COUNT 32
 .define MUSIC_SPRITE_BLOCKS 112 ; les tuiles des sprites (blocs de 16 octets)
+=======
+.define MUSIC_COUNT 34
+.define MUSIC_SPRITE_BLOCKS 124 ; les tuiles des sprites (blocs de 16 octets)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define MUSIC_TITLE_BLOCKS 26
 .define MUSIC_BLANK $80 ; une tuile vide (banque 0)
 
@@ -22,6 +27,10 @@ musicSpritePalettes:
 
 ; Le numéro de chaque musique
 musicNumbers:
+<<<<<<< HEAD
+=======
+	.db $00 ; Comme d'habitude
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $01 ; Écran titre
 	.db $44 ; Ballade de la Mouette
 	.db $42 ; Île de la Brume
@@ -51,6 +60,10 @@ musicNumbers:
 	.db $38 ; Berceuse de Zelda
 	.db $3c ; Ballade de la Déesse
 	.db $33 ; Lorule Castle
+<<<<<<< HEAD
+=======
+	.db $08 ; Picross de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $45 ; Veilleur Creux
 	.db $2a ; Marine et Zelda
 	.db $1d ; Le générique
@@ -65,6 +78,7 @@ musicTitleMapEn:
 
 ; Les dessins
 musicIcons:
+<<<<<<< HEAD
 	.dw music_ile9 music_epee music_ile1 music_lit music_ile1 music_ile2 music_coffre music_ile3
 	.dw music_poisson music_ile4 music_lampe music_enclume music_ile5 music_bougie music_raton music_ile6
 	.dw music_spirale music_ocarina music_ile7 music_flocon music_ile8 music_bouclier music_temple music_violon
@@ -206,3 +220,157 @@ music_bas:
 music_haut:
 	.db 1
 	.db $0c $9e $6e $43
+=======
+	.dw music_maison music_ile9 music_epee music_ile1 music_lit music_ile1 music_ile2 music_coffre
+	.dw music_ile3 music_poisson music_ile4 music_lampe music_enclume music_ile5 music_bougie music_raton
+	.dw music_ile6 music_spirale music_ocarina music_ile7 music_flocon music_ile8 music_bouclier music_temple
+	.dw music_violon music_wagon music_quiz music_ocarina music_harpe music_lorule music_grille music_fantome
+	.dw music_coeurs music_etoile
+music_maison:
+	.db 2
+	.db $10 $14 $00 $00
+	.db $10 $1c $02 $00
+music_ile9:
+	.db 4
+	.db $10 $14 $04 $00
+	.db $10 $14 $06 $03
+	.db $10 $1c $08 $03
+	.db $10 $1c $0a $07
+music_epee:
+	.db 2
+	.db $10 $14 $0c $07
+	.db $10 $1c $0e $07
+music_ile1:
+	.db 2
+	.db $10 $14 $10 $00
+	.db $10 $1c $10 $20
+music_lit:
+	.db 2
+	.db $10 $14 $12 $00
+	.db $10 $1c $14 $00
+music_ile2:
+	.db 2
+	.db $10 $14 $16 $01
+	.db $10 $1c $18 $01
+music_coffre:
+	.db 2
+	.db $10 $14 $1a $03
+	.db $10 $1c $1a $23
+music_ile3:
+	.db 2
+	.db $10 $14 $1c $02
+	.db $10 $1c $1c $22
+music_poisson:
+	.db 2
+	.db $10 $14 $1e $06
+	.db $10 $1c $20 $03
+music_ile4:
+	.db 2
+	.db $10 $14 $22 $03
+	.db $10 $1c $24 $03
+music_lampe:
+	.db 2
+	.db $10 $14 $26 $01
+	.db $10 $1c $26 $21
+music_enclume:
+	.db 2
+	.db $10 $14 $28 $07
+	.db $10 $1c $2a $07
+music_ile5:
+	.db 2
+	.db $10 $14 $2c $04
+	.db $10 $1c $2e $04
+music_bougie:
+	.db 2
+	.db $10 $14 $30 $00
+	.db $10 $1c $30 $20
+music_raton:
+	.db 2
+	.db $10 $14 $32 $07
+	.db $10 $1c $32 $27
+music_ile6:
+	.db 2
+	.db $10 $14 $34 $05
+	.db $10 $1c $36 $05
+music_spirale:
+	.db 2
+	.db $10 $14 $38 $05
+	.db $10 $1c $3a $05
+music_ocarina:
+	.db 2
+	.db $10 $14 $3c $05
+	.db $10 $1c $3e $05
+music_ile7:
+	.db 2
+	.db $10 $14 $40 $05
+	.db $10 $1c $42 $05
+music_flocon:
+	.db 2
+	.db $10 $14 $44 $05
+	.db $10 $1c $44 $25
+music_ile8:
+	.db 2
+	.db $10 $14 $46 $00
+	.db $10 $1c $48 $00
+music_bouclier:
+	.db 2
+	.db $10 $14 $4a $05
+	.db $10 $1c $4c $05
+music_temple:
+	.db 2
+	.db $10 $14 $4e $07
+	.db $10 $1c $50 $07
+music_violon:
+	.db 2
+	.db $10 $14 $52 $03
+	.db $10 $1c $54 $03
+music_wagon:
+	.db 2
+	.db $10 $14 $56 $00
+	.db $10 $1c $58 $00
+music_quiz:
+	.db 2
+	.db $10 $14 $5a $01
+	.db $10 $1c $5c $01
+music_harpe:
+	.db 2
+	.db $10 $14 $5e $01
+	.db $10 $1c $60 $01
+music_lorule:
+	.db 2
+	.db $10 $14 $62 $01
+	.db $10 $1c $64 $01
+music_grille:
+	.db 4
+	.db $10 $14 $66 $00
+	.db $10 $14 $68 $01
+	.db $10 $1c $6a $00
+	.db $10 $1c $6c $01
+music_fantome:
+	.db 2
+	.db $10 $14 $6e $07
+	.db $10 $1c $6e $27
+music_coeurs:
+	.db 2
+	.db $10 $14 $70 $02
+	.db $10 $1c $72 $02
+music_etoile:
+	.db 2
+	.db $10 $14 $74 $01
+	.db $10 $1c $74 $21
+music_cadre:
+	.db 4
+	.db $0d $11 $76 $06
+	.db $0d $1f $76 $26
+	.db $13 $11 $76 $46
+	.db $13 $1f $76 $66
+music_note:
+	.db 1
+	.db $12 $09 $78 $01
+music_bas:
+	.db 1
+	.db $15 $9e $7a $03
+music_haut:
+	.db 1
+	.db $0c $9e $7a $43
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

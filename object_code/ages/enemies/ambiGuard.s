@@ -814,7 +814,11 @@ ambiGuard_noHealth:
 ; The tables below define the guards' patrol patterns.
 ; See include/movementscript_commands.s.
 ; BALLADE : les rondes d'Ages $00-$0c ne servent nulle part (seulement la cathédrale $0d-$14,
+<<<<<<< HEAD
 ; Ghost Babel $15-$17 et la Tour $18-$24) : elles pointent toutes vers une ronde sur place, pour
+=======
+; l'ancien 4F $15-$17 et la Tour $18-$24) : elles pointent toutes vers une ronde sur place, pour
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; la place de la banque $0e
 ambiGuard_tossesLinkOut_scriptTable:
 	.dw @subid0a
@@ -957,8 +961,13 @@ ambiGuard_tossesLinkOut_scriptTable:
 	ms_wait  60
 	ms_loop  @@loop
 
+<<<<<<< HEAD
 ; BALLADE: le labyrinthe de Ghost Babel (5:c8 ; Denis : « un labyrinthe où les gardes vont et
 ; viennent et on doit se déporter pour les éviter ») : le couloir du nord (ligne 1)
+=======
+; BALLADE: le labyrinthe de 5:c8 :
+; le couloir du nord (ligne 1)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @subid15:
 	.db SPEED_80
 	.db DIR_LEFT

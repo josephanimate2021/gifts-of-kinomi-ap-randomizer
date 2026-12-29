@@ -2065,8 +2065,13 @@ vblankInterrupt:
 	; BALLADE: la barre d'état en bas (option), après la file de copies, qui peut remplir toute la
 	; vblank (équiper un objet : 1600 octets) : placée avant, elle retardait la dernière copie d'une
 	; ligne, qui débordait sur l'image : des traits et des cases noires partout jusqu'à la fermeture
+<<<<<<< HEAD
 	; du menu, sur une vraie console, dans BGB et SameBoy, pas dans PyBoy (la vidéo de Joseph,
 	; 27/12/2026 ; tools/test_bgb.py). Cause et remède trouvés par 999sian (oracles-disasm, PR 1).
+=======
+	; du menu, sur une vraie console, dans BGB et SameBoy, pas dans PyBoy
+	; (tools/test_bgb.py). Cause et remède trouvés par 999sian (oracles-disasm, PR 1).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call balladeHudBasVblank
 
 	call updateDirtyPalettes
@@ -14028,6 +14033,7 @@ balladeHudCameraY:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; BALLADE: Ghost Babel (le 4F de la Tour, code/ages/balladeGhost.s) : Link n'a rien en main
 ; (« NO ITEM ») ; sinon l'objet du bouton B (A)
 balladeGhostInventoryB:
@@ -14047,6 +14053,8 @@ balladeGhostInventoryA:
 	ret
 
 ;;
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; BALLADE: la position verticale d'un objet (ldi depuis hl), plus la hauteur de la barre si elle
 ; est en haut
 ; @param[out]	cflag	Retenue de l'addition
@@ -14097,8 +14105,13 @@ balladeHudFixItemsY:
 ;;
 ; BALLADE: un de nos anneaux en récompense, s'il n'est pas déjà eu. Il n'apparaît sur Link que
 ; quand la voie est libre (balladeFin.ringGiver : plus de texte, plus d'autre objet en train d'être
+<<<<<<< HEAD
 ; ramassé) ; Link le brandit, son texte (Denis : « tu l'annonces pas qu'on a gagné les anneaux,
 ; pas l'animation » ; chez Tic et Tac, il brandissait le quart de cœur donné en même temps)
+=======
+; ramassé) ; Link le brandit, son texte
+; (chez Tic et Tac, il brandissait le quart de cœur donné en même temps)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; @param	a	L'anneau
 ; @param	bc	Son objet (TREASURE_OBJECT_RING_29-2d)

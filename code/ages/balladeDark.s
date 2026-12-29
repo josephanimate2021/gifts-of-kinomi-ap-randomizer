@@ -1,7 +1,11 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: l'étage dans le noir, le 4F de la Tour Sans-Nuit (5:c8, 5:c9, 5:ca ; idée de Denis, à la
 ; place de l'infiltration : « un étage complet qui est dans le noir et on a juste une petite lumière qui
 ; n'éclaire que 2 cases autour de nous »).
+=======
+; BALLADE: l'étage dans le noir, le 4F de la Tour Sans-Nuit (5:c8, 5:c9, 5:ca).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; - On ne voit que deux cases autour de Link. Le reste est peint en noir, sans toucher aux cases
 ;   (wRoomLayout, wRoomCollisions) : la tuile $02 (toute en couleur 3, presque noire dans la palette 5),

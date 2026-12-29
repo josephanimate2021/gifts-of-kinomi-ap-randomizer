@@ -1,11 +1,17 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: les picross de Zelda, en plein écran (Denis : « Zelda c'est une cérébrale, donc faudrait
 ; inventer un picross pour elle » ; « une sélection de 20 sprites, et tu fais 20 niveaux »). Zelda, en
+=======
+; BALLADE: les picross de Zelda, en plein écran.
+; Zelda, en
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; visite sur l'île de Marine (balladeFin.zeldaVisit), l'ouvre comme la liste des musiques : c'est le
 ; menu de voyage (MENU_BALLADE_VOYAGE) qui passe la main ici (var38 de Zelda).
 ;
 ; Croix : la case ; A : noircir (ou effacer) ; B : une croix (ou l'effacer) ; bouton tenu, en marchant :
 ; on continue la même chose sur les cases qui étaient pareilles. Une ligne juste : ses chiffres
+<<<<<<< HEAD
 ; pâlissent. Start ou Select : retour sur l'île, la grille est gardée (tant que la console est allumée).
 ; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : la suivante.
 ;
@@ -16,6 +22,28 @@
 ; une idée, montre des cases en jaune, et attend qu'on les remplisse ; ailleurs, elle râle. À la fin, la
 ; Triforce devient d'or, et on passe à la vraie grille. Les étapes, ses visages : tools/make_lecon.py ; ses
 ; phrases : TX_5c59, TX_5c8d-5c95.
+=======
+; pâlissent. Start : retour sur l'île, la grille est gardée (tant que la console est allumée).
+; Tout est juste : le sprite se déroule en grand, dans ses couleurs, avec son nom ; A : la suivante.
+;
+; Trois cœurs :
+; noircir une case qui doit rester blanche en coûte un ; une
+; croix s'y met, l'écran tremble, le fond rougit, et Zelda surgit pour râler. Au troisième, elle dit ce
+; qu'elle en pense (TX_5c98), et on recommence la grille (ou la leçon).
+;
+; Sa berceuse, en doux (MUS_BALLADE_PICROSS) ; Select : la liste des musiques (balladeMusiques.s), pour en
+; choisir une autre, puis retour à la grille (var38 de Zelda : + $80 à l'aller, + $40 au retour) ; elle sert
+; aussi les fois suivantes. En partant, la musique de l'île revient.
+;
+; La grille : w5BalladePicross. Les grilles, les images : tools/make_picross.py.
+;
+; La leçon : la première fois, et chaque fois qu'on la
+; demande (var38 de Zelda : 2). Une petite grille à part (w5BalladeLecon) ; Zelda, en grand à droite, explique
+; une idée, montre des cases en jaune, et attend qu'on les remplisse ; ailleurs, elle râle. À la fin, la
+; Triforce devient d'or, et on passe à la vraie grille. Les étapes, ses visages : tools/make_lecon.py ; ses
+; phrases : TX_5c59, TX_5c8d-5c96. Les palettes : 0 la boîte de texte, 1-4 les chiffres (et les cases que
+; Zelda montre), 5 les cases, 6 et 7 le fond et Zelda ; la 7 devient celle du sprite, une fois trouvé.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ==================================================================================================
 .define picrossLevel wMenuUnionStart	; la grille (0-19)
 .define picrossCursor wMenuUnionStart+1	; la case choisie : y*16 + x
@@ -29,7 +57,12 @@
 .define picrossPaint wMenuUnionStart+10	; ce qu'on pose tant que le bouton est tenu ; $ff : rien
 .define picrossFrom wMenuUnionStart+11	; ... sur les cases qui sont comme ça
 .define picrossMode wMenuUnionStart+12	; 0 on joue, 1 juste !, 2 le dessin se déroule, 3 il est là, 4 la suivante ;
+<<<<<<< HEAD
 					; la leçon : 5 une étape, 6 Zelda parle, 7 à Link, 8 bien !, 9 raté, 10 fini
+=======
+					; la leçon : 5 une étape, 6 Zelda parle, 7 à Link, 8 bien !, 9 raté, 10 fini ;
+					; 11 un coup, 12 perdu, 13 on recommence, 14 vers les musiques
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define picrossTimer wMenuUnionStart+13
 .define picrossLesson wMenuUnionStart+14	; la leçon : son étape (1...) ; 0 : une vraie grille
 .define picrossFace wMenuUnionStart+15	; ... le visage de Zelda
@@ -39,14 +72,35 @@
 .define PICROSS_CLUES PICROSS_COLORS+8
 .define PICROSS_SAVED $f0		; dans w5BalladePicross : le numéro de la grille gardée ;
 					; $f1 : son contraire (à l'allumage d'une vraie console, la mémoire est au hasard)
+<<<<<<< HEAD
+=======
+.define PICROSS_LIVES $f2		; (dans w5BalladeLecon aussi) les cœurs qui restent
+.define PICROSS_BACK $f3		; la case, l'étape de la leçon, pendant qu'on choisit une musique
+.define PICROSS_SONG $f5		; la musique choisie, et son contraire
+.define PICROSS_ROSE $f7		; la couleur du fond, pendant un coup
+.define PICROSS_HIT_TIME 60		; un coup : l'écran tremble, puis Zelda râle ce temps-là
+.define PICROSS_HIT_ZELDA 36
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 main:
 	call clearOam
 	ld a,(wMenuActiveState)
 	or a
+<<<<<<< HEAD
 	jr nz,@run
 	ld hl,wMenuActiveState
 	inc (hl)
+=======
+	jp nz,@run
+	ld hl,wMenuActiveState
+	inc (hl)
+	ld hl,wMenuUnionStart
+	ld b,$10
+	call clearMemory
+	; (un menu baisse la musique : ici, on l'écoute)
+	ld a,$03
+	call setMusicVolume
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; les grilles (var38 de Zelda : 1), ou la leçon (2)
 	ld a,$01
 	ld ($ff00+R_SVBK),a
@@ -54,10 +108,42 @@ main:
 	ld h,a
 	ld l,Interaction.var38
 	ld a,(hl)
+<<<<<<< HEAD
 	dec a
 	ld (picrossLesson),a
 
 ; Une grille : l'écran éteint, tout est chargé
+=======
+	bit 6,a
+	jr nz,@backFromMusic
+	dec a
+	ld (picrossLesson),a
+	; la musique : la berceuse, ou celle qu'on a choisie la dernière fois
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_SONG
+	ldi a,(hl)
+	ld b,a
+	ld a,(hl)
+	cpl
+	cp b
+	jr nz,+
+	dec a
+	cp SND_GETITEM-1	; (le premier bruitage, après les musiques)
+	jr c,++
++
+	ld b,MUS_BALLADE_PICROSS
+++
+	ld a,b
+	call @playMusic
+
+; Une grille neuve, ou la première étape de la leçon
+@fresh:
+	xor a
+	ld (picrossFrom),a
+
+; Une grille : l'écran éteint, tout est chargé (picrossFrom : 1 si on revient de la liste des musiques)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @begin:
 	call disableLcd
 	ld hl,picrossTiles
@@ -68,7 +154,18 @@ main:
 	ld de,$8000
 	ldbc $03, :picrossCursorTiles
 	call queueDmaTransfer
+<<<<<<< HEAD
 	call @loadLevel
+=======
+	ld hl,picrossHeartTiles
+	ld de,PICROSS_HEARTS_ADDRESS
+	ldbc $05, :picrossHeartTiles
+	call queueDmaTransfer
+	call @loadLevel
+	ld a,(picrossFrom)
+	or a
+	call nz,@findPlace
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call @drawAll
 	ld a,$15
 	call loadGfxRegisterStateIndex
@@ -79,12 +176,63 @@ main:
 	ld (wScreenOffsetY),a
 	ld a,(picrossLesson)
 	or a
+<<<<<<< HEAD
 	push af
 	call z,@drawCursor
 	pop af
 	call nz,@lessonSprites
 	jp fastFadeinFromWhite
 
+=======
+	jr nz,+
+	call @drawCursor
+	call @drawHearts
+	jr ++
++
+	call @lessonSprites
+++
+	jp fastFadeinFromWhite
+
+; De retour de la liste des musiques : la chanson qui joue est la nôtre, on reprend où on en était
+@backFromMusic:
+	and $3f
+	ld (hl),a
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld a,(wActiveMusic)
+	ld hl,w5BalladePicross+PICROSS_SONG
+	ldi (hl),a
+	cpl
+	ld (hl),a
+	ld a,(w5BalladePicross+PICROSS_BACK+1)
+	ld (picrossLesson),a
+	ld a,$01
+	ld (picrossFrom),a
+	jp @begin
+
+; La case où l'on était ; dans la leçon, à Link de jouer (Zelda a déjà expliqué)
+@findPlace:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld a,(w5BalladePicross+PICROSS_BACK)
+	ld (picrossCursor),a
+	ld a,(picrossLesson)
+	or a
+	ret z
+	ld a,$07
+	ld (picrossMode),a
+	ret
+
+;;
+; @param	a	Une musique (rien si elle joue déjà)
+@playMusic:
+	ld hl,wActiveMusic
+	cp (hl)
+	ret z
+	ld (hl),a
+	jp playSound
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @run:
 	ld a,(picrossMode)
 	rst_jumpTable
@@ -99,18 +247,39 @@ main:
 	.dw @lessonWell
 	.dw @lessonWrong
 	.dw @lessonLeave
+<<<<<<< HEAD
+=======
+	.dw @hit
+	.dw @lost
+	.dw @again
+	.dw @toMusic
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ;;
 ; On joue
 @play:
 	call @drawCursor
+<<<<<<< HEAD
+=======
+	; (la leçon : avec Zelda)
+	ld a,(picrossLesson)
+	or a
+	call z,@drawHearts
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
 	ld a,(wKeysJustPressed)
 	ld c,a
+<<<<<<< HEAD
 	and BTN_START | BTN_SELECT
 	jp nz,@close
+=======
+	bit BTN_BIT_START,c
+	jp nz,@close
+	bit BTN_BIT_SELECT,c
+	jp nz,@askMusic
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld b,$01
 	bit BTN_BIT_A,c
 	jp nz,@press
@@ -240,11 +409,25 @@ main:
 ; @param	b	Ce qu'on pose (0 rien, 1 noircie, 2 une croix)
 ; @param	e	La case
 @put:
+<<<<<<< HEAD
 	ld a,:w5BalladePicross
 	ld ($ff00+R_SVBK),a
 	call @page
 	ld l,e
 	ld (hl),b
+=======
+	; (la leçon : @lessonRefuse s'en est chargé)
+	ld a,(picrossLesson)
+	or a
+	jr nz,+
+	ld a,b
+	dec a
+	jr nz,+
+	call @isBlack
+	jp z,@mistake
++
+	call @setCell
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,b
 	dec a
 	ld a,SND_SELECTITEM
@@ -254,11 +437,15 @@ main:
 	push de
 	call playSound
 	pop de
+<<<<<<< HEAD
 	push de
 	call @drawCell
 	pop de
 	call @drawClues
 	call @copyMap
+=======
+	call @showCell
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(picrossLesson)
 	or a
 	jp nz,@lessonCheck
@@ -292,13 +479,402 @@ main:
 	jp playSound
 
 ;;
+<<<<<<< HEAD
 ; Juste : un instant, puis le sprite
 @solved:
+=======
+; @param	b	Ce qu'on met
+; @param	e	... dans cette case (bc, de gardés)
+@setCell:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	call @page
+	ld l,e
+	ld (hl),b
+	ret
+
+;;
+; @param	e	Une case qui vient de changer : à l'écran, avec les chiffres de sa rangée et de sa colonne
+@showCell:
+	push de
+	call @drawCell
+	pop de
+	call @drawClues
+	jp @copyMap
+
+;;
+; @param	e	Une case
+; @param[out]	zflag	nz : elle est noire dans la solution (bc, de gardés)
+@isBlack:
+	push bc
+	ld a,e
+	swap a
+	and $0f
+	add a
+	add PICROSS_SOLUTION
+	call @data
+	ldi a,(hl)
+	ld b,(hl)
+	ld c,a
+	ld a,e
+	and $0f
+	jr z,+
+-
+	srl b
+	rr c
+	dec a
+	jr nz,-
++
+	bit 0,c
+	pop bc
+	ret
+
+; --- Les fautes
+
+; Noircir une case qui doit rester blanche : une croix à la place, et un cœur en moins
+@mistake:
+	ld b,$02
+	call @setCell
+	call @showCell
+
+; Un cœur en moins
+@loseHeart:
+	ld a,$ff
+	ld (picrossPaint),a
+	ld a,$0b
+	ld (picrossMode),a
+	ld a,PICROSS_HIT_TIME
+	ld (picrossTimer),a
+	; (le fondu ne va pas tout à fait au bout : la couleur du fond est celle de maintenant)
+	ld a,:w2FadingBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,w2FadingBgPalettes+6*8
+	ldi a,(hl)
+	ld b,(hl)
+	ld c,a
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_ROSE
+	ld (hl),c
+	inc l
+	ld (hl),b
+	call @lives
+	dec (hl)
+	ld a,SND_DAMAGE_LINK
+	jr nz,+
+	ld a,SND_LINK_DEAD
++
+	jp playSound
+
+;;
+; @param[out]	a	Les cœurs qui restent
+; @param[out]	hl	... où ils sont
+@lives:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	call @page
+	ld l,PICROSS_LIVES
+	ld a,(hl)
+	ret
+
+;;
+; Les trois cœurs, en haut à gauche ; pendant le coup, celui qu'on perd clignote
+@drawHearts:
+	call @lives
+	ld e,a
+	ld a,(picrossMode)
+	cp $0b
+	jr nz,+
+	ld a,(picrossTimer)
+	bit 2,a
+	jr z,+
+	inc e
++
+	ld d,$00
+	ldbc 14, 1
+-
+	ld a,d
+	cp e
+	ld hl,picrossHeartSprite
+	jr c,+
+	ld hl,picrossHeartLostSprite
++
+	push de
+	push bc
+	call addSpritesToOam_withOffset
+	pop bc
+	pop de
+	ld a,c
+	add $08
+	ld c,a
+	inc d
+	ld a,d
+	cp $03
+	jr c,-
+	ret
+
+;;
+; Un coup : l'écran tremble, le fond clignote en rouge ; puis (dans une vraie grille) Zelda surgit et râle
+@hit:
+	ld a,(picrossLesson)
+	or a
+	jr nz,@@withZelda
+	ld a,(picrossTimer)
+	cp PICROSS_HIT_ZELDA+1
+	jr c,+
+	call @drawCursor
+	call @drawHearts
+	jr ++
+@@withZelda:
+	call @drawCursor
++
+	call @lessonSprites
+++
+	ld hl,picrossTimer
+	dec (hl)
+	jr z,@@over
+	ld a,(hl)
+	sub PICROSS_HIT_ZELDA
+	jr c,@@scold
+	jr z,@@enter
+	ld e,a
+	and $03
+	ld hl,@@shake
+	rst_addAToHl
+	ld a,(hl)
+	call @scroll
+	bit 2,e
+	ld bc,LESSON_HIT
+	jr nz,@backColor
+	jr @backRose
+
+@@shake:
+	.db $00 $03 $00 $fd
+
+@@enter:
+	; (a = 0)
+	call @scroll
+	call @backRose
+	; (la leçon : elle est déjà là, elle le dit tout de suite)
+	ld a,(picrossLesson)
+	or a
+	jr nz,@@over
+	jp @zeldaIn
+
+@@scold:
+	ld a,(hl)
+	bit 3,a
+	ld a,LESSON_RALE
+	jr z,+
+	ld a,LESSON_GRONDE
++
+	jp @lessonFace
+
+@@over:
+	call @lives
+	or a
+	jr z,+
+	ld a,(picrossLesson)
+	or a
+	jp nz,@lessonScold
+	ld (picrossMode),a
+	jp @zeldaOut
++
+	; le dernier : perdu
+	ld (picrossFrom),a
+	ld a,$0c
+	ld (picrossMode),a
+	ret
+
+;;
+; @param	a	De combien l'écran est décalé
+@scroll:
+	ld (wGfxRegs1.SCX),a
+	ld (wGfxRegs2.SCX),a
+	ret
+
+;;
+; Le fond, comme avant le coup
+@backRose:
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_ROSE
+	ldi a,(hl)
+	ld b,(hl)
+	ld c,a
+
+;;
+; @param	bc	La couleur du fond
+@backColor:
+	ld a,:w2FadingBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,w2FadingBgPalettes+6*8
+	ld (hl),c
+	inc l
+	ld (hl),b
+	ld hl,hDirtyBgPalettes
+	set 6,(hl)
+	ret
+
+;;
+; Zelda, par-dessus la grille : ce qu'il y a dessous est gardé plus à droite, hors de l'écran
+@zeldaIn:
+	ld b,$00
+	call @underZelda
+	ld de,lessonMap
+	ldbc $00, LESSON_X
+	ld hl,LESSON_H<<8|LESSON_W
+	call @copyBoth
+	ld a,LESSON_RALE
+	call @drawFace
+	jp @copyMap
+
+; Elle s'en va
+@zeldaOut:
+	ld b,$01
+	call @underZelda
+	jp @copyMap
+
+;;
+; @param	b	0 : de l'écran vers la réserve ; 1 : l'inverse
+@underZelda:
+	ld hl,w4TileMap+LESSON_X
+	call @@block
+	ld hl,w4AttributeMap+LESSON_X
+@@block:
+	ld a,:w4TileMap
+	ld ($ff00+R_SVBK),a
+	ld c,LESSON_H
+--
+	push bc
+	push hl
+	ld d,h
+	ld a,l
+	add 11
+	ld e,a
+	bit 0,b
+	jr z,+
+	ld a,l
+	ld l,e
+	ld e,a
++
+	ld b,LESSON_W
+	call copyMemory
+	pop hl
+	ld a,$20
+	rst_addAToHl
+	pop bc
+	dec c
+	jr nz,--
+	ret
+
+;;
+; Perdu : elle le dit, puis on recommence
+@lost:
+	call @lessonSprites
+	ld a,(wTextIsActive)
+	or a
+	jp nz,@lessonAngry
+	ld hl,picrossFrom
+	ld a,(hl)
+	or a
+	jr nz,+
+	inc (hl)
+	ld c,<TX_5c98
+	jp @lessonText
++
+	ld hl,picrossMode
+	inc (hl)
+	ld a,LESSON_RALE
+	call @lessonFace
+	jp fastFadeoutToWhite
+
+@again:
+	call @lessonSprites
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	; la leçon depuis le début, ou la même grille, vide
+	ld hl,picrossLesson
+	ld a,(hl)
+	or a
+	jr z,+
+	ld (hl),$01
+	jp @fresh
++
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	xor a
+	ld (w5BalladePicross+PICROSS_SAVED),a
+	jp @fresh
+
+; --- Select : la liste des musiques
+
+@askMusic:
+	ld a,$0e
+	ld (picrossMode),a
+	ld a,SND_SELECTITEM
+	call playSound
+	jp fastFadeoutToWhite
+
+@toMusic:
+	ld a,(picrossLesson)
+	or a
+	jr z,+
+	call @lessonSprites
+	jr ++
++
+	call @drawHearts
+++
+	call @drawCursor
+	ld a,(wPaletteThread_mode)
+	or a
+	ret nz
+	ld a,:w5BalladePicross
+	ld ($ff00+R_SVBK),a
+	ld hl,w5BalladePicross+PICROSS_BACK
+	ld a,(picrossCursor)
+	ldi (hl),a
+	ld a,(picrossLesson)
+	ld (hl),a
+	; (balladeVoyage.main passera la main à balladeMusiques.main, qui repart de zéro)
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.var38
+	set 7,(hl)
+	xor a
+	ld (wMenuActiveState),a
+	ret
+
+;;
+; Juste : un instant, puis le sprite (ses couleurs, dans la palette de Zelda)
+@solved:
+	call @drawHearts
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld hl,picrossTimer
 	dec (hl)
 	ret nz
 	dec hl
 	inc (hl)
+<<<<<<< HEAD
+=======
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld a,PICROSS_COLORS
+	call @data
+	push hl
+	ld de,w2TilesetBgPalettes+7*8
+	ld b,$08
+	call copyMemory
+	pop hl
+	ld de,w2FadingBgPalettes+7*8
+	ld b,$08
+	call copyMemory
+	ld hl,hDirtyBgPalettes
+	set 7,(hl)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ret
 
 ;;
@@ -332,14 +908,24 @@ main:
 	ld a,PICROSS_SOLID
 	ldi (hl),a
 	ld (hl),a
+<<<<<<< HEAD
 	ld e,$06
+=======
+	ld e,$07
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	jr ++
 @@name:
 	; (ses 40 tuiles : banque 1)
 	and $01
+<<<<<<< HEAD
 	ld a,$80
 	jr z,+
 	ld a,$80+20
+=======
+	ld a,LESSON_HINT
+	jr z,+
+	ld a,LESSON_HINT+20
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 +
 	ld c,20
 -
@@ -347,7 +933,11 @@ main:
 	inc a
 	dec c
 	jr nz,-
+<<<<<<< HEAD
 	ld e,$0d
+=======
+	ld e,$0e
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ++
 	ld c,$00
 	call @attributeAddress
@@ -388,11 +978,21 @@ main:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
+<<<<<<< HEAD
 	jp @begin
+=======
+	jp @fresh
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 @close:
 	xor a
 	ld (wcbaa+1),a
+<<<<<<< HEAD
+=======
+	; la musique de l'île
+	ld a,(wActiveMusic2)
+	call @playMusic
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,SND_CLOSEMENU
 	call playSound
 	ld hl,wMenuLoadState
@@ -431,6 +1031,10 @@ main:
 	ld (picrossMode),a
 	dec a
 	ld (picrossPaint),a
+<<<<<<< HEAD
+=======
+	call @loadZelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 	; le nom : 640 octets chacun
 	pop af
@@ -454,6 +1058,7 @@ main:
 +
 	add hl,de
 	push bc
+<<<<<<< HEAD
 	ld de,$8801
 	ld b,39
 	call queueDmaTransfer
@@ -474,6 +1079,12 @@ main:
 	ld b,$08
 	call copyMemory
 
+=======
+	ld de,LESSON_HINT_ADDRESS+1
+	ld b,39
+	call queueDmaTransfer
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; la grille gardée, ou une neuve
 	pop bc
 	inc b
@@ -493,11 +1104,62 @@ main:
 	ldi (hl),a
 	cpl
 	ld (hl),a
+<<<<<<< HEAD
+=======
+	ld l,PICROSS_LIVES
+	ld (hl),$03
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld l,$00
 	ld b,PICROSS_SAVED
 	jp clearMemory
 
 ;;
+<<<<<<< HEAD
+=======
+; Zelda (elle explique, ou elle râle) : ses tuiles ; et toutes les couleurs, dans les palettes « de base »
+; (le fondu part de là)
+@loadZelda:
+	xor a
+	ld (picrossFace),a
+	ld (picrossTimer),a
+	ld hl,lessonTiles
+	ld de,$8801
+	ldbc LESSON_TILE_BLOCKS-1, :lessonTiles
+	call queueDmaTransfer
+	ld hl,lessonTiles+LESSON_TILE_BLOCKS*16
+	ld de,$9001
+	ldbc LESSON_TILE_BLOCKS_2-1, :lessonTiles
+	call queueDmaTransfer
+	ld hl,lessonSpriteTiles
+	ld de,$8040
+	ldbc LESSON_SPRITE_BLOCKS-1, :lessonSpriteTiles
+	call queueDmaTransfer
+
+	ld a,:w2TilesetBgPalettes
+	ld ($ff00+R_SVBK),a
+	ld hl,lessonTextPalette
+	ld de,w2TilesetBgPalettes
+	ld b,$08
+	call copyMemory
+	ld hl,picrossBgPalettes
+	ld b,$20
+	call copyMemory
+	ld hl,lessonPalettes
+	ld b,$18
+	call copyMemory
+	ld hl,picrossSpritePalette
+	ld de,w2TilesetSprPalettes
+	ld b,$08
+	call copyMemory
+	ld hl,lessonSpritePalettes
+	ld b,$10
+	call copyMemory
+	ld hl,picrossHeartPalette
+	ld b,$08
+	jp copyMemory
+
+;;
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Toute la carte
 @drawAll:
 	ld a,(picrossLesson)
@@ -514,7 +1176,11 @@ main:
 	call fillMemoryBc
 	ld hl,w4AttributeMap
 	ld bc,$0240
+<<<<<<< HEAD
 	ld a,$05
+=======
+	ld a,$06
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call fillMemoryBc
 	; « 7/20 »
 	ld hl,w4TileMap
@@ -1019,6 +1685,10 @@ main:
 @cellPalette:
 	ld a,(picrossLesson)
 	or a
+<<<<<<< HEAD
+=======
+	ld a,$05
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ret z
 	push bc
 	call @wanted
@@ -1037,6 +1707,7 @@ main:
 	pop bc
 	ret
 
+<<<<<<< HEAD
 ; La fin de @loadLevel : les couleurs, sa grille vide
 @lessonLoad:
 	ld a,$05
@@ -1057,6 +1728,12 @@ main:
 	ld de,$8040
 	ldbc LESSON_SPRITE_BLOCKS-1, :lessonSpriteTiles
 	call queueDmaTransfer
+=======
+; La fin de @loadLevel : l'aide, sa grille vide (sauf si on revient de la liste des musiques)
+@lessonLoad:
+	ld a,$05
+	ld (picrossMode),a
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wActiveLanguage)
 	or a
 	ld hl,lessonHintFr
@@ -1066,6 +1743,7 @@ main:
 	ld de,LESSON_HINT_ADDRESS+1
 	ldbc 79, :lessonHintFr
 	call queueDmaTransfer
+<<<<<<< HEAD
 
 	ld a,:w2TilesetBgPalettes
 	ld ($ff00+R_SVBK),a
@@ -1088,11 +1766,23 @@ main:
 	ld b,$10
 	call copyMemory
 
+=======
+	ld a,(picrossFrom)
+	or a
+	ret nz
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,:w5BalladeLecon
 	ld ($ff00+R_SVBK),a
 	ld hl,w5BalladeLecon
 	ld b,$00
+<<<<<<< HEAD
 	jp clearMemory
+=======
+	call clearMemory
+	ld a,$03
+	ld (w5BalladeLecon+PICROSS_LIVES),a
+	ret
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ; Le fond, Zelda, et l'aide sous la grille (la place de la boîte de texte)
 @lessonScreen:
@@ -1145,6 +1835,7 @@ main:
 	ld hl,picrossFace
 	cp (hl)
 	ret z
+<<<<<<< HEAD
 	ld (hl),a
 	ld hl,lessonFaces
 	rst_addDoubleIndex
@@ -1154,6 +1845,9 @@ main:
 	ldbc LESSON_FACE_Y, LESSON_FACE_X
 	ld hl,LESSON_FACE_H<<8|LESSON_FACE_W
 	call @copyBoth
+=======
+	call @drawFace
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; seulement ces rangées : la boîte de texte n'est pas dans notre carte
 	ld hl,w4TileMap+LESSON_FACE_Y*$20
 	ld de,$9800+LESSON_FACE_Y*$20
@@ -1164,6 +1858,21 @@ main:
 	ldbc LESSON_FACE_H*2-1, :w4AttributeMap
 	jp queueDmaTransfer
 
+<<<<<<< HEAD
+=======
+; (dans la carte seulement)
+@drawFace:
+	ld (picrossFace),a
+	ld hl,lessonFaces
+	rst_addDoubleIndex
+	ldi a,(hl)
+	ld d,(hl)
+	ld e,a
+	ldbc LESSON_FACE_Y, LESSON_FACE_X
+	ld hl,LESSON_FACE_H<<8|LESSON_FACE_W
+	jr @copyBoth
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;;
 ; Des tuiles, puis leurs palettes (paramètres : @copyBlock)
 @copyBoth:
@@ -1191,6 +1900,10 @@ main:
 	jr nz,--
 	ret
 
+<<<<<<< HEAD
+=======
+; Ce qui est en sprites : ses yeux, ses bijoux ; sa colère ; les cœurs
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @lessonSprites:
 	ld a,(picrossFace)
 	ld hl,lessonFaceSprites
@@ -1198,7 +1911,29 @@ main:
 	ldi a,(hl)
 	ld h,(hl)
 	ld l,a
+<<<<<<< HEAD
 	jp addSpritesToOam
+=======
+	call addSpritesToOam
+	ld a,(picrossFace)
+	cp LESSON_RALE
+	jr z,+
+	cp LESSON_GRONDE
+	jr nz,++
++
+	ld a,(wFrameCounter)
+	and $08
+	rrca
+	rrca
+	rrca
+	add 4
+	ld b,a
+	ld c,LESSON_X*8+70
+	ld hl,picrossAngerSprite
+	call addSpritesToOam_withOffset
+++
+	jp @drawHearts
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ;;
 ; @param	c	Ce que dit Zelda (TX_5cxx) : sans couleurs, la boîte en bas
@@ -1269,6 +2004,7 @@ main:
 	ld a,(wTextIsActive)
 	or a
 	jr z,@@over
+<<<<<<< HEAD
 	ld hl,picrossTimer
 	inc (hl)
 	ld c,(hl)
@@ -1284,6 +2020,9 @@ main:
 	jr z,+
 	ld c,$00
 +
+=======
+	call @typing
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(picrossLesson)
 	cp LESSON_STEPS
 	jr z,@@laugh
@@ -1315,6 +2054,28 @@ main:
 	xor a
 	jp @lessonFace
 
+<<<<<<< HEAD
+=======
+;;
+; @param[out]	c	(bit 3) ouvrir la bouche ? Seulement tant qu'une ligne s'écrit
+@typing:
+	ld hl,picrossTimer
+	inc (hl)
+	ld c,(hl)
+	ld a,:w7TextDisplayState
+	ld ($ff00+R_SVBK),a
+	ld a,(w7TextDisplayState)
+	; (2, 4 et $0a : une ligne s'écrit)
+	cp $02
+	ret z
+	cp $04
+	ret z
+	cp $0a
+	ret z
+	ld c,$00
+	ret
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; L'étape d'après ; après la dernière : les vraies grilles
 @lessonNext:
 	ld hl,picrossLesson
@@ -1388,16 +2149,44 @@ main:
 	call @lessonFace
 	jr @lessonNext
 
+<<<<<<< HEAD
 ; Pas cette case, ou pas ce bouton
 @lessonRefuse:
+=======
+;;
+; Pas cette case, ou pas ce bouton ; noircir une case blanche coûte un cœur, comme dans les vraies grilles
+; @param	b	Ce qu'on voulait poser
+; @param	e	... où
+@lessonRefuse:
+	push bc
+	push de
+	ld a,LESSON_RALE
+	call @lessonFace
+	pop de
+	pop bc
+	ld a,b
+	dec a
+	jr nz,+
+	call @isBlack
+	jp z,@loseHeart
++
+	ld a,SND_ERROR
+	call playSound
+
+; Elle râle
+@lessonScold:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,$ff
 	ld (picrossPaint),a
 	ld a,$09
 	ld (picrossMode),a
+<<<<<<< HEAD
 	ld a,SND_ERROR
 	call playSound
 	ld a,LESSON_RALE
 	call @lessonFace
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call @step
 	inc hl
 	ld c,(hl)
@@ -1408,20 +2197,41 @@ main:
 	call @drawCursor
 	ld a,(wTextIsActive)
 	or a
+<<<<<<< HEAD
 	ret nz
+=======
+	jr nz,@lessonAngry
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld (picrossTimer),a
 	ld a,$07
 	ld (picrossMode),a
 	xor a
 	jp @lessonFace
 
+<<<<<<< HEAD
+=======
+; Elle gronde, tant que les lettres s'écrivent
+@lessonAngry:
+	call @typing
+	bit 3,c
+	ld a,LESSON_GRONDE
+	jr nz,+
+	ld a,LESSON_RALE
++
+	jp @lessonFace
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @lessonLeave:
 	call @lessonSprites
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
 	ld (picrossLesson),a
+<<<<<<< HEAD
 	jp @begin
+=======
+	jp @fresh
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 .include "code/ages/balladePicrossData.s"
 .include "code/ages/balladeLeconData.s"

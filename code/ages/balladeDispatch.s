@@ -10,12 +10,21 @@ dispatch:
 	.dw @pac		; $01 le Labyrinthe des Lynels (balladePac.s)
 	.dw @mamono		; $02 l'arène du Mamono (balladeMamono.s)
 	.dw @tresor		; $03 la carte au trésor (balladeTresor.s)
+<<<<<<< HEAD
 	.dw @box		; $04-$09 Ghost Babel (balladeGhost.s)
 	.dw @ghostController
 	.dw @gaze
 	.dw @question
 	.dw @radar
 	.dw @radarDot
+=======
+	.dw @box		; $04-$07 la boîte en carton, les gardes de la Tour (balladeGardes.s)
+	.dw @ghostController
+	.dw @gaze
+	.dw @question
+	.dw @unused		; $08-$09 libres
+	.dw @unused
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw @terrier		; $0a-$0f le Terrier des Serpents (balladeTerrier.s)
 	.dw @soul
 	.dw @rex
@@ -41,7 +50,11 @@ dispatch:
 	.dw @songesMasks
 	.dw @songesMask
 	.dw @songesSky
+<<<<<<< HEAD
 	.dw @noItem		; $23 Ghost Babel : « NO ITEM » (balladeGhost.s)
+=======
+	.dw @unused		; $23 libre
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw @zeldaVisit		; $24 Zelda en visite sur l'île de Marine (balladeFin.s)
 	.dw @tarkinNeighbor	; $25 Tarkin, le voisin de Marine (balladeFin.s)
 	.dw @ringGiver		; $26 un anneau gagné, donné quand la voie est libre (balladeFin.s)
@@ -68,6 +81,7 @@ dispatch:
 @tresor:
 	jpab balladeTresor.main
 @box:
+<<<<<<< HEAD
 	jpab balladeGhost.box
 @ghostController:
 	jpab balladeGhost.controller
@@ -79,6 +93,17 @@ dispatch:
 	jpab balladeGhost.radar
 @radarDot:
 	jpab balladeGhost.radarDot
+=======
+	jpab balladeGardes.box
+@ghostController:
+	jpab balladeGardes.controller
+@gaze:
+	jpab balladeGardes.gaze
+@question:
+	jpab balladeGardes.question
+@unused:
+	jp interactionDelete
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @terrier:
 	jpab balladeTerrier.controller
 @soul:
@@ -139,8 +164,11 @@ dispatch:
 	jpab balladeSonges.mask
 @songesSky:
 	jpab balladeSonges.sky
+<<<<<<< HEAD
 @noItem:
 	jpab balladeGhost.noItem
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @zeldaVisit:
 	jpab balladeFin.zeldaVisit
 @tarkinNeighbor:

@@ -15,6 +15,11 @@
 
 	; Valeurs par défaut
 	.db $00	; BALLADE_OPT_HUD_BAS : 0 la barre d'état en haut (comme Ages), 1 en bas
+<<<<<<< HEAD
 	.dsb 15 $00
+=======
+	.db $00	; BALLADE_OPT_LANGUE : 0 demandée au début de la partie, 1 l'anglais, 2 l'autre langue
+	.dsb 14 $00
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 .ENDS

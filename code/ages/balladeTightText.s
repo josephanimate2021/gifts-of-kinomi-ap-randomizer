@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ; BALLADE: les lettres resserrées (Denis), reprises de Zelda Oracles Combined (OPT_TIGHT_TEXT, idée
+=======
+; BALLADE: les lettres resserrées, reprises de Zelda Oracles Combined (OPT_TIGHT_TEXT, idée
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; des versions Redux de ShadowOne333). Dans les dialogues, chaque lettre prend sa propre largeur au
 ; lieu de 8 pixels, et les textes sont recoupés pour remplir les lignes. Toujours actif ici.
 ;

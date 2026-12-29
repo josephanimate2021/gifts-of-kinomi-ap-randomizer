@@ -309,7 +309,11 @@ interactionOamData5020e:
 	.db $08 $00 $00 $00
 	.db $08 $08 $02 $00
 
+<<<<<<< HEAD
 ; BALLADE: un seul sprite (Ghost Babel : un point du regard, du radar)
+=======
+; BALLADE: un seul sprite (un point du regard d'un garde)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 interactionOamDataBalladeTurn:
 	.db $02
 	.db $08 $00 $02 $60

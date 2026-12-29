@@ -9,7 +9,11 @@
 ; Chaque image, dehors (b2_updateMenus, bank2.s) : après le chapitre 5 (le 5e couplet, et Marine a
 ; repéré le Nid des Vents : la fin du chapitre est passée), tant que la scène des photos n'est pas
 ; vue (l'auberge de la Brume, 3:9e : balladeObjects.photoScene), Marine le dit une fois : « Link...
+<<<<<<< HEAD
 ; on peut revenir à l'auberge ? J'ai quelque chose à te dire... » (Denis : le joueur comprendra).
+=======
+; on peut revenir à l'auberge ? J'ai quelque chose à te dire... » (le joueur comprendra).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 photosHint:
 	ld a,(wActiveGroup)
 	dec a
@@ -106,7 +110,11 @@ marineTalk:
 	jr @next
 
 @anywhere:
+<<<<<<< HEAD
 	; une vanne, puis elle reprend son sérieux : un indice (Denis ; balladeObjects.marineChat)
+=======
+	; une vanne, puis elle reprend son sérieux : un indice (balladeObjects.marineChat)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call getFreeInteractionSlot
 	ret nz
 	ld (hl),INTERAC_BALLADE_OBJECT
@@ -254,7 +262,11 @@ wakeSpot:
 ; (code/bank2.s), la banque 4 de la WRAM étant sélectionnée.
 drawNoctambuleTimer:
 	; La Fosse de Bulle (donjon 9, vue de côté) : la profondeur, « 3m », à la place de la petite clé
+<<<<<<< HEAD
 	; et de son compteur (Denis y lisait « A x0 ») ; un « m » à nous (tuile $1e, make_sprites.py)
+=======
+	; et de son compteur ; un « m » à nous (tuile $1e, make_sprites.py)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wDungeonIndex)
 	cp $09
 	jr nz,+++
@@ -384,6 +396,12 @@ drawNoctambuleTimer:
 ; Le pouvoir de Marine (île 2) : porter une bombe. Link tient une bombe au-dessus de sa tête et
 ; appuie sur Select : Marine sort de la tunique, prend la bombe et l'emporte droit devant, par-dessus
 ; les trous, l'eau et les murs bas, puis la lâche et revient dans la tunique.
+<<<<<<< HEAD
+=======
+; Après la fin, elle n'est plus une mouette :
+; si elle suit
+; Link, elle la prend et la lance aussi loin (balladeFin.follower) ; sinon, il faut aller la chercher.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ==================================================================================================
 
 ;;
@@ -419,6 +437,12 @@ checkBombPower:
 	ret nz
 	dec l
 	push hl
+<<<<<<< HEAD
+=======
+	ld a,GLOBALFLAG_BALLADE_FIN
+	call checkGlobalFlag
+	jr nz,@human
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call dropLinkHeldItem
 	call getFreeInteractionSlot
 	pop bc
@@ -446,10 +470,55 @@ checkBombPower:
 	jr z,+
 	ld (hl),DIR_UP
 +
+<<<<<<< HEAD
+=======
+@taken:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,$ff
 	ld (wBalladeSelectTimer),a
 	ret
 
+<<<<<<< HEAD
+=======
+@human:
+	pop bc
+	ld a,(wBalladeMarineFollow)
+	or a
+	jr nz,+
+	ld bc,TX_5c97
+	call showText
+	jr @taken
++
+	; celle qui suit Link dans cette salle (INTERAC_BALLADE_CREUSE $19)
+	ld h,FIRST_INTERACTION_INDEX
+-
+	ld l,Interaction.enabled
+	ldi a,(hl)
+	or a
+	jr z,+
+	ldi a,(hl)
+	cp INTERAC_BALLADE_CREUSE
+	jr nz,+
+	ld a,(hl)
+	cp $19
+	jr z,++
++
+	inc h
+	ld a,h
+	cp LAST_INTERACTION_INDEX+1
+	jr c,-
+	ret
+++
+	; var3d : la bombe qu'elle lance (une à la fois)
+	ld l,Interaction.var3d
+	ld a,(hl)
+	or a
+	ret nz
+	ld (hl),b
+	call dropLinkHeldItem
+	jr @taken
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;;
 ; INTERAC_MARINE $06 : Marine emporte la bombe (relatedObj1) dans la direction de Link, pendant
 ; BALLADE_CARRY_FRAMES images (2 pixels par image), puis la lâche et revient vers Link.
@@ -780,7 +849,11 @@ catcher:
 ;;
 ; INTERAC_MARINE $08 : dans la salle d'un boss, une fois le boss battu (le drapeau $80 de la salle ;
 ; au Terrier, le Bracelet des Âmes), et les textes finis depuis un instant, Marine félicite Link :
+<<<<<<< HEAD
 ; une réplique par boss (Denis : « pour encourager et donner de la valeur au joueur »). Rien si le
+=======
+; une réplique par boss. Rien si le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; boss était déjà battu en entrant.
 praise:
 	ld e,Interaction.state
@@ -869,7 +942,11 @@ praise:
 
 
 ;;
+<<<<<<< HEAD
 ; Le bip des cœurs (Denis) : quand il bippe (presque plus de vie : comme playHeartBeepAtInterval,
+=======
+; Le bip des cœurs : quand il bippe (presque plus de vie : comme playHeartBeepAtInterval,
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; bank2.s) et que Link ne fait rien depuis 15 secondes (aucun bouton), Marine en a assez : « C'est
 ; chiant ce bruit ! Tiens, un bisou » (TX_5b4e), et Link a juste assez de vie pour que ça ne bippe
 ; plus. Pas pendant un texte, un menu, une scène, ni un jeu du forain (on y garde un seul cœur
@@ -940,12 +1017,21 @@ kissCheck:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; INTERAC_MARINE $09 : le coup de grâce sur l'Insomnis (5:cc ; Denis : « quand elle dit "je vais me le
 ; faire", il faut qu'elle sorte de la tunique »). Créée par balladeRhythm.startFinale : elle sort de
 ; la tunique (un nuage, son cri), vole au-dessus de l'Insomnis (INTERAC_BALLADE_OBJECT $57) pendant
 ; qu'elle chante ; au « RETOURNE D'OÙ TU VIENS ! » (la 2e boîte de texte), elle pique sur lui, le
 ; touche (son var30 = 1 : il meurt) et le picore ; puis elle reste en mouette à côté de Link (Denis :
 ; « il aurait fallu voir Marine en mouette aussi » pendant la scène de Zelda).
+=======
+; INTERAC_MARINE $09 : le coup de grâce sur l'Insomnis (5:cc).
+; Créée par balladeRhythm.startFinale : elle sort de
+; la tunique (un nuage, son cri), vole au-dessus de l'Insomnis (INTERAC_BALLADE_OBJECT $57) pendant
+; qu'elle chante ; au « RETOURNE D'OÙ TU VIENS ! » (la 2e boîte de texte), elle pique sur lui, le
+; touche (son var30 = 1 : il meurt) et le picore ; puis elle reste en mouette à côté de Link
+; (on la voit pendant la scène de Zelda).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Variables : var30 = 1 une fois sa 1re boîte (« Je vais me le faire ! ») fermée
 finale:
 	ld e,Interaction.state

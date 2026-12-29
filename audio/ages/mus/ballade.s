@@ -33646,6 +33646,427 @@ musBalladeLoruleChannel6Loop:
 
 .ends
 
+<<<<<<< HEAD
+=======
+m_section_superfree Ballade_musBalladePicross
+
+musBalladePicrossStart:
+
+musBalladePicrossChannel0:
+	vibrato $00
+	env $0 $00
+	duty $02
+	cmdfd $00
+	vol $3
+	env $0 $05
+	duty $02
+	vibrato $00
+	cmdfd $00
+	note c3   $18
+	note g3   $18
+	note e4   $60
+musBalladePicrossChannel0Loop:
+	vol $3
+	duty $02
+	vibrato $00
+	cmdfd $00
+	env $0 $05
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note b2   $18
+	note g3   $18
+	note d4   $60
+	note as2  $18
+	note g3   $18
+	note cs4  $60
+	note a2   $18
+	note g3   $18
+	note c4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note g2   $18
+	note d3   $18
+	note b3   $60
+	note e3   $18
+	note b3   $18
+	note d4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note b2   $18
+	note g3   $18
+	note d4   $60
+	note as2  $18
+	note g3   $18
+	note cs4  $60
+	note a2   $18
+	note g3   $18
+	note c4   $60
+	note g2   $18
+	note d3   $18
+	note b3   $60
+	note f3   $18
+	note c4   $18
+	note e4   $60
+	note e3   $18
+	note b3   $18
+	note d4   $60
+	note d3   $18
+	note a3   $18
+	note fs4  $60
+	note c3   $18
+	note g3   $18
+	note e4   $60
+	note f3   $18
+	note c4   $18
+	note e4   $60
+	note e3   $18
+	note b3   $18
+	note d4   $60
+	note g2   $18
+	note d3   $18
+	note b3   $60
+	note g2   $18
+	note d3   $18
+	note b3   $60
+	goto musBalladePicrossChannel0Loop
+	cmdff
+
+musBalladePicrossChannel1:
+	vibrato $00
+	env $0 $00
+	duty $02
+	cmdfd $00
+	vol $1
+	env $0 $00
+	duty $02
+	vibrato $00
+	cmdfd $01
+	rest $90
+musBalladePicrossChannel1Loop:
+	vol $1
+	duty $02
+	vibrato $00
+	cmdfd $01
+	env $0 $00
+	rest $30
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a4   $56
+	rest $0a
+	note g4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a4   $82
+	rest $0e
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a5   $56
+	rest $0a
+	note g5   $2b
+	rest $05
+	note d5   $56
+	rest $0a
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note a4   $56
+	rest $9a
+	note g4   $2b
+	rest $35
+	note a4   $2b
+	rest $05
+	note d5   $2b
+	rest $65
+	note e5   $2b
+	rest $35
+	note d5   $2b
+	rest $05
+	note a4   $2b
+	rest $65
+	note b4   $2b
+	rest $35
+	note d5   $2b
+	rest $05
+	note g5   $2b
+	rest $05
+	note fs5  $82
+	rest $9e
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a4   $56
+	rest $0a
+	note g4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a4   $82
+	rest $0e
+	note b4   $56
+	rest $0a
+	note d5   $2b
+	rest $05
+	note a5   $56
+	rest $0a
+	note g5   $2b
+	rest $05
+	note d5   $82
+	rest $9e
+	note d5   $56
+	rest $0a
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note g4   $56
+	rest $0a
+	note c5   $56
+	rest $0a
+	note b4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note e4   $56
+	rest $0a
+	note d5   $56
+	rest $0a
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note g4   $2b
+	rest $05
+	note c5   $2b
+	rest $05
+	note g5   $82
+	rest $6e
+	goto musBalladePicrossChannel1Loop
+	cmdff
+
+musBalladePicrossChannel4:
+	vibrato $00
+	cmdfd $00
+	duty $31
+	vibrato $41
+	rest $90
+musBalladePicrossChannel4Loop:
+	duty $31
+	vibrato $41
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a4   $58
+	rest $08
+	note g4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a4   $84
+	rest $0c
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a5   $58
+	rest $08
+	note g5   $2c
+	rest $04
+	note d5   $58
+	rest $08
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note a4   $84
+	rest $6c
+	note g4   $2c
+	rest $34
+	note a4   $2c
+	rest $04
+	note d5   $2c
+	rest $64
+	note e5   $2c
+	rest $34
+	note d5   $2c
+	rest $04
+	note a4   $2c
+	rest $64
+	note b4   $2c
+	rest $34
+	note d5   $2c
+	rest $04
+	note g5   $2c
+	rest $04
+	note fs5  $84
+	rest $9c
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a4   $58
+	rest $08
+	note g4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a4   $84
+	rest $0c
+	note b4   $58
+	rest $08
+	note d5   $2c
+	rest $04
+	note a5   $58
+	rest $08
+	note g5   $2c
+	rest $04
+	note d5   $84
+	rest $9c
+	note d5   $58
+	rest $08
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note g4   $58
+	rest $08
+	note c5   $58
+	rest $08
+	note b4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note a4   $16
+	rest $02
+	note e4   $58
+	rest $08
+	note d5   $58
+	rest $08
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note c5   $16
+	rest $02
+	note b4   $16
+	rest $02
+	note g4   $2c
+	rest $04
+	note c5   $2c
+	rest $04
+	note g5   $84
+	rest $9c
+	goto musBalladePicrossChannel4Loop
+	cmdff
+
+musBalladePicrossChannel6:
+	rest $90
+musBalladePicrossChannel6Loop:
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $ff
+	rest $12
+	goto musBalladePicrossChannel6Loop
+	cmdff
+
+.ends
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 m_section_superfree Ballade_musBalladeCorons
 
 musBalladeCoronsStart:

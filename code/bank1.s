@@ -338,7 +338,11 @@ screenTransitionState2:
 	cp DIR_LEFT
 	ret z
 +
+<<<<<<< HEAD
 	; BALLADE: pas d'une île à l'autre par les bords (balladeIslands.s ; Denis passait de
+=======
+	; BALLADE: pas d'une île à l'autre par les bords (balladeIslands.s ; on passait de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; Hameau-Grelot à l'île des Échos, et partout à la nage)
 	push bc
 	callab balladeIslands.blockedCrossing
@@ -3302,7 +3306,11 @@ checkUpdateDungeonMinimap:
 	bit TILESETFLAG_BIT_OUTDOORS,a
 	jr z,+
 	; BALLADE: une salle « dehors » des groupes 4-5 (les Songes des Héros, les jeux du forain) : la
+<<<<<<< HEAD
 	; carte reste sur la dernière case de l'archipel (sinon Link y est hors de la carte : Denis)
+=======
+	; carte reste sur la dernière case de l'archipel (sinon Link y est hors de la carte)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wActiveGroup)
 	cp $04
 	ret nc
@@ -3517,7 +3525,11 @@ loadingRoom:
 	call stopTextThread
 .ifdef ROM_AGES
 	; BALLADE: en entrant dans une maison ou en en sortant (du groupe 1 au 3, du 0 au 2, et
+<<<<<<< HEAD
 	; inversement), la musique continue si c'est la même (Denis : elle recommençait)
+=======
+	; inversement), la musique continue si c'est la même (elle recommençait)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wActiveGroup)
 	cp $04
 	jr nc,+

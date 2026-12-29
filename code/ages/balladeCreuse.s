@@ -4,6 +4,7 @@
 ; Un champ de sable de 6 x 4 cases (lignes 2-5, colonnes 1-6 de la salle) cache des bombes. Link
 ; creuse la case devant lui avec A ; chaque case sans bombe montre le nombre de bombes autour (les
 ; chiffres 1 à 8 sur le sable, tools/make_mamono.py) et donne un rubis : vert (aucune ou une, 1
+<<<<<<< HEAD
 ; rubis), bleu (deux, 5), rouge (trois ou plus, 20) ; Denis : on gagnait trop. Une bombe : BOUM, c'est
 ; perdu. Toutes les cases sûres creusées : gagné. Denis : les bombes ne se placent qu'au premier coup,
 ; jamais sur cette case ni autour, ni dans les quatre coins ; une case sans bombe autour découvre
@@ -11,6 +12,15 @@
 ; première victoire en Difficile donne un quart de cœur (drapeau $80 de la salle).
 ;
 ; B sur une case pas creusée : un drapeau (Denis : « ici, une bombe ! » ; B de nouveau l'enlève) ; une
+=======
+; rubis), bleu (deux, 5), rouge (trois ou plus, 20). Une bombe : BOUM, c'est
+; perdu. Toutes les cases sûres creusées : gagné. Les bombes ne se placent qu'au premier coup,
+; jamais sur cette case ni autour, ni dans les quatre coins ; une case sans bombe autour découvre
+; ses voisines toute seule (@flood, 4 par image ; leurs rubis vont droit dans la bourse). Deux niveaux : Facile, Difficile ; la
+; première victoire en Difficile donne un quart de cœur (drapeau $80 de la salle).
+;
+; B sur une case pas creusée : un drapeau (B de nouveau l'enlève) ; une
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; case avec un drapeau ne se creuse pas.
 ;
 ; Le forain (INTERAC_BALLADE_NPC $08) propose ses trois jeux (TX_5a43 : Creuse, Mamono, Lynels,
@@ -33,7 +43,11 @@
 ; Interaction.var30 : 1 pendant que le texte du forain (TX_5a43) est affiché
 
 ;;
+<<<<<<< HEAD
 ; Pendant les jeux du forain (Denis) : rien que la Pelle (sur A ; le Creuse-Rubis, le Mamono : A
+=======
+; Pendant les jeux du forain : rien que la Pelle (sur A ; le Creuse-Rubis, le Mamono : A
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; creuse) ou rien que l'épée (sur B, à son niveau ; les Lynels). Les objets d'avant sont gardés
 ; (wBalladeLoadoutA/B) et reviennent la partie finie, ou en changeant de salle (objectLoading.s) ;
 ; pas d'inventaire pendant ce temps (bank2.s) et la Pelle ne sert pas (parentItemUsage.s). Appelés
@@ -52,7 +66,11 @@ setSwordLoadout:
 ;;
 ; b : 1 la Pelle, 2 l'épée, 3 la plume
 setLoadout:
+<<<<<<< HEAD
 	; On ne quitte pas la partie (Denis : on pouvait s'en aller avec la Pelle)
+=======
+	; On ne quitte pas la partie (on pouvait s'en aller avec la Pelle)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,$01
 	ld (wDisableScreenTransitions),a
 	ld (wWarpsDisabled),a
@@ -169,7 +187,11 @@ main:
 	dec b
 	jp z,@offer		; le niveau vient d'être choisi
 	; Le Labyrinthe des Lynels (TX_5a4c) : « J'y vais » -> la salle 5:e9 (code/ages/balladePac.s) ; 10
+<<<<<<< HEAD
 	; rubis, comme le niveau facile des deux autres jeux (Denis : « qu'on paye bien pour chacun »)
+=======
+	; rubis, comme le niveau facile des deux autres jeux
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wSelectedTextOption)
 	or a
 	ret nz
@@ -287,7 +309,11 @@ main:
 	call playSound
 	ld bc,TX_5a48
 	call showText
+<<<<<<< HEAD
 	; BALLADE: l'Anneau Caméléon, la première victoire (Denis)
+=======
+	; BALLADE: l'Anneau Caméléon, la première victoire
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,BALLADE_CAMELEON_RING
 	ld bc,TREASURE_OBJECT_RING_2c
 	call balladeRingReward
@@ -532,7 +558,11 @@ main:
 +
 	pop af
 	call removeRupeeValue
+<<<<<<< HEAD
 	; Les deux jeux se jouent dans l'arène (le démineur à la taille du Mamono : Denis ;
+=======
+	; Les deux jeux se jouent dans l'arène (le démineur à la taille du Mamono ;
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; balladeMamono.s, wBalladeCreuseMode 0) ; le champ de la plage n'existe plus (les coffres)
 	jp @mamonoGo
 

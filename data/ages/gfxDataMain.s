@@ -521,7 +521,11 @@
 	m_GfxData spr_marine_gull
 	m_GfxData spr_marine_human
 	m_GfxData spr_ballade_objects
+<<<<<<< HEAD
 	m_GfxData spr_ballade_ghost
+=======
+	m_GfxData spr_ballade_gardes
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_GfxData spr_ballade_terrier
 	m_GfxData spr_ballade_rex
 	m_GfxData spr_ballade_ile

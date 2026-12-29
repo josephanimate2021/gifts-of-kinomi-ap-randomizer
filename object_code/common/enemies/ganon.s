@@ -87,8 +87,13 @@ ganon_state_uninitialized:
 	dec (hl)
 
 .ifdef ROM_AGES
+<<<<<<< HEAD
 	; BALLADE: Ganon se bat dans la salle de la Tour (5:c7), là où Link est entré (Denis : « je vais
 	; à gauche, je finis au milieu ») ; pas d'arène de Twinrova (5:f5)
+=======
+	; BALLADE: Ganon se bat dans la salle de la Tour (5:c7), là où Link est entré ;
+	; pas d'arène de Twinrova (5:f5)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld hl,w1Link.enabled
 .else
 	ld hl,w1Link.yh

@@ -5,7 +5,11 @@
 ; Start et un fichier (ou une nouvelle partie). La partie commence dans une salle vide (3:9f) où
 ; INTERAC_BALLADE_DEBUG ouvre des boîtes de choix : la langue, l'île (1-8), le moment (Plage,
 ; Ville, Donjon -> Entrée / M-boss / Boss, Fin). Link est envoyé là avec les objets et les drapeaux de
+<<<<<<< HEAD
 ; l'histoire « comme s'il avait tout joué avant », sans sauvegarde d'état.
+=======
+; l'histoire jusque-là, sans sauvegarde d'état.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; Le code est en SRAM $bff2 (comme celui du boss en rythme en $bff1), effacé à chaque écran titre
 ; et à chaque début de partie : invisible pour un joueur normal.

@@ -89,12 +89,17 @@ checkUseItems:
 	jp nz,checkShopInput
 
 .ifdef ROM_AGES
+<<<<<<< HEAD
 	; BALLADE: Ghost Babel (le 4F de la Tour) : Link n'a rien en main (code/ages/balladeGhost.s)
 	ld a,(wBalladeGhostHud)
 	or a
 	jr nz,@updateParentItems
 	; Les jeux du forain : la Pelle sert pour la forme (Denis : « qu'on voie quand même qu'on utilise
 	; une pelle ») ; c'est le jeu qui creuse (balladeMamono.s : A)
+=======
+	; BALLADE: les jeux du forain : la Pelle sert pour la forme ;
+	; c'est le jeu qui creuse (balladeMamono.s : A)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .endif
 
 	; Set carry flag if in a spinner or bit 7 of wInAir is set.
@@ -425,7 +430,11 @@ parentItemUpdate:
 	.dw parentItemCode_shooter		; ITEM_SHOOTER
 	.dw clearParentItem			; ITEM_10
 	.dw parentItemCode_harp			; ITEM_HARP
+<<<<<<< HEAD
 	.dw parentItemCode_carnet		; ITEM_12 BALLADE: le Carnet des Rêves
+=======
+	.dw parentItemCode_ocarina		; ITEM_12 BALLADE: l'Ocarina de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw parentItemCode_slingshot		; ITEM_SLINGSHOT
 	.dw parentItemCode_sablier		; ITEM_14 BALLADE: le Sablier
 	.dw parentItemCode_shovel		; ITEM_SHOVEL

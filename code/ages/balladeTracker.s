@@ -1,17 +1,31 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: la progression (INTERAC_BALLADE_OBJECT $53, balladeObjects.progressTracker ; Denis : « un tracker pour savoir si on est près des 100 % : quarts de
 ; cœur, anneaux, objets »). Dans le menu, 3e page, B : le menu se ferme et l'écran de la progression
 ; s'ouvre (MENU_BALLADE_PROGRESS ; Denis : « l'écran comme les secrets d'Ages »).
 ; - les couplets (les essences, 7, + le 8e, chanté à Zelda à la fin : GLOBALFLAG_BALLADE_FIN) ;
 ; - les cœurs (11 au plus : 3 + 6 réceptacles + 10 quarts, les deux derniers restent des quarts) et les quarts
 ;   du cœur suivant ;
+=======
+; BALLADE: la progression (INTERAC_BALLADE_OBJECT $53, balladeObjects.progressTracker).
+; Dans le menu, 3e page, B : le menu se ferme et l'écran de la progression
+; s'ouvre (MENU_BALLADE_PROGRESS).
+; - les couplets (les essences, 7, + le 8e, chanté à Zelda à la fin : GLOBALFLAG_BALLADE_FIN) ;
+; - les cœurs (12 au plus : 3 + 6 réceptacles + 12 quarts) et les quarts trouvés, sur les 12 du jeu
+;   (progressTrackerHearts) ;
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; - les objets (@items, 15, et 3 améliorations : la Cape, la Master Sword, le Bracelet des Âmes) ;
 ; - les anneaux (les 5 de la Ballade) ;
 ; - les coffres (balladeTrackerChests.s, tools/make_tracker.py : le drapeau $20 de leur salle).
 ; Le pour cent : 20 points par sorte, au prorata (les cœurs : les quarts gagnés depuis les 3 du
+<<<<<<< HEAD
 ; départ, sur 34 : 6 réceptacles et 10 quarts (le 10e enterré en 1:89) ; Denis lisait « 15/12 » : trois boss sans le mot
 ; « boss » dans leur plan revenaient après la fin et redonnaient leur réceptacle). (Avant le 29/10 :
 ; deux boîtes de Marine, TX_5b78 et TX_5b79, plus affichées.)
+=======
+; départ, sur 36 : 6 réceptacles et 12 quarts). Une salle de boss doit
+; porter le mot « boss » dans son plan : sinon il revient après la fin et redonne son réceptacle.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; var30-36 : couplets, cœurs, quarts, objets, anneaux, coffres, pour cent.
 ; ==================================================================================================
 .include "code/ages/balladeTrackerChests.s"
@@ -36,8 +50,12 @@ main:
 +
 	dec b
 	jr nz,-
+<<<<<<< HEAD
 	; Le 8e couplet n'est pas une essence : Marine le chante à Zelda, à la fin (Denis lisait
 	; « 7/8 » après la fin et croyait le jeu infinissable)
+=======
+	; Le 8e couplet n'est pas une essence : Marine le chante à Zelda, à la fin
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,GLOBALFLAG_BALLADE_FIN
 	push bc
 	call checkGlobalFlag
@@ -51,14 +69,43 @@ main:
 	ld e,Interaction.var30
 	ld a,c
 	ld (de),a
+<<<<<<< HEAD
 	; Les cœurs, et les quarts du suivant
+=======
+	; Les cœurs
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wLinkMaxHealth)
 	srl a
 	srl a
 	inc e
 	ld (de),a
+<<<<<<< HEAD
 	ld a,(wNumHeartPieces)
 	inc e
+=======
+	; Les quarts trouvés
+	ld hl,progressTrackerHearts
+	ld c,$00
+	ld b,BALLADE_TRACKER_HEARTS
+-
+	ldi a,(hl)
+	ld e,a
+	ldi a,(hl)
+	push hl
+	ld h,a
+	ld l,e
+	ld a,(hl)
+	pop hl
+	and (hl)
+	inc hl
+	jr z,+
+	inc c
++
+	dec b
+	jr nz,-
+	ld e,Interaction.var32
+	ld a,c
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld (de),a
 	; Les objets
 	ld hl,@items
@@ -154,7 +201,11 @@ main:
 	xor a
 +
 	ld b,a
+<<<<<<< HEAD
 	ld c,34
+=======
+	ld c,24+BALLADE_TRACKER_HEARTS
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	call @points
 	call @addPoints
 	ld e,Interaction.var33
@@ -176,8 +227,13 @@ main:
 	call @points
 	call @addPoints
 
+<<<<<<< HEAD
 	; L'écran de la progression (MENU_BALLADE_PROGRESS, cutscenes/generique.s ; Denis : « l'écran
 	; comme les secrets d'Ages ») : il lit les nombres ici, var30-36
+=======
+	; L'écran de la progression (MENU_BALLADE_PROGRESS, cutscenes/generique.s) :
+	; il lit les nombres ici, var30-36
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,d
 	ld (wcbaa+1),a
 	ld a,MENU_BALLADE_PROGRESS
@@ -228,7 +284,11 @@ main:
 
 ; Les objets : la Lanterne, l'épée, le Boomerang, les bombes, les Palmes, les Écailles de Sirène,
 ; la Canne, le Bracelet, le Grappin-Écho, la Pelle, la Plume, la Clochette d'Aube, le Lance-Graines,
+<<<<<<< HEAD
 ; la sacoche, la boîte à anneaux (plus le Carnet des Rêves : Denis l'a fait enlever)
+=======
+; la sacoche, la boîte à anneaux (plus le Carnet des Rêves)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @items:
 	.db TREASURE_HARP, TREASURE_SWORD, TREASURE_BOOMERANG, TREASURE_BOMBS, TREASURE_FLIPPERS
 	.db TREASURE_MERMAID_SUIT, TREASURE_CANE_OF_SOMARIA, TREASURE_BRACELET, TREASURE_SWITCH_HOOK

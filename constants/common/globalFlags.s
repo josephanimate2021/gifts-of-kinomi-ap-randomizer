@@ -133,6 +133,10 @@
 	GLOBALFLAG_BALLADE_PRISON		db ; $6a: la Tour Sans-Nuit, Link prisonnier (objets confisqués, Marine en cage : code/ages/balladePrison.s)
 	GLOBALFLAG_BALLADE_ASSOMME		db ; $6b: Link a été assommé à l'entrée de la tour (une seule fois)
 	GLOBALFLAG_BALLADE_LECON		db ; $6c: Zelda a déjà donné sa leçon de picross (ensuite, seulement si on la demande)
+<<<<<<< HEAD
+=======
+	GLOBALFLAG_BALLADE_OCARINA		db ; $6d: Zelda a offert son ocarina (ses 20 picross finis) : la musique qu'on veut, partout
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 .else; ROM_SEASONS
 

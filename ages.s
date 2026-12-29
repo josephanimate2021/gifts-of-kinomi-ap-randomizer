@@ -272,9 +272,15 @@ specialObjectLoadAnimationFrameToBuffer:
 		.include "code/ages/balladeTresor.s"
 	.ends
 
+<<<<<<< HEAD
 	 ; BALLADE: Ghost Babel au 4F de la Tour (INTERAC_BALLADE_CREUSE $04-$09)
 	 m_section_superfree Ballade_Ghost namespace balladeGhost
 		.include "code/ages/balladeGhost.s"
+=======
+	 ; BALLADE: les gardes de la Tour et la boîte en carton (INTERAC_BALLADE_CREUSE $04-$07)
+	 m_section_superfree Ballade_Gardes namespace balladeGardes
+		.include "code/ages/balladeGardes.s"
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.ends
 
 	 ; BALLADE: l'étage dans le noir, le 4F de la Tour (INTERAC_BALLADE_CREUSE $29)

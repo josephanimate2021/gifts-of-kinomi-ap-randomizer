@@ -6,21 +6,47 @@
 .define PICROSS_SOLID $8d ; les quatre couleurs du sprite
 .define PICROSS_NUMBER $91
 .define PICROSS_SLASH $a6
+<<<<<<< HEAD
 
 ; La grille, les chiffres, ceux d'une ligne juste, les mêmes sur la ligne du curseur, le tour
 picrossBgPalettes:
 	.dw $77ff $733a $6233 $30a6
+=======
+.define PICROSS_HEARTS_ADDRESS $8400
+
+; (de la 1 à la 4) les chiffres, ceux d'une ligne juste, les mêmes sur la ligne du curseur ; les autres : tools/make_lecon.py
+picrossBgPalettes:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.dw $7f7c $30a6 $30a6 $30a6
 	.dw $7f7c $6eb6 $6eb6 $6eb6
 	.dw $3f9f $30a6 $30a6 $30a6
 	.dw $3f9f $26db $26db $26db
+<<<<<<< HEAD
 	.dw $452f $5192 $6a99 $77ff
 picrossSpritePalette:
 	.dw $0000 $14bf $7fff $30a6
+=======
+picrossSpritePalette:
+	.dw $0000 $14bf $7fff $30a6
+picrossHeartPalette:
+	.dw $0000 $7fff $189c $1c43
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 picrossCursorSprites:
 	.db 2
 	.db $0f $07 $00 $00
 	.db $0f $0f $02 $00
+<<<<<<< HEAD
+=======
+picrossHeartSprite:
+	.db 1
+	.db $10 $08 $40 $03
+picrossHeartLostSprite:
+	.db 1
+	.db $10 $08 $42 $03
+picrossAngerSprite:
+	.db 1
+	.db $10 $08 $44 $03
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 picrossLevels:
 	.dw picross1

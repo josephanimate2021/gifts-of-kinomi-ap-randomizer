@@ -1,7 +1,11 @@
 ; ==================================================================================================
 ; BALLADE: Dark Link (la Tour Sans-Nuit, 2F ; ENEMY_LINK_MIMIC, object_code/ages/enemies/linkMimic.s).
 ;
+<<<<<<< HEAD
 ; Plus un reflet des gestes de Link, un vrai duel (Denis : « il faudrait qu'il soit autonome ») :
+=======
+; Plus un reflet des gestes de Link, un vrai duel :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; il tourne autour de Link à bonne distance et esquive ses coups d'épée d'un bond en arrière ;
 ; aligné et assez près, il se met en garde, puis se fend sur Link ; après la fente, il rebondit en
 ; arrière et souffle un instant : c'est là qu'on le touche.
@@ -9,12 +13,17 @@
 ; Ici, il réfléchit (la banque des ennemis est pleine) ; linkMimic.s le fait bouger (bit 0 de var34)
 ; et l'anime (bit 1), et met var35 à 1 s'il a buté contre un mur.
 ;
+<<<<<<< HEAD
 ; Denis (28/10) : « il m'envoie même pas de coup d'épée, il faut juste me foncer dessus, je veux
 ; qu'il me balance des bombes, qu'il m'envoie des flèches dans la gueule ! » : sa fente est un coup
+=======
+; Épée, bombes et flèches : sa fente est un coup
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; d'épée (on voit l'épée, devant lui : le coup d'épée de Marine, INTERAC_BALLADE_CREUSE $1b, qui ne
 ; touche pas les ennemis) ; en garde, de temps en temps, il tire une flèche (PART_ENEMY_ARROW) s'il
 ; est aligné avec Link, sinon il lance une bombe (PART_BOMB, qui explose en tombant).
 ;
+<<<<<<< HEAD
 ; Denis (27/12) : « il fait qu'envoyer des bombes alors que je suis à côté ! » (de travers, il ne savait
 ; que ça : 31 bombes et 4 coups d'épée en une minute à côté de lui). Maintenant : tout près, l'épée,
 ; même de travers ; les flèches et les bombes, seulement de loin (DARKLINK_FAR). Il garde sa direction
@@ -23,6 +32,14 @@
 ;
 ; Puis : « il est trop simple, il prend cinq coups d'épée ; j'en veux au moins 20, puis il devient tout
 ; clignotant orange et gris, on comprend qu'il est en berserker et violent ». Sa vie se compte en coups
+=======
+; Tout près, l'épée,
+; même de travers ; les flèches et les bombes, seulement de loin (DARKLINK_FAR). Il garde sa direction
+; 8 images (sinon, en diagonale, il hésite à chaque image) et, contre un mur, il part dans l'autre sens.
+; Battu, il ne revient plus.
+;
+; Sa vie se compte en coups
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; (collisionEffects.s : un point par coup, quelle que soit l'épée) : 20, puis DARKLINK_BERSERK en
 ; berserker : il se fige (la terre tremble), clignote, n'esquive plus, fonce, enchaîne deux ou trois
 ; fentes, tire plus vite, puis souffle un instant sur place.

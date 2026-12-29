@@ -10,7 +10,11 @@
 ; @subid_04{Lila (sa maison, 3:21) : elle a perdu Sire Bouchon ; quand on le lui rend, elle s'endort}
 ; @subid_05{Lila dans son rêve (2:21)}
 ; @subid_06{Le Coffre à Jouets, dans le rêve de Lila : l'entrée du donjon 2}
+<<<<<<< HEAD
 ; @subid_07{Invisible, à l'auberge : parties de la v1.0/1.1 : l'aubergiste donne le Carnet des Rêves}
+=======
+; @subid_07{Invisible, à l'auberge : plus rien (il donnait le Carnet des Rêves)}
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; @subid_08{Invisible, l'antichambre du donjon 2 : l'essence apparaît quand le boss est vaincu}
 ; @subid_09{Invisible, l'entrée d'un donjon : en arrivant par l'arche du bas, le donjon s'initialise
 ;           et son nom s'affiche (comme INTERAC_DUNGEON_STUFF $00, qui ne marche qu'au chargement)}
@@ -692,7 +696,11 @@ passTree:
 	; son vert à lui (la palette 0 est celle de la tunique de Link : l'Anneau Caméléon la recolore)
 	ld a,PALH_PASS_TREE
 	call loadPaletteHeader
+<<<<<<< HEAD
 	; (un vrai arbre : on ne passe pas au travers ; Denis, île 3) : la boîte d'un arbre, pas celle
+=======
+	; (un vrai arbre : on ne passe pas au travers ; île 3) : la boîte d'un arbre, pas celle
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; du radeau (40 pixels de large)
 	call raft
 	ld h,d
@@ -702,8 +710,12 @@ passTree:
 	ld (hl),$06
 	ret
 +
+<<<<<<< HEAD
 	; son vert, remis de temps en temps : le jeu recharge parfois les palettes des sprites (Denis :
 	; « l'arbre est devenu rose à un moment »)
+=======
+	; son vert, remis de temps en temps : le jeu recharge parfois les palettes des sprites
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	push af
 	ld a,(wFrameCounter)
 	and $3f
@@ -809,7 +821,11 @@ bell:
 	ret
 
 ; Tant qu'il n'a pas sonné, une petite étincelle chaque seconde : sur le grelot s'il est à l'écran,
+<<<<<<< HEAD
 ; sinon au bord de l'écran, de son côté (Denis : on ne savait pas où il était, dans les grandes
+=======
+; sinon au bord de l'écran, de son côté (on ne savait pas où il était, dans les grandes
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; salles qui défilent)
 @sparkle:
 	ld h,d
@@ -934,7 +950,11 @@ npcInit:
 ; @param[out]	zflag	z si Link n'a pas appuyé sur A devant l'habitant (sinon : nz, et les
 ;			objets sont arrêtés pendant la conversation)
 npcCheckTalk:
+<<<<<<< HEAD
 	; (les habitants sont solides : objectMarkSolidPosition ne bloque pas Link ; Denis passait
+=======
+	; (les habitants sont solides : objectMarkSolidPosition ne bloque pas Link ; on passait
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; au travers)
 	call objectPreventLinkFromPassing
 npcCheckTalkNotSolid:
@@ -1097,8 +1117,12 @@ toyChest:
 @init:
 	call interactionInitGraphics
 	call interactionIncState
+<<<<<<< HEAD
 	; sa boîte, à sa taille (Denis : « un bloc invisible » à côté : la large du Bateau-Rondin,
 	; setCollisionRadii, le débordait de 12 pixels de chaque côté)
+=======
+	; sa boîte, à sa taille (celle du Bateau-Rondin, setCollisionRadii, la déborderait de 12 pixels de chaque côté)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld h,d
 	ld l,Interaction.collisionRadiusY
 	ld (hl),$06
@@ -1157,6 +1181,7 @@ toyChest:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Le Carnet des Rêves (ITEM_12, harpFluteParent.s) : une page selon le nombre d'îles sauvées
 ; (les essences, à la suite) : @pages (TX_5a60 la Brume, TX_5a61 Hameau-Grelot, TX_5a7f la
 ; Lagune...)
@@ -1242,23 +1267,71 @@ carnetCatchUp:
 ; Le Carnet des Rêves apparaît au-dessus de la tête de Link (comme la commande « giveitem »)
 giveCarnet:
 	ld a,TREASURE_12
+=======
+; L'Ocarina de Zelda (ITEM_12, harpFluteParent.s), offert quand ses 20 picross sont finis
+; (balladeFin.zeldaVisit) : la liste des musiques (balladeMusiques.s), n'importe où.
+; Pas là où le jeu interdit ses menus.
+; ==================================================================================================
+playOcarina:
+	ld a,(wTextIsActive)
+	ld b,a
+	ld a,(wOpenedMenuType)
+	or b
+	ld b,a
+	ld a,(wScrollMode)
+	and $0e
+	or b
+	ld b,a
+	ld a,(wPaletteThread_mode)
+	or b
+	ret nz
+	ld a,(wMenuDisabled)
+	ld b,a
+	ld a,(wDisableLinkCollisionsAndMenu)
+	or b
+	ld a,SND_ERROR
+	jp nz,playSound
+	; (pas l'adresse d'un objet : balladeVoyage.main ouvre la liste)
+	ld a,$01
+	ld (wcbaa+1),a
+	ld a,MENU_BALLADE_VOYAGE
+	jp openMenu
+
+
+; ==================================================================================================
+; (subid $07, dans l'auberge 3:9e) Il donnait le Carnet des Rêves aux vieilles parties ; il n'y en a plus
+; (sa place, TREASURE_12, est celle de l'ocarina)
+; ==================================================================================================
+carnetCatchUp:
+	jp interactionDelete
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ;;
 ; Un objet apparaît au-dessus de la tête de Link (sa sous-ligne $00 de treasureObjectData)
 ; @param	a	TREASURE_*
 giveTreasureAboveLink:
 	ld c,$00
+<<<<<<< HEAD
 	; (bossSupplies avait été inséré ici le 24/10 : l'appel y tombait, et le Sablier n'était jamais donné)
+=======
+	; (rien d'autre ici : l'appel ci-dessous doit suivre)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	jp giveTreasureAboveLinkSubid
 
 
 ;;
 ; $4e : Givrolin (4:64). Ses phases demandent des bombes puis des graines (le Lance-Graines) : tant
 ; qu'il vit, un coup d'épée dans la fougère du haut à gauche en fait sortir des bombes, dans celle
+<<<<<<< HEAD
 ; de droite des graines de feu, à volonté (un seul paquet de chaque au sol ; Denis : « sinon
 ; c'est softlock assuré », puis « faut planquer les bombes et les graines »).
 bossSupplies:
 	; Les fougères repoussent aussitôt coupées (Denis : « que les fougères soient éternelles »)
+=======
+; de droite des graines de feu, à volonté (un seul paquet de chaque au sol).
+bossSupplies:
+	; Les fougères repoussent aussitôt coupées
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wFrameCounter)
 	and $07
 	call z,@regrowFerns
@@ -1367,8 +1440,13 @@ bossSupplies:
 
 
 ;;
+<<<<<<< HEAD
 ; $4f : un pont du ciel (la Spirale Céleste ; Denis : « les switch qu'on tape je vois même pas leur
 ; effet »). Un cristal (PART_SWITCH) bascule un bit de wSwitchState ; le pont se déploie (ou se
+=======
+; $4f : un pont du ciel (la Spirale Céleste).
+; Un cristal (PART_SWITCH) bascule un bit de wSwitchState ; le pont se déploie (ou se
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; replie) sous les yeux de Link, une case toutes les 6 images, avec un bruit de pierre. En entrant
 ; dans la salle, il est déjà dans le bon état. Interaction.yh (la position Y de l'objet) = le numéro
 ; du pont dans @bridges.
@@ -2168,7 +2246,11 @@ bottle:
 	jp objectSetVisible82
 
 @idle:
+<<<<<<< HEAD
 	; A devant elle, ou Link tout contre (Denis : « faut être bizarrement dessus »)
+=======
+	; A devant elle, ou Link tout contre
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld c,$0e
 	call objectCheckLinkWithinDistance
 	jr c,+
@@ -2211,8 +2293,13 @@ echoShells:
 	call getThisRoomFlags
 	bit 6,(hl)
 	jr nz,+
+<<<<<<< HEAD
 	; La première fois : ce que sont ces coquillages (Denis : « pourquoi ça joue de la musique sur
 	; cette jarre ? »), drapeau $80 de la salle
+=======
+	; La première fois : ce que sont ces coquillages,
+	; drapeau $80 de la salle
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	bit 7,(hl)
 	ret nz
 	set 7,(hl)
@@ -2598,8 +2685,12 @@ dreamPainter:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Bêche, le fossoyeur de l'île des Échos (subid $19, sa cabane 3:25) : il prête la Pelle pour
 ; « déterrer ce qui doit l'être ».
+=======
+; Bêche, le fossoyeur de l'île des Échos (subid $19, sa cabane 3:25) : il prête la Pelle.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ==================================================================================================
 gravedigger:
 	ld e,Interaction.state
@@ -2732,8 +2823,13 @@ buriedKey:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Un quart de cœur enterré (subid $58, invisible, au milieu du motif de 1:89 ; Denis : « le motif
 ; donne envie de creuser, il faut cacher quelque chose dedans »). La Pelle creuse la case (le tas de
+=======
+; Un quart de cœur enterré (subid $58, invisible, au milieu du motif de 1:89).
+; La Pelle creuse la case (le tas de
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; terre cd) : le quart de cœur sort de terre. Le drapeau $40 de la salle s'en souvient.
 ; ==================================================================================================
 buriedHeart:
@@ -2808,8 +2904,12 @@ cathedralGate:
 	or c
 	cp b
 	jr nz,@away
+<<<<<<< HEAD
 	; A, B, ou il pousse contre la grille un moment (Denis : la grille disait « serrure », et ne
 	; s'ouvrait qu'à l'épée)
+=======
+	; A, B, ou il pousse contre la grille un moment
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wGameKeysJustPressed)
 	and BTN_A|BTN_B
 	jr nz,@try
@@ -2853,7 +2953,11 @@ cathedralGate:
 ; Tarkin (subid $20), dans le souvenir : la maison de Marine à Mabe (3:26, sous le chœur de la
 ; Cathédrale des Échos ; comme dans DX). Il met trois assiettes ; Marine lui chante le cinquième
 ; couplet. Le souvenir fini (drapeau $80 de la salle), l'essence apparaît dans le chœur
+<<<<<<< HEAD
 ; (essenceSpawner). Son sprite de DX (spr_ballade_tarkin, PALH_TARKIN ; Denis) : assis de dos à sa
+=======
+; (essenceSpawner). Son sprite de DX (spr_ballade_tarkin, PALH_TARKIN) : assis de dos à sa
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; table ; il se retourne quand Link approche (il le connaît : TX_5aa0) ou quand on lui parle.
 ; var32 : l'image montrée (4 x la pose) ; var33 : il a vu Link (une fois par visite).
 ; ==================================================================================================
@@ -3134,7 +3238,11 @@ singer:
 @flags:
 	ld hl,wGroup1RoomFlags+$b3
 	; Son réveil était le drapeau $01 (ROOMFLAG_LAYOUTSWAP : en sortant, une autre salle à la place de
+<<<<<<< HEAD
 	; 1:b3 ; trouvé par josephanimate2021) : les vieilles sauvegardes passent au $04
+=======
+	; 1:b3) : les vieilles sauvegardes passent au $04
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	bit 0,(hl)
 	jr z,+
 	res 0,(hl)
@@ -3416,7 +3524,11 @@ moonTorches:
 	ld a,TREASURE_14
 	call checkTreasureObtained
 	jp c,floorStairs_setStairs
+<<<<<<< HEAD
 	; Les quatre feux faits avant le 22/12, quand la Lune ne donnait rien : le Sablier, au retour
+=======
+	; Une vieille sauvegarde, les quatre feux déjà faits : le Sablier, au retour
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	jp interactionIncState
 +
 	ld hl,@torches
@@ -3529,7 +3641,11 @@ floorStairs_setStairs:
 
 ; ==================================================================================================
 ; Bulle (subid $0f), la monitrice du club de plongée (3:24) : une fois le Récif Murmurant sauvé
+<<<<<<< HEAD
 ; (l'essence 3), elle donne sa planche de surf (idée de Denis, comme Pikachu qui surfe) :
+=======
+; (l'essence 3), elle donne sa planche de surf (comme Pikachu qui surfe) :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; GLOBALFLAG_BALLADE_SURF, on nage bien plus vite (link.s, linkGetSwimmingSpeed). Sinon, ses deux
 ; répliques d'habitante (villagerTexts).
 ; ==================================================================================================
@@ -3598,7 +3714,11 @@ surfInstructor:
 	jp villagerTalk
 
 	; La Fosse : une plongée ? (une fois la Master Sword trouvée, une offre plus courte ; tant que
+<<<<<<< HEAD
 	; le quart de cœur de 3 m est là, Marine le signale : TX_5be5, Denis l'avait trouvé mal indiqué)
+=======
+	; le quart de cœur de 3 m est là, Marine le signale : TX_5be5, on l'avait trouvé mal indiqué)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @offer:
 	ld bc,TX_5ae1
 	ld a,(wSwordLevel)
@@ -3649,8 +3769,13 @@ surfInstructor:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Le bassin de Bulle (subid $56, 3:24 ; Denis : « je m'attendais à avoir un carré d'eau dans la
 ; maison du Zora ») : 2 x 2 cases d'eau profonde à côté d'elle (story/salles/lagune_interieurs.txt).
+=======
+; Le bassin de Bulle (subid $56, 3:24) :
+; 2 x 2 cases d'eau profonde à côté d'elle (story/salles/lagune_interieurs.txt).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Une fois la planche de surf donnée (la plongée permise), Link y saute : la Fosse (comme « Oui » à
 ; « On plonge ? »). Avant, c'est un bassin comme un autre.
 ; ==================================================================================================
@@ -3679,8 +3804,13 @@ fossePool:
 	jp interactionDelete
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; L'Insomnis (subid $57, 5:cc ; Denis : « y'a même pas de boss, je m'attendais à un sprite de
 ; cauchemar par terre agonisant et du coup il crève ») : une ombre noire couchée au milieu de la
+=======
+; L'Insomnis (subid $57, 5:cc) :
+; une ombre noire couchée au milieu de la
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; salle (art/braise.txt images 5-6, 32 x 16), qui respire mal pendant le combat en rythme. Marine
 ; (INTERAC_MARINE $09, balladeMarine.finale) pique sur lui au « RETOURNE D'OÙ TU VIENS ! » et met
 ; son var30 à 1 en le touchant ; le boss vaincu (wBalladeRhythmStage = 3), il clignote, explose de
@@ -3792,14 +3922,22 @@ fosseDive:
 ; Le Sablier (ITEM_14, harpFluteParent.s ; la Lune qui tombe le laisse en 5:c1). On le retourne : le
 ; temps s'arrête 5 secondes (les ennemis et leurs tirs figés, le décor assombri, un tic-tac) et Link
 ; frappe à volonté (figés, ils ne le blessent pas : Enemy.stunCounter). À la fin, tous les coups
+<<<<<<< HEAD
 ; éclatent en crescendo (idée de Denis) : la terre tremble de plus en plus, une grande explosion, et
+=======
+; éclatent en crescendo : la terre tremble de plus en plus, une grande explosion, et
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; chaque coup compte de plus en plus (le k-ième coup reçu par un ennemi ajoute k-1 de dégâts). Puis le
 ; sable retombe (8 secondes) avant qu'on puisse le retourner encore.
 ; L'interaction (subid $33) garde, pour chaque ennemi ($d0-$df) : ses coups reçus (var30-var3f) et
 ; sa vie (y-relatedObj2, $0a-$19 : inutiles pour un objet invisible).
 ; ==================================================================================================
 .define SABLIER_SUBID $33
+<<<<<<< HEAD
 .define SABLIER_FRAMES 300 ; 5 secondes (Denis) : deux fois 150 images (counter1, counter2)
+=======
+.define SABLIER_FRAMES 300 ; 5 secondes : deux fois 150 images (counter1, counter2)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define SABLIER_RECHARGE 8 ; secondes
 .define SABLIER_HITS Interaction.var30
 .define SABLIER_HEALTH Interaction.y
@@ -4155,14 +4293,22 @@ sablierHold:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; La Fosse de Bulle (5:d0-d6, story/salles/fosse.txt ; idée de Denis, plongeur). Vue de côté, comme
+=======
+; La Fosse de Bulle (5:d0-d6, story/salles/fosse.txt). Vue de côté, comme
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; les salles sous l'eau de Link's Awakening DX : une salle par mètre (5:d0 = 1 m ... 5:d6 = 7 m ; la
 ; barre d'état le montre, balladeMarine.drawNoctambuleTimer). Bulle y emmène Link le souffle plein
 ; (surfInstructor). Sous l'eau, les cœurs sont le souffle : le souffle (subid $34, dans chaque
 ; salle) en retire un quart toutes les FOSSE_FRAMES images ; à une demi-coeur, Bulle tire sur la
 ; corde (TX_5ae2) : retour au club (3:24), les cœurs pleins. Link peut aussi remonter par la surface
 ; de 1 m. Il descend aussi bas qu'il a de couplets de Marine (essences, 7 m au plus) : un mètre
+<<<<<<< HEAD
 ; plus bas (Denis : « le screen blackout si on n'a pas le niveau »), « l'eau est noire » (TX_5ae7),
+=======
+; plus bas, « l'eau est noire » (TX_5ae7),
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; l'écran devient noir et Bulle remonte Link ; au club, elle se moque de lui (« t'es pas un vrai
 ; Bubulle », TX_5be6 ; GLOBALFLAG_BALLADE_SYNCOPE). La Master Sword (subid $35) est au fond, à
 ; 7 m : il faut sept couplets.
@@ -4406,7 +4552,11 @@ masterSword:
 ; Un trésor flottant de la Fosse (subid $55 ; 5:d1 : 20 rubis, 5:d2 : le quart de cœur, 5:d3 : 30
 ; rubis). En vue de côté, plus de coffres : INTERAC_TREASURE, posé dans l'eau ; il met le drapeau $20
 ; de la salle quand Link le prend (ses données ont le bit 3), le même que les anciens coffres (déjà
+<<<<<<< HEAD
 ; pris : rien). Le quart de cœur scintille (Denis : « super mal indiqué qu'il fallait y aller »).
+=======
+; pris : rien). Le quart de cœur scintille.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; ==================================================================================================
 fosseTreasure:
 	ld e,Interaction.state
@@ -4476,7 +4626,11 @@ fosseTreasure:
 ; ==================================================================================================
 ; Ganon (subid $36, dans 5:c7 ; il pose son arène 5:f5) ne craint que la Master Sword. Sans elle,
 ; son mode de collision devient celui d'un ennemi invincible (ENEMYCOLLISION_PODOBOO : l'épée
+<<<<<<< HEAD
 ; rebondit, « bump », au lieu de le faire souffrir pour rien ; Denis) ; sa vie revient quand même
+=======
+; rebondit, « bump », au lieu de le faire souffrir pour rien) ; sa vie revient quand même
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; s'il en perdait. Au premier coup, Marine parle de la Fosse (TX_5ae5) et propose de sortir ($52) ;
 ; la tour garde le souvenir de l'essai (bit 5 de la salle 5:c7). Revenu avec l'épée : Marine lui
 ; lance « Maintenant, tu n'as aucune chance ! » (TX_5b17).
@@ -4597,7 +4751,11 @@ ganonEscapeSpawn:
 	ret
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Devant Ganon sans la Master Sword (subids $51, $52 ; Denis, 01/11 : « ça brise le 4e mur ») :
+=======
+; Devant Ganon sans la Master Sword (subids $51, $52) :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Marine casse le quatrième mur, TX_5ae5 : « Moi, à ta place, je ferais Sauvegarder et Quitter...
 ; on n'a jamais eu cette discussion ! Va trouver la Master Sword, le Zora en sait quelque chose ». Le
 ; joueur sauvegarde et quitte : il reprend au début de la tour (le point de retour est l'entrée
@@ -4627,7 +4785,11 @@ progressTracker:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; L'auberge (subid $54, 3:9e ; Denis) : après le chapitre 5, tant que le quiz n'est pas réussi,
+=======
+; L'auberge (subid $54, 3:9e) : après le chapitre 5, tant que le quiz n'est pas réussi,
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Marine, en mouette, veut parler à Link « en face à face » : va dormir ! (TX_5b7b, à chaque entrée).
 ; Le lit mène à l'auberge du Songe (2:9e), où elle a son corps : elle fouille les poches de Link
 ; (photoScene), puis le quiz (marineQuiz). L'aubergiste n'est pas là (balladeNpc.s) : ils sont seuls.
@@ -4659,7 +4821,11 @@ innSceneDue:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Les photos de Cocolint (subid $37, à l'auberge du Songe 2:9e ; idée de Denis) : une fois le
+=======
+; Les photos de Cocolint (subid $37, à l'auberge du Songe 2:9e) : une fois le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; chapitre 5 fini (l'essence 5, le souvenir de la maison de Tarkin), Link vient dormir (inviteDream) ;
 ; Marine, humaine, fouille ses poches (« fais voir... », elle s'agite contre lui, ça froisse) :
 ; « J'AI TROUVÉ ÇA DANS TES POCHES ! », les photos de Link's Awakening (TX_5ae8), une fois
@@ -4765,8 +4931,12 @@ photoScene:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Ghost Babel (subid $38, le 4F de la Tour Sans-Nuit 5:c8 ; idée de Denis, comme Metal Gear Solid:
 ; Ghost Babel) : les Veilleurs (ENEMY_AMBI_GUARD) y sont des fantômes de cauchemar : palette 6
+=======
+; Les gardes de la Tour Sans-Nuit (subid $38, balladeGardes.s) : les Veilleurs (ENEMY_AMBI_GUARD) y sont des fantômes de cauchemar : palette 6
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; (PALH_FANTOME), ils scintillent ; s'ils voient Link (leur état $0f : le « ! »), Marine crie
 ; « Link? Link?! LIIINK! » (TX_5aec, une fois par entrée), puis Link se réveille à l'escalier
 ; (ambiGuard.s, donjon 8). var30 : Marine a crié.
@@ -4837,13 +5007,21 @@ ghostVeil:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Le quiz de Marine (subid $39, à l'auberge du Songe 2:9e ; idée de Denis) : juste après les photos
+=======
+; Le quiz de Marine (subid $39, à l'auberge du Songe 2:9e) : juste après les photos
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; (GLOBALFLAG_BALLADE_PHOTOS), « on va voir si tu as tout oublié de l'île Cocolint ! » : six
 ; questions sur Link's Awakening (@questions : le texte, la bonne réponse ; $ff = pas notée : sa
 ; mère, Marine raconte), la blague de Tarkin (Mario) et sa tirade (« ne joue pas avec mon cœur »).
 ; Tout juste : un bisou (GLOBALFLAG_BALLADE_QUIZ) ; sinon, on recommence à la prochaine visite.
 ; Musique : MUS_BALLADE_QUIZ (music/quiz.txt, « Qui veut gagner des millions »), lancée sur
+<<<<<<< HEAD
 ; « QUESTION ! » (le début de la première question, Denis), puis celle de l'auberge.
+=======
+; « QUESTION ! » (le début de la première question), puis celle de l'auberge.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; var30 : la question ; var31 : les bonnes réponses ; var32 : la tirade est dite.
 ; ==================================================================================================
 .define QUIZ_QUESTIONS 6
@@ -5017,7 +5195,11 @@ marineQuiz:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; Hameau-Grelot (île 2), le Songe (idée de Denis ; story/iles.md). Tic et Tac (subids $3c et $3d,
+=======
+; Hameau-Grelot (île 2), le Songe. Tic et Tac (subids $3c et $3d,
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; le terrain de jeu 1:20) jouent à cache-cache sans se cacher ; leur parler lance le jeu
 ; (GLOBALFLAG_BALLADE_CACHE). Dans le Songe, un jumeau se cache dans cinq salles (subid $3e) ; trouvé,
 ; c'est le drapeau $40 de sa salle du Songe (groupe 0). Les cinq trouvés : Tic donne un quart de
@@ -5121,7 +5303,11 @@ twins:
 	set 5,(hl) ; ROOMFLAG_ITEM
 	ldbc TREASURE_HEART_PIECE, $00
 	call giveTreasureAtLink
+<<<<<<< HEAD
 	; et l'Anneau d'Armure (Denis)
+=======
+	; et l'Anneau d'Armure
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,ARMOR_RING_L1
 	ld bc,TREASURE_OBJECT_RING_2a
 	call balladeRingReward
@@ -5133,11 +5319,19 @@ twins:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; Un jumeau caché ($3e), dans le Songe. On ne le voit pas (Denis : « trop visible ») : de temps en
 ; temps, un petit mouvement le trahit, des feuilles qui bougent au-dessus d'un buisson ou le bout de
 ; son bonnet qui dépasse (twinHints). Là seulement quand le jeu a commencé et qu'il n'a pas encore
 ; été trouvé ici. A devant sa cachette : trouvé ! Il se montre pendant qu'il parle (Denis : « on voit
 ; même pas ce qu'on a découvert ! »), puis un petit nuage, il file.
+=======
+; Un jumeau caché ($3e), dans le Songe. On ne le voit pas : de temps en
+; temps, un petit mouvement le trahit, des feuilles qui bougent au-dessus d'un buisson ou le bout de
+; son bonnet qui dépasse (twinHints). Là seulement quand le jeu a commencé et qu'il n'a pas encore
+; été trouvé ici. A devant sa cachette : trouvé ! Il se montre pendant qu'il parle,
+; puis un petit nuage, il file.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; var30 : sa hauteur de départ ; var34 : 1 pendant le petit mouvement (surtout pas var31 : c'est
 ; pressedAButton ; les jumeaux se trouvaient tout seuls au bout de deux secondes) ; var32-33 : son image et sa
 ; palette à lui (avant l'indice)
@@ -5411,8 +5605,13 @@ dreamComment:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; L'Œil de l'Insomnis (île 8) : « la tour n'apparaît que quand le soleil et la lune sont dans le
 ; ciel en même temps ». Deux vasques, sur les paupières : le soleil (subid $41, 1:c8) ne s'allume que
+=======
+; L'Œil de l'Insomnis (île 8) : la tour n'apparaît que quand le soleil et la lune sont dans le
+; ciel en même temps. Deux vasques, sur les paupières : le soleil (subid $41, 1:c8) ne s'allume que
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; dans le Réel, la lune ($42, 1:ca) que dans le Songe ; une graine de feu (le Lance-Graines) les
 ; allume. Allumées, elles le restent (drapeau $40 de 1:c8 pour le soleil, de 0:ca pour la lune) ; la
 ; porte de la tour attend les deux (towerDoor).
@@ -5845,7 +6044,11 @@ terrierTomb:
 
 
 ; ==================================================================================================
+<<<<<<< HEAD
 ; L'Easter Egg (Denis) : la bague que Marine donne quand tout est fini (balladeFin.islandMarine).
+=======
+; L'Easter Egg : la bague que Marine donne quand tout est fini (balladeFin.islandMarine).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Portée, le miroir de sa maison ($48, à coté de l'armoire, 3:2a) se traverse : on fonce dedans
 ; (haut, un moment) et on se retrouve derrière, dans la salle secrète (5:ef, story/salles/
 ; ile_marine.txt) : les remerciements ($49, l'étagère), le sound test et le music test ($4a, $4b :
@@ -5855,10 +6058,17 @@ terrierTomb:
 
 ;;
 ; Le miroir ($48). var30 le temps que Link pousse contre lui. C'est la porte tournante de Link's
+<<<<<<< HEAD
 ; Awakening DX (Denis) : avec la bague, Link le pousse, le panneau tourne avec lui (les poses de DX,
 ; art/miroir.txt : Link pousse, aplati, le panneau de biais, la face, de biais) et il passe de
 ; l'autre côté. var31 : les images du tour ; var32 : l'image montrée (4 x la pose).
 ; Denis (28/12/2026) : dès que la bague est au doigt, le bruit d'énigme résolue des donjons, le miroir
+=======
+; Awakening DX : avec la bague, Link le pousse, le panneau tourne avec lui (les poses de DX,
+; art/miroir.txt : Link pousse, aplati, le panneau de biais, la face, de biais) et il passe de
+; l'autre côté. var31 : les images du tour ; var32 : l'image montrée (4 x la pose).
+; Dès que la bague est au doigt, le bruit d'énigme résolue des donjons, le miroir
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; disparaît, et la porte tournante de DX, avec sa silhouette (image 6), est là. var33 : 1 = la porte.
 ; Bague retirée : le miroir. Une fois la salle secrète vue, plus de bruit : la porte est déjà là en
 ; entrant. var34 : le temps d'arriver, avant que le miroir change.
@@ -6098,8 +6308,13 @@ easterThanks:
 
 ;;
 ; Marine parle (Select, ailleurs que dans une salle qui a sa réplique ; balladeMarine.marineTalk) :
+<<<<<<< HEAD
 ; Denis : « une dizaine de vannes et de trucs drôles, mais après une vanne elle reprend son sérieux
 ; et donne des indices sur ce qu'il y a à faire ». Une vanne au hasard (TX_5beb-5bf4), puis
+=======
+;
+; Une vanne au hasard (TX_5beb-5bf4), puis
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; « Bon, sérieux... » et l'indice du chapitre (TX_5bf5 + le nombre de couplets ; après la fin, 5bfd).
 marineChat:
 	ld e,Interaction.state
@@ -6150,9 +6365,14 @@ marineChat:
 
 ;;
 ; Les coffres du forain ($5f la bombe, le démineur ; $60 le monstre, le Mamono ; $61 le Lynel, le
+<<<<<<< HEAD
 ; Labyrinthe), sur sa plage (1:ac ; Denis : « fais plutôt les coffres, ouvrables uniquement si on a
 ; fini les jeux en mode dur ; le forain donne pas les objets, il autorisera juste à les ouvrir ; une
 ; icône au-dessus de chaque coffre »). Le jeu gagné en Dur (GLOBALFLAG_BALLADE_FORAIN_*), A : le
+=======
+; Labyrinthe), sur sa plage (1:ac).
+; Le jeu gagné en Dur (GLOBALFLAG_BALLADE_FORAIN_*), A : le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; coffre s'ouvre, le quart de cœur de ce jeu (son drapeau : le même qu'avant, pour la progression et
 ; la carte) ; sinon : « Fermé ». Le coffre : le vrai, une brique du décor ($41 fermé, $42 ouvert :
 ; copies des coffres d'Ages, tools/make_mamono.py, qui ne s'ouvrent pas tout seuls) ; l'objet n'est que
@@ -6252,8 +6472,13 @@ forainChest:
 	.dw wGroup5RoomFlags+$ee	; le 2e Labyrinthe des Lynels
 
 ;;
+<<<<<<< HEAD
 ; Un moulin à vent ($5d, le Nid des Vents 1:66 et son Songe ; Denis : « toujours pas de moulins
 ; dessinés dans les airs ») : art/moulin.txt, 32 x 32, solide (sa tour). Ses ailes sont arrêtées ; la
+=======
+; Un moulin à vent ($5d, le Nid des Vents 1:66 et son Songe) :
+; art/moulin.txt, 32 x 32, solide (sa tour). Ses ailes sont arrêtées ; la
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; Sérénade du Vent les relance à la fin du chapitre 6 (l'essence 6) : elles tournent.
 windmill:
 	ld e,Interaction.state
@@ -6289,8 +6514,13 @@ windmill:
 	jp interactionSetAnimation
 
 ;;
+<<<<<<< HEAD
 ; Les clins d'œil de la maison de Marine ($59-$5c, 3:2a ; Denis : « chez elle devrait y avoir des
 ; easter eggs, des clins d'œil ») : A devant la commode (sa robe de Cocolint), la jarre (le
+=======
+; Les clins d'œil de la maison de Marine ($59-$5c, 3:2a) :
+; A devant la commode (sa robe de Cocolint), la jarre (le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; champignon qui a changé Tarkin en raton laveur), la caisse (les coquillages secrets), la table
 ; (l'œuf, la Ballade du Poisson-Rêve) : TX_5be7 + (subid - $59)
 marineWink:

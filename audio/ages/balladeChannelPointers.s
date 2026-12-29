@@ -418,6 +418,20 @@ musBalladeLorule:
 	.dw musBalladeLoruleChannel6
 	.db $ff
 
+<<<<<<< HEAD
+=======
+musBalladePicross:
+	.db $00
+	.dw musBalladePicrossChannel0
+	.db $01
+	.dw musBalladePicrossChannel1
+	.db $04
+	.dw musBalladePicrossChannel4
+	.db $06
+	.dw musBalladePicrossChannel6
+	.db $ff
+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 musBalladeCorons:
 	.db $00
 	.dw musBalladeCoronsChannel0

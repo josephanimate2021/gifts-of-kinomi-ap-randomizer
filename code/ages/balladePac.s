@@ -2,7 +2,11 @@
 ; BALLADE: le Labyrinthe des Lynels, le 3e jeu du forain (salle 5:e9, à la façon de Pac-Man).
 ;
 ; « Un Pac-Man où c'est Link, et des Lynels le poursuivent et sont invincibles ; il faut ramasser un
+<<<<<<< HEAD
 ; objet pour les terrasser, mais le but c'est de récupérer tous les rubis » (Denis).
+=======
+; objet pour les terrasser, mais le but c'est de récupérer tous les rubis ».
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; Le forain y envoie Link (TX_5a4c). Le labyrinthe (art/labyrinthe.txt, dessiné par
 ; tools/make_pacman.py) est semé de rubis (un rubis chacun) ; quatre gemmes de force clignotent dans
@@ -10,11 +14,19 @@
 ; poursuivent Link, chacun à sa façon (comme les fantômes de Pac-Man) : le rouge vise Link, le rose
 ; trois cases devant lui, le bleu le suit de loin mais retourne dans son coin quand il est trop près,
 ; l'orange hésite. Ils ne font jamais demi-tour, sauf quand Link prend une gemme : ils ont peur
+<<<<<<< HEAD
 ; (bleu nuit, puis ils clignotent), fuient au hasard, plus lentement ; Link brille (Denis) et les terrasse
 ; d'un coup d'épée (1, 2, 5 puis 10 rubis d'affilée) ; ils retournent à l'enclos. Sans gemme,
 ; l'épée les traverse. Pendant le jeu, Link n'a que son épée (balladeCreuse.setSwordLoadout). Un Lynel qui attrape Link le laisse à un seul cœur (Denis : « ils devraient presque nous
 ; one shot ») et tous retournent à l'enclos ; attrapé avec un seul cœur, c'est perdu. Tous les rubis
 ; ramassés : gagné. Deux labyrinthes (Denis) : le 1er (5:e9) gagné, le forain envoie Link dans le
+=======
+; (bleu nuit, puis ils clignotent), fuient au hasard, plus lentement ; Link brille et les terrasse
+; d'un coup d'épée (1, 2, 5 puis 10 rubis d'affilée) ; ils retournent à l'enclos. Sans gemme,
+; l'épée les traverse. Pendant le jeu, Link n'a que son épée (balladeCreuse.setSwordLoadout). Un Lynel qui attrape Link le laisse à un seul cœur
+; et tous retournent à l'enclos ; attrapé avec un seul cœur, c'est perdu. Tous les rubis
+; ramassés : gagné. Deux labyrinthes : le 1er (5:e9) gagné, le forain envoie Link dans le
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; 2e (5:ee, art/labyrinthe2.txt), plus dur : les Lynels vont plus vite, sortent plus tôt de l'enclos,
 ; et la gemme fait moins longtemps peur ; le 2e gagné : 20 rubis et, la première fois, l'Anneau de
 ; Force, et le forain permet d'ouvrir son coffre au Lynel (balladeObjects.forainChest : le quart de
@@ -227,8 +239,13 @@ main:
 	ld bc,TX_5b40
 	jp showText
 ++
+<<<<<<< HEAD
 	; Le 2e, la première fois : le forain permet d'ouvrir son coffre au Lynel, sur la plage (Denis :
 	; « le forain donne pas les objets, il autorisera juste à les ouvrir ») ; puis l'Anneau de Force
+=======
+	; Le 2e, la première fois : le forain permet d'ouvrir son coffre au Lynel, sur la plage ;
+	; puis l'Anneau de Force
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; (@ending)
 	ld a,GLOBALFLAG_BALLADE_FORAIN_LYNELS
 	call checkGlobalFlag
@@ -295,7 +312,11 @@ main:
 	or a
 	ret nz
 	; Un quart de cœur donné (var31) : Link le ramasse et lit son texte avant de partir (90
+<<<<<<< HEAD
 	; images sans texte ; Denis ne savait pas ce qu'il avait gagné)
+=======
+	; images sans texte)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld e,Interaction.var31
 	ld a,(de)
 	or a
@@ -318,7 +339,11 @@ main:
 	xor a
 	ld (de),a
 ++
+<<<<<<< HEAD
 	; BALLADE: le 2e labyrinthe gagné, la première fois : l'Anneau de Force (Denis : au niveau 2),
+=======
+	; BALLADE: le 2e labyrinthe gagné, la première fois : l'Anneau de Force (au niveau 2),
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; après le quart de cœur ; Link le ramasse et lit son texte (var31, comme le quart de cœur)
 	ld a,(wActiveRoom)
 	cp PAC_HARD_ROOM
@@ -821,7 +846,11 @@ lynel:
 
 ;;
 ; Link (son épée) contre un Lynel : s'il a peur, un coup d'épée le terrasse (carry) ; sinon, s'il
+<<<<<<< HEAD
 ; touche Link, il l'attrape. Quand ils ont peur, Link brille (le contrôleur, @glow) : Denis.
+=======
+; touche Link, il l'attrape. Quand ils ont peur, Link brille (le contrôleur, @glow).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @checkLink:
 	ld h,d
 	ld l,Enemy.var32
@@ -890,7 +919,11 @@ lynel:
 	call objectCreatePuff
 	ld a,SND_KILLENEMY
 	call playSound
+<<<<<<< HEAD
 	; 1, 2, 5, puis 10 rubis d'affilée (Denis : on gagnait trop)
+=======
+	; 1, 2, 5, puis 10 rubis d'affilée (on gagnait trop)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld hl,wBalladePacCombo
 	ld a,(hl)
 	cp $03

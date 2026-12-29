@@ -216,7 +216,16 @@ getFileDisplayVariableAddress_paramE:
 ;;
 ; BALLADE: avant de choisir un fichier, la langue n'est pas connue : les menus prennent celle du
 ; dernier fichier sauvé (écrite par saveFile en SRAM $bff0). 1 = français, sinon anglais.
+<<<<<<< HEAD
 balladeMenuLanguage:
+=======
+; (une ROM faite dans une langue : toujours celle-là, BALLADE_OPT_LANGUE)
+balladeMenuLanguage:
+	ld a,(BALLADE_OPT_LANGUE)
+	dec a
+	cp $02
+	jr c,+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,$0a
 	ld ($1111),a
 	ld a,($bff0)
@@ -11416,7 +11425,11 @@ runFakeReset:
 
 .ifdef ROM_AGES
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: l'Anneau Caméléon (Denis : « comme la cape de Symphony of the Night »). En le mettant (A
+=======
+; BALLADE: l'Anneau Caméléon. En le mettant (A
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; sur lui, 2e page du menu), on règle la couleur de la tunique : haut / bas choisit le rouge, le vert
 ; ou le bleu (une case de leur couleur devant), gauche / droite la valeur (0-31), un grand carré
 ; montre la couleur en direct ; A ou B : c'est bon. Elle s'applique à la tunique en sortant du menu

@@ -927,6 +927,7 @@ groups:
   - name: TX_0072
     index: 0x72
     text: |-
+<<<<<<< HEAD
       Le \col(1)Carnet des
       Rêves\col(0)!\stop
       Les rêves que
@@ -936,6 +937,14 @@ groups:
       Mets-le sur un
       bouton (Start)
       pour le lire.
+=======
+      L'\col(1)Ocarina de
+      Zelda\col(0)!\stop
+      Mets-le sur un
+      bouton (Start):
+      nos musiques,
+      partout!
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_0073
     index: 0x73
     text: |-
@@ -4339,9 +4348,15 @@ groups:
   - name: TX_0942
     index: 0x42
     text: |-
+<<<<<<< HEAD
       Carnet des Rêves
       Les rêves qu'on
       a rendus.
+=======
+      Ocarina de Zelda
+      Nos musiques,
+      où tu veux.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_0943
     index: 0x43
     text: |-
@@ -22837,8 +22852,13 @@ groups:
       piquer quand
       même, Jack!
 
+<<<<<<< HEAD
   # Le boss de fin en rythme (INTERAC_BALLADE_RHYTHM) : les encouragements de Marine (idées de
   # Denis). Deux lignes seulement (une 3e attendrait A) ; elle parle juste : la bulle se ferme
+=======
+  # Le boss de fin en rythme (INTERAC_BALLADE_RHYTHM) : les encouragements de Marine.
+  # Deux lignes seulement (une 3e attendrait A) ; elle parle juste : la bulle se ferme
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   # toute seule après ~3 secondes (\wait), pendant les mesures sans note à frapper.
   # Au début, pendant le décompte
   - name: TX_5a36
@@ -24375,8 +24395,13 @@ groups:
       sa Mamie. Marée
       rêve encore.
 
+<<<<<<< HEAD
   # Bulle (3:24), après le Récif : sa palme carbone (Denis : « une palme carbone, bombarde sur
   # l'eau ! » ; c'était une planche de surf)
+=======
+  # Bulle (3:24), après le Récif : sa palme carbone
+  # (c'était une planche de surf)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5adf
     index: 0xdf
     text: |-
@@ -25418,7 +25443,11 @@ groups:
       places? Deux
       fois!
 
+<<<<<<< HEAD
   # Marine sur son île, tout fini (les quatre anneaux des jeux) : sa bague (Denis)
+=======
+  # Marine sur son île, tout fini (les quatre anneaux des jeux) : sa bague
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5b72
     index: 0x72
     text: |-
@@ -27330,6 +27359,7 @@ groups:
       Je ne vois pas
       de quoi tu
       parles.
+<<<<<<< HEAD
   # (Plus affichés : l'ancien générique en cartons. Le générique défile maintenant sans boîte de
   # texte, comme dans Link's Awakening : story/generique.txt, tools/make_credits.py.)
 
@@ -27452,6 +27482,8 @@ groups:
     text: |2-
 
             FIN\wait(150)
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
   - name: TX_5c28
     index: 0x28
@@ -27677,7 +27709,11 @@ groups:
     text: |-
       \col(1)Marine\col(0): Raté!
       On recommence!\wait(120)
+<<<<<<< HEAD
   # Le boss de fin en rythme (balladeRhythm) : TX_5c4b au premier tour raté (la réplique de Denis), elle
+=======
+  # Le boss de fin en rythme (balladeRhythm) : TX_5c4b au premier tour raté, elle
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   # chante la phrase et les notes apparaissent ; TX_5c49 à Link ; TX_5c4a et TX_5c48 les fois suivantes
   - name: TX_5c48
     index: 0x48
@@ -27706,9 +27742,13 @@ groups:
       Fais un effort!
       Un coup à la
       fois!
+<<<<<<< HEAD
   # Zelda en visite, la musique (Denis : « c'est Zelda qui doit nous dire si on veut écouter de la
   # musique »), puis la salle secrète (« il reste une salle cachée, non ? » ; ni la bague ni le miroir :
   # « ce serait abusé ») :
+=======
+  # Zelda en visite, la musique, puis la salle secrète (elle ne parle ni de la bague ni du miroir) :
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   # TX_5c4d tant que Link n'y est pas entré, TX_5c4e après
   - name: TX_5c4c
     index: 0x4c
@@ -27719,7 +27759,11 @@ groups:
       picross!\stop
       On fait quoi?\stop
       \opt()Musique \opt()Picross
+<<<<<<< HEAD
       \opt()Leçon   \opt()Non
+=======
+      \opt()Tuto   \opt()Non
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c4d
     index: 0x4d
     text: |-
@@ -27733,7 +27777,11 @@ groups:
       l'as trouvée, la
       salle cachée!\stop
       J'en étais sûre!
+<<<<<<< HEAD
   # Marine, sur son île, « Parler », tant qu'on n'est pas passé de l'autre côté du miroir (Denis)
+=======
+  # Marine, sur son île, « Parler », tant qu'on n'est pas passé de l'autre côté du miroir
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c4f
     index: 0x4f
     text: |-
@@ -27810,7 +27858,11 @@ groups:
       c'est ça, le
       héros?
   # La leçon de picross (code/ages/balladePicross.s ; tools/make_lecon.py STEPS), étape par étape : 5c59,
+<<<<<<< HEAD
   # 5c8d à 5c92 ; les erreurs : 5c93 à 5c95 (Denis : « en gros c'est un picross commenté »)
+=======
+  # 5c8d à 5c92 ; les erreurs : 5c93 à 5c95
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c59
     index: 0x59
     text: |-
@@ -27831,7 +27883,11 @@ groups:
       difficiles...\stop
       Tu caches bien
       ton jeu, \Link!
+<<<<<<< HEAD
   # Zelda présente son carnet de picross (Denis), tant qu'on n'a fini aucune grille ; puis TX_5c4c
+=======
+  # Zelda présente son carnet de picross, tant qu'on n'a fini aucune grille ; puis TX_5c4c
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c5f
     index: 0x5f
     text: |-
@@ -27852,10 +27908,17 @@ groups:
       aussi.\stop
       On fait quoi?\stop
       \opt()Musique \opt()Picross
+<<<<<<< HEAD
       \opt()Leçon   \opt()Non
   # La salle secrète (5:ef), la veillée sur la plage (code/ages/balladeFoule.s) : l'acclamation, la
   # question de Marine, Zelda, Tarkin, la foule dans l'ordre de tools/make_foule.py CELLS (5c60-5c70) ; le
   # dernier mot (5c72-73) ; l'histoire de Soaresden (5c75-5c82) ; « Non » (5c83-5c8a) ; « Oui » (5c8b-5c8c)
+=======
+      \opt()Tuto   \opt()Non
+  # La salle secrète (5:ef), la veillée sur la plage (code/ages/balladeFoule.s) : l'acclamation, la
+  # question de Marine, Zelda, Tarkin, la foule dans l'ordre de tools/make_foule.py CELLS (5c60-5c70) ; le
+  # dernier mot (5c72-73) ; l'histoire (5c75-5c82) ; « Non » (5c83-5c8a) ; « Oui » (5c8b-5c8c)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c5b
     index: 0x5b
     text: |-
@@ -28307,6 +28370,7 @@ groups:
   - name: TX_5c8d
     index: 0x8d
     text: |-
+<<<<<<< HEAD
       En bas: 3 et 3.
       Trois noires, un
       trou, et encore
@@ -28315,10 +28379,24 @@ groups:
       la largeur!\stop
       Alors noircis
       les cases jaunes
+=======
+      La grille fait 7
+      de large.\stop
+      En bas: 3 et 3.
+      Donc 3 noires,
+      FORCÉMENT un
+      trou, 3 noires.\stop
+      3+1+3=7: toute
+      la rangée! Rien
+      à deviner.\stop
+      Noircis les
+      cases jaunes
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       avec A.
   - name: TX_5c8e
     index: 0x8e
     text: |-
+<<<<<<< HEAD
       Les colonnes des
       bords: 1 seule
       noire. Elles
@@ -28354,6 +28432,48 @@ groups:
       milieu en veut 2
       à la suite.\stop
       Où est l'autre?
+=======
+      On part de cette
+      rangée, colonne
+      par colonne.\stop
+      La 1re: un 1. Et
+      on l'a déjà, en
+      bas. C'est
+      validé!\stop
+      Mets des petites
+      croix au-dessus,
+      avec B. Pareil à
+      droite.\stop
+      Laisse B appuyé:
+      ça va plus vite.
+  - name: TX_5c8f
+    index: 0x8f
+    text: |-
+      Colonne d'après:
+      un 2. Donc 2 à la
+      suite.\stop
+      On a celle du
+      bas. L'autre est
+      FORCÉMENT juste
+      au-dessus!
+  - name: TX_5c90
+    index: 0x90
+    text: |-
+      La 2e rangée veut
+      un 3... Et il
+      reste pile 3
+      cases!
+  - name: TX_5c91
+    index: 0x91
+    text: |-
+      Les colonnes 1 et
+      1: une noire, un
+      trou, une noire.
+      C'est validé!\stop
+      Plus qu'une case!
+      La colonne du
+      milieu veut un 2.\stop
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       Je te laisse
       trouver.
   - name: TX_5c92
@@ -28374,6 +28494,13 @@ groups:
       Les 6 du milieu
       restent noires:
       c'est sûr!\stop
+<<<<<<< HEAD
+=======
+      Attention à tes
+      trois cœurs: une
+      case fausse, et
+      tu en perds un!\stop
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       Allez, à toi! Et
       si tu oublies,
       redemande-moi.
@@ -28391,7 +28518,53 @@ groups:
   - name: TX_5c95
     index: 0x95
     text: |-
+<<<<<<< HEAD
       Non! La 3e rangée
       a déjà ses deux
       noires. Regarde
       plus haut!
+=======
+      Non! Au milieu.
+      Et la 3e rangée a
+      déjà ses deux
+      noires.
+  - name: TX_5c96
+    index: 0x96
+    text: |-
+      Elle a ses deux
+      noires: validé!
+      Des croix dans le
+      reste, avec B.
+  - name: TX_5c97
+    index: 0x97
+    text: |-
+      Marine n'est pas
+      avec toi! Sur son
+      île, dis-lui de
+      venir.\stop
+      Elle lance les
+      bombes super
+      loin!
+  # Zelda, quand on perd un picross (trois fautes)
+  - name: TX_5c98
+    index: 0x98
+    text: |-
+      J'en attendais
+      peut-être trop
+      de toi.\stop
+      Tu es le courage,
+      pas la
+      réflexion...
+  # ... et quand les 20 sont finis : son ocarina (la vanne)
+  - name: TX_5c99
+    index: 0x99
+    text: |-
+      \col(1)Zelda\col(0): Tiens,
+      mon ocarina. Tu
+      l'as bien mérité!\stop
+      Joue ce que tu
+      veux, où tu veux!\stop
+      Ne donne pas cet
+      Ocarina à Saria!
+      Respecte-le, stp!
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

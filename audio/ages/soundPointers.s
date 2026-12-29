@@ -9,7 +9,7 @@ soundPointers:
 	/* 0x05 */ m_soundPointer musCrescent
 	/* 0x06 */ m_soundPointer musEssence
 	/* 0x07 */ m_soundPointer musAmbiPalace
-	/* 0x08 */ m_soundPointer musNayru
+	/* 0x08 */ m_soundPointer musBalladePicross ; BALLADE: la berceuse de Zelda, toute douce, son picross (au lieu de Nayru)
 	/* 0x09 */ m_soundPointer musGameover
 	/* 0x0a */ m_soundPointer musBalladeQuiz ; BALLADE: le quiz de Marine, façon « Qui veut gagner des millions » (au lieu de la ville de Lynna)
 	/* 0x0b */ m_soundPointer musBalladeGerudo ; BALLADE: la Vallée Gerudo au violon (Taylor Davis), le forain (au lieu du village de Lynna)
@@ -57,7 +57,11 @@ soundPointers:
 	/* 0x35 */ m_soundPointer musRalph
 	/* 0x36 */ m_soundPointer musCave
 	/* 0x37 */ m_soundPointer musBalladeRythme4 ; BALLADE: boss en rythme, niveau 4
+<<<<<<< HEAD
 	/* 0x38 */ m_soundPointer musBalladeBerceuse ; BALLADE: la berceuse de Zelda, la partition de Denis (au lieu de « Zelda sauvée »)
+=======
+	/* 0x38 */ m_soundPointer musBalladeBerceuse ; BALLADE: la berceuse de Zelda (au lieu de « Zelda sauvée »)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	/* 0x39 */ m_soundPointer musGreatMoblin
 	/* 0x3a */ m_soundPointer musBalladeRythme5 ; BALLADE: boss en rythme, niveau 5
 	/* 0x3b */ m_soundPointer musBalladeCoffre ; BALLADE: le Coffre à Jouets (donjon 2)

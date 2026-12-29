@@ -1,4 +1,5 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: la liste des musiques, en plein écran (Denis : « à la fin du jeu, un sound test, où on a les
 ; musiques qu'on a composées, sur l'île de Marine » ; « c'est Zelda qui doit nous dire si on veut
 ; écouter de la musique »). Zelda, en visite (balladeFin.zeldaVisit), l'ouvre : c'est le menu de voyage
@@ -9,16 +10,43 @@
 ; qu'on reprenne le bateau, ou qu'on choisisse la Ballade de la Mouette (celle de l'île).
 ;
 ; Les 32 noms ne tiennent pas ensemble en mémoire vidéo : huit places de 32 tuiles (banque 1), l'air n
+=======
+; BALLADE: la liste des musiques, en plein écran.
+; Zelda, en visite (balladeFin.zeldaVisit), l'ouvre : c'est le menu de voyage
+; (MENU_BALLADE_VOYAGE ; la banque 2 est pleine) qui passe la main ici quand l'objet est elle.
+; Le premier choix, « Comme d'habitude » : plus rien de choisi, la musique du lieu revient.
+; Haut / Bas : l'air ; Gauche / Droite : cinq d'un coup ; A : écouter ; B, Start ou Select : retour sur
+; l'île, et la chanson continue :
+; wBalladeSong remplace la musique de l'île, dehors et chez Marine (roomMusic), jusqu'à ce
+; qu'on reprenne le bateau.
+;
+; L'ocarina de Zelda (offert quand ses 20 picross sont finis : balladeFin.zeldaVisit) ouvre la même liste
+; n'importe où : la chanson choisie
+; suit alors Link partout, même la console rallumée, jusqu'à « Comme d'habitude ».
+; Et Select, dans un picross (balladePicross.s ; var38 de Zelda : + $80) : la chanson n'est que pour les
+; picross, et B y retourne.
+;
+; Les 34 noms ne tiennent pas ensemble en mémoire vidéo : huit places de 32 tuiles (banque 1), l'air n
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; va dans la place n modulo 8. Une seule chose par image : la carte, ou deux noms (1 Ko). Un nom pas
 ; encore copié est une ligne vide : jamais une place à l'écran pendant qu'on la remplit.
 ; Les images, les numéros : tools/make_musiques.py (balladeMusiques{Data,Gfx,Fr,En}.s).
 ; ==================================================================================================
+<<<<<<< HEAD
 .define musicCursor wMenuUnionStart	; l'air choisi (0-31)
 .define musicScroll wMenuUnionStart+1	; le premier air à l'écran (0-24)
+=======
+.define musicCursor wMenuUnionStart	; l'air choisi (0-33)
+.define musicScroll wMenuUnionStart+1	; le premier air à l'écran (0-26)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define musicPlaying wMenuUnionStart+2	; l'air qu'on écoute ; $ff : aucun de la liste
 .define musicDirty wMenuUnionStart+3	; la carte est à refaire
 .define musicSlots wMenuUnionStart+4	; (8 octets) l'air dans chaque place ; $ff : rien
 .define musicRow wMenuUnionStart+12	; la ligne qu'on dessine
+<<<<<<< HEAD
+=======
+.define musicLeaving wMenuUnionStart+13	; on retourne au picross
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 main:
 	call clearOam
@@ -26,6 +54,13 @@ main:
 	or a
 	jp nz,@run
 
+<<<<<<< HEAD
+=======
+	; (un picross s'est peut-être servi de cette mémoire)
+	ld hl,wMenuUnionStart
+	ld b,$10
+	call clearMemory
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; (un menu baisse la musique : ici, on l'écoute)
 	ld a,$03
 	call setMusicVolume
@@ -36,7 +71,17 @@ main:
 	ldi (hl),a
 	dec b
 	jr nz,-
+<<<<<<< HEAD
 	; l'air de l'île est peut-être dans la liste
+=======
+	; rien de choisi : « Comme d'habitude » ; sinon, l'air qui joue
+	call @fromPicross
+	jr nz,+
+	ld a,(wBalladeSong)
+	or a
+	jr z,@found
++
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wActiveMusic)
 	ld c,a
 	ld hl,musicNumbers
@@ -52,6 +97,10 @@ main:
 	ld b,$ff
 +
 	ld a,b
+<<<<<<< HEAD
+=======
+@found:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld (musicPlaying),a
 
 	call disableLcd
@@ -90,6 +139,12 @@ main:
 	ld a,(wPaletteThread_mode)
 	or a
 	ret nz
+<<<<<<< HEAD
+=======
+	ld a,(musicLeaving)
+	or a
+	jp nz,@toPicross
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; la carte, ou deux noms qui manquent (puis la carte, qui les montre)
 	ld hl,musicDirty
 	ld a,(hl)
@@ -109,7 +164,11 @@ main:
 	call getInputWithAutofire
 	ld c,a
 	and BTN_B | BTN_START | BTN_SELECT
+<<<<<<< HEAD
 	jr nz,@close
+=======
+	jp nz,@close
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	bit BTN_BIT_A,c
 	jr nz,@play
 	ld a,(musicCursor)
@@ -121,13 +180,22 @@ main:
 	jr nz,@right
 	bit BTN_BIT_LEFT,c
 	ret z
+<<<<<<< HEAD
 	; Gauche : huit plus haut
 	sub $08
+=======
+	; Gauche : cinq plus haut
+	sub $05
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	jr nc,@move
 	xor a
 	jr @move
 @right:
+<<<<<<< HEAD
 	add $08
+=======
+	add $05
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	cp MUSIC_COUNT
 	jr c,@move
 	ld a,MUSIC_COUNT-1
@@ -170,6 +238,7 @@ main:
 	ld (musicPlaying),a
 	ld hl,musicNumbers
 	rst_addAToHl
+<<<<<<< HEAD
 	ld a,(hl)
 	ld (wBalladeSong),a
 	ld (wActiveMusic2),a
@@ -177,6 +246,69 @@ main:
 	jp playSound
 
 @close:
+=======
+	ld b,(hl)
+	call @fromPicross
+	ld a,b
+	jr nz,@@picross
+	ld (wBalladeSong),a
+	or a
+	jr z,@@place
+	ld (wActiveMusic2),a
+@@now:
+	ld (wActiveMusic),a
+	jp playSound
+@@picross:
+	; (d'habitude, c'est la berceuse)
+	or a
+	jr nz,@@now
+	ld a,MUS_BALLADE_PICROSS
+	jr @@now
+@@place:
+	; la musique de cet endroit
+	call loadScreenMusic
+	callab bank1.checkPlayRoomMusic
+	ret
+
+;;
+; @param[out]	zflag	nz : la liste est ouverte depuis un picross (b, de gardés)
+@fromPicross:
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	cp FIRST_INTERACTION_INDEX
+	jr c,+
+	ld h,a
+	ld l,Interaction.var38
+	bit 7,(hl)
+	ret
++
+	xor a
+	ret
+
+; De retour au picross, l'écran déjà blanc (balladeVoyage.main passe la main à balladePicross.main)
+@toPicross:
+	ld a,$01
+	ld ($ff00+R_SVBK),a
+	ld a,(wcbaa+1)
+	ld h,a
+	ld l,Interaction.var38
+	res 7,(hl)
+	set 6,(hl)
+	xor a
+	ld (wMenuActiveState),a
+	ret
+
+@close:
+	call @fromPicross
+	jr z,+
+	ld a,$01
+	ld (musicLeaving),a
+	ld a,SND_CLOSEMENU
+	call playSound
+	jp fastFadeoutToWhite
++
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	xor a
 	ld (wcbaa+1),a
 	ld a,SND_CLOSEMENU
@@ -227,18 +359,43 @@ main:
 	add $88
 	ld d,a
 	ld e,$01
+<<<<<<< HEAD
 	; le nom : l'air * 512
 	ld a,b
+=======
+	; le nom : l'air * 512 ; à partir du 33e, ils sont avec les dessins
+	ld a,b
+	cp $20
+	jr nc,@@more
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	add a
 	ld b,a
 	ld a,(wActiveLanguage)
 	or a
 	ld hl,musicNamesFr
 	ld c,:musicNamesFr
+<<<<<<< HEAD
 	jr nz,+
 	ld hl,musicNamesEn
 	ld c,:musicNamesEn
 +
+=======
+	jr nz,@@copy
+	ld hl,musicNamesEn
+	ld c,:musicNamesEn
+	jr @@copy
+@@more:
+	and $1f
+	add a
+	ld b,a
+	ld a,(wActiveLanguage)
+	or a
+	ld hl,musicNamesFr2
+	ld c,:musicNamesFr2
+	jr nz,@@copy
+	ld hl,musicNamesEn2
+@@copy:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,h
 	add b
 	ld h,a
@@ -467,8 +624,17 @@ main:
 
 ;;
 ; La musique d'une salle (bank1.s checkPlayRoomMusic) : sur l'île de Marine (les seules salles qui ont la
+<<<<<<< HEAD
 ; Ballade), celle qu'on a choisie ; dehors ailleurs, on est parti : plus rien de choisi
 roomMusic:
+=======
+; Ballade), celle qu'on a choisie ; dehors ailleurs, on est parti : plus rien de choisi, sauf si on a
+; l'ocarina
+roomMusic:
+	ld a,GLOBALFLAG_BALLADE_OCARINA
+	call checkGlobalFlag
+	jr nz,@island
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wActiveMusic2)
 	cp MUS_BALLADE_THEME
 	jr z,@island
@@ -481,7 +647,11 @@ roomMusic:
 	ld a,(wBalladeSong)
 	or a
 	ret z
+<<<<<<< HEAD
 	cp $4c
+=======
+	cp SND_GETITEM		; (le premier bruitage : pas une musique)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ret nc
 	ld (wActiveMusic2),a
 	ret

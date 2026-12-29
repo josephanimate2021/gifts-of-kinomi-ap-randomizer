@@ -296,7 +296,11 @@ extraEnemyData:
 	.db $06 $06 $f8 $09 ; 0x19
 	.db $06 $06 $fc $0a ; 0x1a
 	.db $06 $06 $fe $1c ; 0x1b ; BALLADE: Dark Link (Link Mimic) : 28 coups (20, puis 8 en berserker), un demi-cœur par coup
+<<<<<<< HEAD
 	.db $0a $0a $fe $18 ; 0x1c ; BALLADE: le Ghini géant (mini-boss du Phare) : 24 points de vie au lieu de 12 (Denis : trop simple)
+=======
+	.db $0a $0a $fe $18 ; 0x1c ; BALLADE: le Ghini géant (mini-boss du Phare) : 24 points de vie (12 dans Ages)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $0a $0a $fc $14 ; 0x1d
 	.db $06 $06 $fc $14 ; 0x1e
 	.db $08 $0a $fc $0c ; 0x1f
@@ -304,7 +308,11 @@ extraEnemyData:
 	.db $06 $06 $fe $12 ; 0x21
 	.db $0c $0c $fc $1e ; 0x22
 	.db $08 $08 $fa $12 ; 0x23
+<<<<<<< HEAD
 	.db $06 $0c $fc $18 ; 0x24 ; BALLADE: Jack (Pumpkin Head) : 24 points de vie (8 dans Ages ; Denis : trop simple)
+=======
+	.db $06 $0c $fc $18 ; 0x24 ; BALLADE: Jack (Pumpkin Head) : 24 points de vie (8 dans Ages)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $12 $0f $fc $04 ; 0x25
 	.db $09 $09 $fa $08 ; 0x26 ; BALLADE: la Suie (Shadow Hag), mini-boss : 8 points de vie (12 dans Ages), 4 flammes
 	.db $06 $06 $f8 $14 ; 0x27

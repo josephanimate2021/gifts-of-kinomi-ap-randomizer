@@ -3477,7 +3477,11 @@ linkUpdateDiving:
 	cp TILEINDEX_DEEP_WATER
 	jr nz,@checkInput
 	; BALLADE: dehors, plonger ne mène nulle part (le « dessous » d'Ages, le groupe 3, ce sont nos
+<<<<<<< HEAD
 	; maisons : Link finissait chez le veilleur ; Denis) ; seulement dans un donjon (le Récif)
+=======
+	; maisons : Link finissait chez le veilleur) ; seulement dans un donjon (le Récif)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wTilesetFlags)
 	and TILESETFLAG_DUNGEON
 	jp nz,checkForUnderwaterTransition@levelDown
@@ -3677,7 +3681,11 @@ linkUpdateVelocity:
 	jr nz,@directionButtonPressed
 .ifdef ROM_AGES
 	; BALLADE: aux Écailles de Sirène, garder la direction appuyée suffit pour nager (repris d'Oracle
+<<<<<<< HEAD
 	; combiné, OPT_HOLD_SWIM ; Denis : « pour ne plus avoir à tapoter »). Le compteur s'arrête à 0 au
+=======
+	; combiné, OPT_HOLD_SWIM). Le compteur s'arrête à 0 au
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; lieu de repartir à 4 : sinon Link freine cinq images au relâché, et tapoter ne marche plus.
 	ld a,(wGameKeysPressed)
 	and (BTN_UP | BTN_RIGHT | BTN_DOWN | BTN_LEFT)
@@ -5183,7 +5191,11 @@ checkLinkPushingAgainstBed:
 	ld a,(wGameKeysJustPressed)
 	and BTN_A
 	jr nz,@askSleep
+<<<<<<< HEAD
 	; Chez Lila : aussi en poussant contre le lit une demi-seconde (Denis n'y arrivait pas avec
+=======
+	; Chez Lila : aussi en poussant contre le lit une demi-seconde (on n'y arrivait pas avec
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; A : l'épée sur A). L'auberge : le lit d'Ages, plus bas (90 images)
 	ld a,(wActiveRoom)
 	cp $21

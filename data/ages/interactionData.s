@@ -247,7 +247,11 @@ interactionData:
 	/* $e8 */ m_InteractionData interactione8SubidData ; BALLADE: habitants
 	/* $e9 */ m_InteractionData $00 $00 $00 ; BALLADE: ondulation du Songe (rien à afficher)
 	/* $ea */ m_InteractionData interactioneaSubidData ; BALLADE: boss en rythme
+<<<<<<< HEAD
 	/* $eb */ m_InteractionData interactionebSubidData ; BALLADE: les jeux du forain, la carte au trésor, Ghost Babel
+=======
+	/* $eb */ m_InteractionData interactionebSubidData ; BALLADE: les jeux du forain, la carte au trésor, les gardes de la Tour
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	/* $ec */ m_InteractionData $00 $00 $00 ; BALLADE: le menu de test caché (rien à afficher)
 	/* $ed */ m_InteractionData interactionedSubidData ; BALLADE: les objets de nos îles
 
@@ -361,7 +365,11 @@ interactiond7SubidData:
 	m_InteractionSubidData $7f $0e $13
 	m_InteractionSubidData $7f $12 $53
 	m_InteractionSubidData $7e $16 $13 ; BALLADE: la Lanterne des Songes (au lieu de la harpe), flamme bleue : ses deux moitiés (animation 3), palette 1
+<<<<<<< HEAD
 	m_InteractionSubidData $7e $06 $33 ; BALLADE: le Carnet des Rêves (palette 3)
+=======
+	m_InteractionSubidData $7e $06 $53 ; BALLADE: l'Ocarina de Zelda (palette 5)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $7e $0e $33 ; BALLADE: le Sablier (palette 3)
 	m_InteractionSubidData $7e $16 $13
 	m_InteractionSubidData $00 $00 $00
@@ -857,19 +865,32 @@ interactione8SubidData:
 	m_InteractionSubidData $42 $00 $12 ; le forain (le vieux, autres couleurs)
 	m_InteractionSubidDataEnd
 
+<<<<<<< HEAD
 ; BALLADE: INTERAC_BALLADE_CREUSE : les contrôleurs sont invisibles ; Ghost Babel (code/ages/balladeGhost.s) :
 ; spr_ballade_ghost ($e4), image n = tuiles 4n à 4n+3 ; animation 0 = deux sprites, 1 = un seul
+=======
+; BALLADE: INTERAC_BALLADE_CREUSE : les contrôleurs sont invisibles ; les gardes de la Tour (code/ages/balladeGardes.s) :
+; spr_ballade_gardes ($e4), image n = tuiles 4n à 4n+3 ; animation 0 = deux sprites, 1 = un seul
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 interactionebSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $00 le Creuse-Rubis (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $01 le Labyrinthe des Lynels (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $02 l'arène du Mamono (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $03 la carte au trésor (invisible)
 	m_InteractionSubidData $e4 $04 $30 ; $04 la boîte en carton (palette 3)
+<<<<<<< HEAD
 	m_InteractionSubidData $00 $00 $00 ; $05 Ghost Babel : le contrôleur (invisible)
 	m_InteractionSubidData $e4 $0c $21 ; $06 le regard d'un fantôme (un point rouge)
 	m_InteractionSubidData $e4 $08 $30 ; $07 « ? »
 	m_InteractionSubidData $e4 $10 $00 ; $08 le radar (vert)
 	m_InteractionSubidData $e4 $14 $21 ; $09 un point du radar
+=======
+	m_InteractionSubidData $00 $00 $00 ; $05 les gardes : le contrôleur (invisible)
+	m_InteractionSubidData $e4 $0c $21 ; $06 le regard d'un garde (un point rouge)
+	m_InteractionSubidData $e4 $08 $30 ; $07 « ? »
+	m_InteractionSubidData $00 $00 $00 ; $08 (libre)
+	m_InteractionSubidData $00 $00 $00 ; $09 (libre)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; le Terrier des Serpents (code/ages/balladeTerrier.s) : spr_ballade_terrier ($e5), le boss
 	; spr_ballade_rex ($e6, animation 2 : 32 x 32)
 	m_InteractionSubidData $00 $00 $00 ; $0a le contrôleur d'une salle (invisible)
@@ -899,7 +920,11 @@ interactionebSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $20 2e rêve : la clairière des masques (invisible)
 	m_InteractionSubidData $e7 $14 $30 ; $21 un masque (images 5-7, palette 3 ; les Eaux : 1)
 	m_InteractionSubidData $00 $00 $00 ; $22 3e rêve : Célesbourg (invisible)
+<<<<<<< HEAD
 	m_InteractionSubidData $00 $00 $00 ; $23 Ghost Babel : « NO ITEM » sur B et A (invisible : il dessine dans la barre)
+=======
+	m_InteractionSubidData $00 $00 $00 ; $23 (libre)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $11 $00 $70 ; $24 Zelda en visite sur l'île (son dessin d'Ages ; palette 7, PALH_ZELDA)
 	m_InteractionSubidData $eb $00 $60 ; $25 Tarkin, le voisin (spr_ballade_tarkin, de face ; palette 6, PALH_TARKIN)
 	m_InteractionSubidData $00 $00 $00 ; $26 un anneau gagné, donné quand la voie est libre (invisible)
@@ -930,7 +955,11 @@ interactionedSubidData:
 	m_InteractionSubidData $3f $00 $22 ; $04 Lila (la dame aux cheveux longs d'Ages, en rouge)
 	m_InteractionSubidData $3f $00 $22 ; $05 Lila dans son rêve
 	m_InteractionSubidData $e3 $08 $32 ; $06 le Coffre à Jouets (dans le rêve de Lila)
+<<<<<<< HEAD
 	m_InteractionSubidData $00 $00 $00 ; $07 rattrapage du Carnet des Rêves (invisible)
+=======
+	m_InteractionSubidData $00 $00 $00 ; $07 plus rien (le Carnet des Rêves)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $00 $00 $00 ; $08 l'essence du donjon 2 apparaît après le boss (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $09 l'entrée d'un donjon : son nom (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $0a la fin d'un chapitre (invisible)
@@ -938,7 +967,11 @@ interactionedSubidData:
 	m_InteractionSubidData $ec $10 $32 ; $0c un autre enfant (un enfant de Mabe, DX)
 	m_InteractionSubidData $ee $00 $12 ; $0d Mme Bonnet, la maîtresse (Madame Miaou-Miaou de DX, en bleu)
 	m_InteractionSubidData $ef $00 $32 ; $0e Héloïse (Grand-mère Ulrira de DX)
+<<<<<<< HEAD
 	m_InteractionSubidData $44 $00 $1e ; $0f Bulle, la monitrice (la Zora d'Ages : Denis préférait ce dessin ; animation $0e : ses 3 sprites, la tête entière)
+=======
+	m_InteractionSubidData $44 $00 $1e ; $0f Bulle, la monitrice (la Zora d'Ages ; animation $0e : ses 3 sprites, la tête entière)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $41 $00 $22 ; $10 le facteur des bouteilles (le facteur d'Ages)
 	m_InteractionSubidData $42 $00 $12 ; $11 Gaspard (le vieux monsieur) (palette 1 : la 0 est celle de la tunique, que l'Anneau Caméléon recolore)
 	m_InteractionSubidData $e3 $0c $32 ; $12 la bouteille à la mer (palette 3)
@@ -979,7 +1012,11 @@ interactionedSubidData:
 	m_InteractionSubidData $e3 $10 $32 ; $35 la Master Sword plantée dans le sable (palette 3)
 	m_InteractionSubidData $00 $00 $00 ; $36 Ganon ne craint que la Master Sword (invisible)
 	m_InteractionSubidData $00 $00 $00 ; $37 les photos de Cocolint, à l'auberge (invisible)
+<<<<<<< HEAD
 	m_InteractionSubidData $00 $00 $00 ; $38 Ghost Babel : les fantômes du 4F de la Tour (invisible)
+=======
+	m_InteractionSubidData $00 $00 $00 ; $38 les gardes de la Tour : leur couleur, leur cri (invisible)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $00 $00 $00 ; $39 le quiz de Marine, à l'auberge (invisible)
 	m_InteractionSubidData $e3 $14 $72 ; $3a l'Arbre-Passage (image 5, palette 7 : PALH_PASS_TREE, le vert à lui)
 	m_InteractionSubidData $e3 $18 $22 ; $3b Lila endormie (image 6, palette 2 : le rouge)
@@ -990,7 +1027,11 @@ interactionedSubidData:
 	m_InteractionSubidData $00 $00 $00 ; $40 Marine dans le Songe de l'île 2 : le jeu de l'oie, le pont-levis (invisible)
 	m_InteractionSubidData $e8 $08 $32 ; $41 la vasque du soleil (l'Œil ; image 2, allumée 3 ; palette 3)
 	m_InteractionSubidData $e8 $10 $12 ; $42 la vasque de la lune (image 4, allumée 5 ; palette 1)
+<<<<<<< HEAD
 	m_InteractionSubidData $e4 $18 $32 ; $43 un coquillage-écho du Récif (spr_ballade_ghost image 6, palette 3)
+=======
+	m_InteractionSubidData $e4 $18 $32 ; $43 un coquillage-écho du Récif (spr_ballade_gardes image 6, palette 3)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_InteractionSubidData $00 $00 $00 ; $44 la tombe de l'entrée du Terrier des Serpents (1:60, invisible)
 	m_InteractionSubidData $e9 $00 $32 ; $45 le cristal de soufre (spr_ballade_braise image 0, palette 3)
 	m_InteractionSubidData $e9 $04 $32 ; $46 le foyer de la forge (image 1, 2 : scintille ; palette 3)

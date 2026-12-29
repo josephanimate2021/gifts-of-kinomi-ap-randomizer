@@ -1,10 +1,18 @@
+<<<<<<< HEAD
 ; Généré par tools/make_lecon.py (ne pas modifier à la main) : la leçon de picross de Zelda
+=======
+; Généré par tools/make_lecon.py (ne pas modifier à la main) : le tuto de picross de Zelda
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define LESSON_TILE_BLOCKS 128
 .define LESSON_TILE_BLOCKS_2 22
 .define LESSON_SPRITE_BLOCKS 28
 .define LESSON_HINT $30 ; (banque 1)
 .define LESSON_HINT_ADDRESS $9300
+<<<<<<< HEAD
 .define LESSON_STEPS 7
+=======
+.define LESSON_STEPS 8
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define LESSON_X 10 ; Zelda : sa place, sa taille
 .define LESSON_W 10
 .define LESSON_H 12
@@ -18,7 +26,13 @@
 .define LESSON_CLIN 3
 .define LESSON_RALE 4
 .define LESSON_RIT 5
+<<<<<<< HEAD
 .define LESSON_GOLD $1eff
+=======
+.define LESSON_GRONDE 6
+.define LESSON_GOLD $1eff
+.define LESSON_HIT $1cbd ; le fond, quand on se trompe
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 ; Le texte (la palette 0) ; la grille, Zelda (de la 5 à la 7) ; ses sprites (1 et 2)
 lessonTextPalette:
@@ -33,7 +47,11 @@ lessonSpritePalettes:
 
 ; Les étapes : le texte, celui d'une erreur, ce qu'on pose (+ $80 : à trouver, rien en jaune), les cases
 lessonSteps:
+<<<<<<< HEAD
 	.dw lessonStep1 lessonStep2 lessonStep3 lessonStep4 lessonStep5 lessonStep6 lessonStep7
+=======
+	.dw lessonStep1 lessonStep2 lessonStep3 lessonStep4 lessonStep5 lessonStep6 lessonStep7 lessonStep8
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 lessonStep1:
 	.db <TX_5c59, <TX_5c59, $00, $ff
 lessonStep2:
@@ -43,10 +61,19 @@ lessonStep3:
 lessonStep4:
 	.db <TX_5c8f, <TX_5c93, $01, $21, $25, $ff
 lessonStep5:
+<<<<<<< HEAD
 	.db <TX_5c90, <TX_5c93, $01, $12, $13, $14, $ff
 lessonStep6:
 	.db <TX_5c91, <TX_5c95, $81, $03, $ff
 lessonStep7:
+=======
+	.db <TX_5c96, <TX_5c94, $02, $11, $01, $15, $05, $ff
+lessonStep6:
+	.db <TX_5c90, <TX_5c93, $01, $12, $13, $14, $ff
+lessonStep7:
+	.db <TX_5c91, <TX_5c95, $81, $03, $ff
+lessonStep8:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db <TX_5c92, <TX_5c92, $00, $ff
 
 ; La grille, comme les autres (balladePicrossData.s), sans image
@@ -88,7 +115,11 @@ lessonMap: ; Zelda : ses tuiles, puis leurs palettes
 	.db $0e $0e $0f $0f $0f $0f $0f $0e $0e $0e
 
 lessonFaces:
+<<<<<<< HEAD
 	.dw lessonFace0 lessonFace1 lessonFace2 lessonFace3 lessonFace4 lessonFace5
+=======
+	.dw lessonFace0 lessonFace1 lessonFace2 lessonFace3 lessonFace4 lessonFace5 lessonFace6
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 lessonFace0: ; sourit
 	.db $99 $9a $9b $9c $9d $9e
 	.db $a3 $a4 $a5 $a6 $a7 $a8
@@ -143,9 +174,24 @@ lessonFace5: ; rit
 	.db $0f $0f $0f $0f $0f $0f
 	.db $0f $0f $0f $0f $0f $0f
 	.db $0f $0f $0f $0f $0f $0f
+<<<<<<< HEAD
 
 lessonFaceSprites:
 	.dw lessonSprites0 lessonSprites1 lessonSprites2 lessonSprites3 lessonSprites4 lessonSprites5
+=======
+lessonFace6: ; gronde
+	.db $08 $09 $0a $f2 $0b $9e
+	.db $a3 $a4 $a5 $0c $0d $0e
+	.db $ad $ae $ec $ed $b1 $b2
+	.db $b6 $b7 $ee $ef $ba $bb
+	.db $0f $0f $0f $0f $0f $0f
+	.db $0f $0f $0f $0f $0f $0f
+	.db $0f $0f $0f $0f $0f $0f
+	.db $0f $0f $0f $0f $0f $0f
+
+lessonFaceSprites:
+	.dw lessonSprites0 lessonSprites1 lessonSprites2 lessonSprites3 lessonSprites4 lessonSprites5 lessonSprites6
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 lessonSprites0:
 	.db 7
 	.db $1e $81 $04 $01
@@ -193,3 +239,17 @@ lessonSprites5:
 	.db $24 $65 $0e $02
 	.db $30 $9a $10 $02
 	.db $40 $7c $1e $02
+<<<<<<< HEAD
+=======
+lessonSprites6:
+	.db 9
+	.db $1e $81 $04 $01
+	.db $2f $6e $14 $01
+	.db $30 $76 $16 $01
+	.db $31 $89 $18 $01
+	.db $32 $86 $1a $01
+	.db $32 $91 $1c $01
+	.db $24 $65 $0e $02
+	.db $30 $9a $10 $02
+	.db $40 $7d $12 $02
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

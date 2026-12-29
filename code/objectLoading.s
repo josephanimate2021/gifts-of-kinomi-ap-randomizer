@@ -22,6 +22,7 @@ parseObjectData:
 	call generateRandomBuffer
 
 .ifdef ROM_AGES
+<<<<<<< HEAD
 	; BALLADE: en quittant la salle de Ghost Babel, la barre d'état redevient comme avant
 	; (code/ages/balladeGhost.s)
 	ld a,(wBalladeGhostHud)
@@ -32,6 +33,8 @@ parseObjectData:
 	ld a,$ff
 	ld (wStatusBarNeedsRefresh),a
 +
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; BALLADE: en quittant un jeu du forain, Link retrouve ses objets (code/ages/balladeCreuse.s)
 	ld a,(wBalladeLoadout)
 	or a
@@ -59,7 +62,11 @@ parseObjectData:
 	ld (wBalladeNoctambule),a
 	ld (wBalladeNoctambule+1),a
 +
+<<<<<<< HEAD
 	; BALLADE: dans un donjon, la carte et la boussole d'office (Denis) ; leurs coffres donnent des
+=======
+	; BALLADE: dans un donjon, la carte et la boussole d'office ; leurs coffres donnent des
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; rubis (balladeFin.postGameChest). Nos donjons n'affichent pas leur nom par
 	; INTERAC_DUNGEON_STUFF $00 : balladeFin.resetDungeon n'y passe pas
 	ld a,(wDungeonIndex)
@@ -72,7 +79,11 @@ parseObjectData:
 	ld hl,wDungeonMaps
 	call setFlag
 +
+<<<<<<< HEAD
 	; BALLADE: la boîte à anneaux de 5 places, d'office (Denis) ; les anneaux non identifiés d'avant
+=======
+	; BALLADE: la boîte à anneaux de 5 places, d'office ; les anneaux non identifiés d'avant
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; (il n'y a pas de Vasu) s'effacent
 	ld a,(wRingBoxLevel)
 	cp $03
@@ -84,6 +95,14 @@ parseObjectData:
 	ld a,GLOBALFLAG_OBTAINED_RING_BOX
 	call setGlobalFlag
 +
+<<<<<<< HEAD
+=======
+	; (elle est un des 18 objets de l'écran de progression : notée comme obtenue, aussi dans les
+	; parties déjà commencées)
+	ld a,TREASURE_RING_BOX
+	ld hl,wObtainedTreasureFlags
+	call setFlag
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wNumUnappraisedRingsBcd)
 	or a
 	jr z,+
@@ -102,8 +121,16 @@ parseObjectData:
 	ld hl,wEssencesObtained
 	set 7,(hl)
 +
+<<<<<<< HEAD
 	; BALLADE: plus de Carnet des Rêves (Denis : « il sert à rien du tout, enlève-le ») : retiré
 	; des parties qui l'avaient (et de l'inventaire)
+=======
+	; BALLADE: plus de Carnet des Rêves : retiré
+	; des parties qui l'avaient (et de l'inventaire) ; sauf si c'est l'ocarina de Zelda, qui a sa place
+	ld a,GLOBALFLAG_BALLADE_OCARINA
+	call checkGlobalFlag
+	jr nz,+
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,TREASURE_12
 	call checkTreasureObtained
 	jr nc,+

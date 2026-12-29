@@ -39,8 +39,13 @@ linkMimic_state8:
 	or a
 	ret nz
 .ifdef ROM_AGES
+<<<<<<< HEAD
 	; BALLADE: Dark Link (la Tour Sans-Nuit, 2F) : plus un reflet des gestes de Link, un vrai duel
 	; (Denis). Il réfléchit ailleurs (code/ages/balladeDarkLink.s : la banque des ennemis est
+=======
+	; BALLADE: Dark Link (la Tour Sans-Nuit, 2F) : plus un reflet des gestes de Link, un vrai duel.
+	; Il réfléchit ailleurs (code/ages/balladeDarkLink.s : la banque des ennemis est
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; pleine) ; ici, il bouge (bit 0 de var34) et s'anime (bit 1) ; var35 = 1 s'il a buté.
 	callab balladeDarkLink.think
 	ld e,Enemy.var34

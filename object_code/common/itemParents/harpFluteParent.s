@@ -268,9 +268,15 @@ parentItemCode_harp:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; BALLADE: ITEM_12, le Carnet des Rêves : on le lit (code/ages/balladeObjects.s)
 parentItemCode_carnet:
 	callab balladeObjects.readCarnet
+=======
+; BALLADE: ITEM_12, l'Ocarina de Zelda : la liste des musiques (code/ages/balladeObjects.s)
+parentItemCode_ocarina:
+	callab balladeObjects.playOcarina
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	jp clearParentItem
 
 ;;

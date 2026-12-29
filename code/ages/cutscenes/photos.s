@@ -1,5 +1,9 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: les photos de Cocolint (CUTSCENE_BALLADE_PHOTOS ; idée de Denis). Lancée à l'auberge du Songe par
+=======
+; BALLADE: les photos de Cocolint (CUTSCENE_BALLADE_PHOTOS). Lancée à l'auberge du Songe par
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; INTERAC_BALLADE_OBJECT $37 (Marine trouve les photos dans la poche de Link) : les vraies photos de
 ; l'album de Link's Awakening DX, en sépia et en plein écran (tools/make_photos.py : GFXH_PHOTO_1-3,
 ; PALH_PHOTO, palette 2), une réplique de Marine sur chacune (la boîte de texte dessine dans

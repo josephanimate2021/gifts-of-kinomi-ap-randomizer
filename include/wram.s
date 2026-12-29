@@ -398,9 +398,14 @@ wBalladeSongesMasks: ; $c596
 	db
 wBalladeSongesWorn: ; $c597
 	db
+<<<<<<< HEAD
 ; BALLADE: Ghost Babel (le 4F de la Tour, code/ages/balladeGhost.s) : 1 dans sa salle (la barre
 ; d'état en bas, « NO ITEM » dans les cases B et A, les objets ne servent pas), 0 ailleurs
 wBalladeGhostHud: ; $c598
+=======
+; (libre)
+wBalladeUnused98: ; $c598
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	db
 ; BALLADE: le Mamono (code/ages/balladeMamono.s) : Link a été blessé (pas de « perfect »), des
 ; cases vides à faire découvrir leurs voisines, la case regardée, les cases qu'on peut encore
@@ -444,9 +449,15 @@ wBalladePacPowerGen: ; $c5a5
 wBalladePacResetGen: ; $c5a6
 	db
 
+<<<<<<< HEAD
 ; BALLADE: Ghost Babel (code/ages/balladeGhost.s) : la boîte en carton que Link porte (son
 ; emplacement), 0 sinon
 wBalladeGhostBox: ; $c5a7
+=======
+; BALLADE: les gardes de la Tour (code/ages/balladeGardes.s) : la boîte en carton que Link porte (son
+; emplacement), 0 sinon
+wBalladeBox: ; $c5a7
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	db
 
 ; BALLADE: le Terrier des Serpents (code/ages/balladeTerrier.s) : un objet à créer (sous-type, y, x)

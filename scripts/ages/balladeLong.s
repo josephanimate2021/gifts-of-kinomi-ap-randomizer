@@ -27,8 +27,17 @@ marineBeachScript:
 
 	; La langue du jeu (gardée dans la sauvegarde) : 0 = anglais, 1 = français. Link est
 	; allongé sur le sable ; Marine arrive juste après.
+<<<<<<< HEAD
 	showtext TX_5a17
 	jumpiftextoptioneq $00, @french
+=======
+	; (une ROM faite dans une langue : pas de question)
+	jumpifmemoryeq BALLADE_OPT_LANGUE, $01, @english
+	jumpifmemoryeq BALLADE_OPT_LANGUE, $02, @french
+	showtext TX_5a17
+	jumpiftextoptioneq $00, @french
+@english:
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	writememory wActiveLanguage, $00
 	scriptjump @languageChosen
 @french:
@@ -263,7 +272,11 @@ marineEndingScript:
 @inn:
 	showtext TX_5a41
 	wait 20
+<<<<<<< HEAD
 	; (l'aubergiste ne donne plus le Carnet des Rêves : Denis, « il sert à rien »)
+=======
+	; (l'aubergiste ne donne plus le Carnet des Rêves)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	writememory wBalladeEnding, $04
 	writememory wWarpDestRoom, $ab
 	writememory wWarpTransition, $00

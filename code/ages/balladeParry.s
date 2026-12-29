@@ -1,5 +1,9 @@
 ; ==================================================================================================
+<<<<<<< HEAD
 ; BALLADE: le contre parfait (idée de Denis, comme l'Issen d'Onimusha). Si Link sort l'épée juste
+=======
+; BALLADE: le contre parfait (comme l'Issen d'Onimusha). Si Link sort l'épée juste
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; avant qu'un ennemi le touche (moins de BALLADE_PARRY_WINDOW images : swordParent.s note le moment
 ; dans wcde3, et wcde3+1 = 1), le coup ne le touche pas : un grand son, l'écran tremble, Link passe
 ; de l'autre coté de l'ennemi (si la case est libre), et l'ennemi meurt d'un coup ; un boss ou un

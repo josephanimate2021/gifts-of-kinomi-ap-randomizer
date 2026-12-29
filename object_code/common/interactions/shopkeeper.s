@@ -613,7 +613,11 @@ shopkeeperCheckLinkHasItemAlready:
 
 .ifdef ROM_AGES
 	; BALLADE: un bouclier se vend si Link en a un de niveau plus bas (le marchand refusait tout
+<<<<<<< HEAD
 	; bouclier dès que Link en avait un : Denis ne pouvait pas acheter le miroir, niveau 3)
+=======
+	; bouclier dès que Link en avait un : on ne pouvait pas acheter le miroir, niveau 3)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @shield:
 	ld c,$01
 	ld a,b

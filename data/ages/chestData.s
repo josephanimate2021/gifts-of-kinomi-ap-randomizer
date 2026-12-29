@@ -24,7 +24,11 @@ chestGroup0Data:
 	m_ChestData $25, $d4, TREASURE_OBJECT_RING_23
 	m_ChestData $25, $d5, TREASURE_OBJECT_RING_25
 	;m_ChestData $12, $63, TREASURE_OBJECT_GASHA_SEED_01 ; BALLADE: l'île des Échos (1:40-74)
+<<<<<<< HEAD
 	m_ChestData $11, $c1, TREASURE_OBJECT_RUPEES_02 ; BALLADE: le lac de glace, dans le Songe (0:c1) : 10 rubis (sans contenu, le coffre recopié du Réel s'ouvrait pour rien et revenait plein : Denis)
+=======
+	m_ChestData $11, $c1, TREASURE_OBJECT_RUPEES_02 ; BALLADE: le lac de glace, dans le Songe (0:c1) : 10 rubis (sans contenu, le coffre recopié du Réel s'ouvrait pour rien et revenait plein)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $ff
 
 chestGroup1Data:
@@ -228,7 +232,11 @@ chestGroup5Data:
 	m_ChestData $74, $bd, TREASURE_OBJECT_RING_16
 	m_ChestData $47, $b9, TREASURE_OBJECT_RUPEES_05
 	; BALLADE: plus de coffre d'Ages en 5:ee (le 2e Labyrinthe des Lynels) : le quart de cœur ramassé,
+<<<<<<< HEAD
 	; le jeu y dessinait un coffre ouvert en plein mur (Denis)
+=======
+	; le jeu y dessinait un coffre ouvert en plein mur
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	m_ChestData $15, $dd, TREASURE_OBJECT_BOMBS_00
 	;m_ChestData $81, $c0, TREASURE_OBJECT_RUPEES_04 ; BALLADE: la Tour Sans-Nuit (5:c0)
 	;m_ChestData $24, $c0, TREASURE_OBJECT_RUPEES_04 ; BALLADE: la Tour Sans-Nuit (5:c0)

@@ -234,7 +234,11 @@ objectGfxHeaderTable:
 	/* $e1 */ m_ObjectGfxHeader spr_marine_gull
 	/* $e2 */ m_ObjectGfxHeader spr_marine_human
 	/* $e3 */ m_ObjectGfxHeader spr_ballade_objects
+<<<<<<< HEAD
 	/* $e4 */ m_ObjectGfxHeader spr_ballade_ghost ; Ghost Babel (art/ghost_babel.txt)
+=======
+	/* $e4 */ m_ObjectGfxHeader spr_ballade_gardes ; les gardes de la Tour, la boîte (art/gardes.txt)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	/* $e5 */ m_ObjectGfxHeader spr_ballade_terrier ; le Terrier des Serpents (art/terrier.txt)
 	/* $e6 */ m_ObjectGfxHeader spr_ballade_rex ; son boss (art/rex.txt)
 	/* $e7 */ m_ObjectGfxHeader spr_ballade_ile ; l'île de Marine (art/ile_marine.txt)

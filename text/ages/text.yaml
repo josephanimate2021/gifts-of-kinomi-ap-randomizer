@@ -944,6 +944,7 @@ groups:
   - name: TX_0072
     index: 0x72
     text: |-
+<<<<<<< HEAD
       The \col(1)Dream
       Notebook\col(0)!\stop
       The dreams you
@@ -953,6 +954,13 @@ groups:
       Put it on a
       button (Start)
       to read it.
+=======
+      \col(1)Zelda's Ocarina\col(0)!\stop
+      Put it on a
+      button (Start):
+      our music,
+      anywhere!
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_0073
     index: 0x73
     text: |-
@@ -4364,9 +4372,15 @@ groups:
   - name: TX_0942
     index: 0x42
     text: |-
+<<<<<<< HEAD
       Dream Notebook
       The dreams you
       gave back.
+=======
+      Zelda's Ocarina
+      Our music,
+      anywhere.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_0943
     index: 0x43
     text: |-
@@ -22839,7 +22853,11 @@ groups:
       we'll carve you
       up anyway, Jack!
 
+<<<<<<< HEAD
   # The rhythm final boss (INTERAC_BALLADE_RHYTHM): Marin cheers Link on (Denis's ideas). Two
+=======
+  # The rhythm final boss (INTERAC_BALLADE_RHYTHM): Marin cheers Link on. Two
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   # lines only (a 3rd one would wait for A); she just talks: the box closes by itself after ~3
   # seconds (\wait), during the bars with no note to hit.
   # At the start, during the count-in
@@ -25330,7 +25348,11 @@ groups:
       swapped places?
       Twice!
 
+<<<<<<< HEAD
   # Marin on her island, everything done (the four game rings): her ring (Denis)
+=======
+  # Marin on her island, everything done (the four game rings): her ring
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5b72
     index: 0x72
     text: |-
@@ -27191,6 +27213,7 @@ groups:
       raccoon?\stop
       I don't know
       what you mean.
+<<<<<<< HEAD
   # (Plus affichés : l'ancien générique en cartons. Le générique défile maintenant sans boîte de
   # texte, comme dans Link's Awakening : story/generique.txt, tools/make_credits.py.)
 
@@ -27313,6 +27336,8 @@ groups:
     text: |2-
 
             END\wait(150)
+=======
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
   - name: TX_5c28
     index: 0x28
@@ -27567,7 +27592,11 @@ groups:
       Make an effort!
       One hit at a
       time!
+<<<<<<< HEAD
   # Zelda visiting: the music (code/ages/balladeMusiques.s), then the secret room (no clue: Denis):
+=======
+  # Zelda visiting: the music (code/ages/balladeMusiques.s), then the secret room (no clue):
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   # TX_5c4d until Link has been inside, TX_5c4e afterwards
   - name: TX_5c4c
     index: 0x4c
@@ -27578,7 +27607,11 @@ groups:
       puzzles!\stop
       What shall it be?\stop
       \opt()Music \opt()Picross
+<<<<<<< HEAD
       \opt()Lesson \opt()No
+=======
+      \opt()Tutorial \opt()No
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c4d
     index: 0x4d
     text: |-
@@ -27705,10 +27738,17 @@ groups:
       got music, too.\stop
       What shall it be?\stop
       \opt()Music \opt()Picross
+<<<<<<< HEAD
       \opt()Lesson \opt()No
   # The secret room (5:ef), the campfire on the beach (code/ages/balladeFoule.s): the cheers, Marin's
   # question, Zelda, Tarin, the crowd in the order of tools/make_foule.py CELLS (5c60-5c70); the last word
   # (5c72-73); Soaresden's story (5c75-5c82); 'No' (5c83-5c8a); 'Yes' (5c8b-5c8c)
+=======
+      \opt()Tutorial \opt()No
+  # The secret room (5:ef), the campfire on the beach (code/ages/balladeFoule.s): the cheers, Marin's
+  # question, Zelda, Tarin, the crowd in the order of tools/make_foule.py CELLS (5c60-5c70); the last word
+  # (5c72-73); the story (5c75-5c82); 'No' (5c83-5c8a); 'Yes' (5c8b-5c8c)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c5b
     index: 0x5b
     text: |-
@@ -28143,6 +28183,7 @@ groups:
   - name: TX_5c8d
     index: 0x8d
     text: |-
+<<<<<<< HEAD
       Bottom row: 3
       and 3. Three
       black, a gap,
@@ -28150,11 +28191,24 @@ groups:
       That makes 7:
       the whole row!\stop
       So fill in the
+=======
+      The grid is 7
+      wide.\stop
+      Bottom row: 3
+      and 3. So 3
+      black, ALWAYS a
+      gap, 3 black.\stop
+      3+1+3=7: the
+      whole row! No
+      guessing.\stop
+      Fill in the
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       yellow cells
       with A.
   - name: TX_5c8e
     index: 0x8e
     text: |-
+<<<<<<< HEAD
       The side columns
       want 1 black
       cell. They have
@@ -28173,10 +28227,34 @@ groups:
       there, at the
       bottom.\stop
       So the other is
+=======
+      Start from this
+      row, column by
+      column.\stop
+      The 1st one: a 1.
+      We have it, at
+      the bottom.
+      Done!\stop
+      Put little
+      crosses above it,
+      with B. Same on
+      the right.\stop
+      Hold B: it's
+      faster.
+  - name: TX_5c8f
+    index: 0x8f
+    text: |-
+      Next column: a 2.
+      So 2 in a row.\stop
+      We have the
+      bottom one. The
+      other MUST be
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       right above it!
   - name: TX_5c90
     index: 0x90
     text: |-
+<<<<<<< HEAD
       The 2nd row
       wants 3. Left
       and right are
@@ -28193,6 +28271,22 @@ groups:
       Where's the
       other one? I'll
       let you find it.
+=======
+      The 2nd row wants
+      a 3... And just 3
+      cells are left!
+  - name: TX_5c91
+    index: 0x91
+    text: |-
+      The 1 and 1
+      columns: black, a
+      gap, black. Done!\stop
+      Just one more!
+      The middle column
+      wants a 2.\stop
+      I'll let you find
+      it.
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
   - name: TX_5c92
     index: 0x92
     text: |-
@@ -28210,6 +28304,13 @@ groups:
       The 6 in the
       middle stay
       black: for sure!\stop
+<<<<<<< HEAD
+=======
+      Mind your three
+      hearts: a wrong
+      square costs you
+      one!\stop
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
       Your turn! And
       if you forget,
       just ask me.
@@ -28228,7 +28329,50 @@ groups:
   - name: TX_5c95
     index: 0x95
     text: |-
+<<<<<<< HEAD
       No! The 3rd row
       already has its
       two black cells.
       Look higher up!
+=======
+      No! In the
+      middle. And the
+      3rd row already
+      has its two.
+  - name: TX_5c96
+    index: 0x96
+    text: |-
+      It has its two
+      black cells:
+      done! Crosses in
+      the rest, with B.
+  - name: TX_5c97
+    index: 0x97
+    text: |-
+      Marin isn't with
+      you! Ask her to
+      come, on her
+      island.\stop
+      She throws bombs
+      super far!
+  # Zelda, quand on perd un picross (trois fautes)
+  - name: TX_5c98
+    index: 0x98
+    text: |-
+      Maybe I expected
+      too much of you.\stop
+      You are courage,
+      not wisdom...
+  # ... et quand les 20 sont finis : son ocarina (la vanne)
+  - name: TX_5c99
+    index: 0x99
+    text: |-
+      \col(1)Zelda\col(0): Here,
+      my ocarina. You
+      earned it!\stop
+      Play what you
+      like, anywhere!\stop
+      Don't give this
+      Ocarina to Saria!
+      Respect it, pls!
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb

@@ -87,7 +87,11 @@ checkAndSpawnMaple:
 	xor a
 	ld (wIsMaplePresent),a
 .ifdef ROM_AGES
+<<<<<<< HEAD
 	; BALLADE: plus de Maple dans Gulls of Life (Denis : elle ne sert à rien)
+=======
+	; BALLADE: plus de Maple dans Gulls of Life (elle ne sert à rien)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ret
 .endif
 	ld a,(wcc85)

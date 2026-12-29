@@ -1,21 +1,36 @@
 ; ==================================================================================================
 ; BALLADE: le Mamono du forain, dans son arène (salle 5:ea, INTERAC_BALLADE_CREUSE $02).
 ;
+<<<<<<< HEAD
 ; Comme dans Xplosive Adventures (le jeu de Denis) : un grand champ de sable de 13 x 8 cases (lignes
+=======
+; Un grand champ de sable de 13 x 8 cases (lignes
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; 2-9, colonnes 1-13 de la salle) cache des monstres d'un niveau de 1 à 5 (Keese, Octorok, Moblin,
 ; Darknut, Lynel). Link creuse la case devant lui avec A. Une case vide montre la somme des niveaux
 ; des monstres qui l'entourent (les chiffres de 1 à 40 : tools/make_mamono.py, décor $6a). Un
 ; monstre déterré apparaît, figé sur sa case (le vrai ennemi), puis s'en va en fumée ; sa case garde
+<<<<<<< HEAD
 ; son image (Denis, 29/10 : « pour savoir c'était quoi » ; briques $6f-$73) : s'il n'est
+=======
+; son image (briques $6f-$73) : s'il n'est
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; pas plus fort que Link, Link le bat ; sinon Link perd un demi-cœur par niveau d'écart, et tout son
 ; niveau si le monstre est découvert à l'aveugle (aucune case creusée autour). Chaque monstre battu
 ; donne autant d'expérience que son niveau, et Link monte de niveau (« L-n » dans la barre d'état,
 ; balladeMarine.drawNoctambuleTimer). Une case sans rien autour découvre ses voisines toute seule
 ; (quatre par image). Gagné quand tous les monstres sont déterrés ; à bout de forces, perdu. Deux
+<<<<<<< HEAD
 ; niveaux (Denis) : Facile, Dur ; le gros lot en Dur sans une égratignure (un « perfect » :
 ; wBalladeMamonoHurt) : un quart de cœur la première fois (drapeau $80 de l'arène), 30 rubis
 ; ensuite. On sort par le haut, chez le forain. B sur une case pas creusée : une note du joueur
 ; (Denis : 1, 2... jusqu'à 5, puis plus rien) ; une case notée se creuse quand même (A).
+=======
+; niveaux : Facile, Dur ; le gros lot en Dur sans une égratignure (un « perfect » :
+; wBalladeMamonoHurt) : un quart de cœur la première fois (drapeau $80 de l'arène), 30 rubis
+; ensuite. On sort par le haut, chez le forain. B sur une case pas creusée : une note du joueur
+; (1, 2... jusqu'à 5, puis plus rien) ; une case notée se creuse quand même (A).
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ;
 ; Les ennemis modèles : un de chaque niveau dans les objets de la salle (story/salles/objets.txt),
 ; pour que leurs images soient chargées ; après quelques images, ce contrôleur les cache, coupe leurs
@@ -29,7 +44,11 @@
 .define MAMONO_FIRST_NUMBER	$40	; brique $40 + n : le chiffre n (1-40)
 .define MAMONO_FIRST_NOTE	$68	; brique $68 + n : la note n du joueur (1-5), sur le sable meuble
 .define MAMONO_MINE_X		$6e	; le démineur : la croix du joueur (B), sur le sable meuble
+<<<<<<< HEAD
 .define MAMONO_FIRST_DEAD	$6f	; brique $6f + n : le monstre de niveau n + 1 vaincu (son image, Denis)
+=======
+.define MAMONO_FIRST_DEAD	$6f	; brique $6f + n : le monstre de niveau n + 1 vaincu (son image)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 .define MAMONO_FLOOD_PER_FRAME	4
 .define MAMONO_ROWS		8
 .define MAMONO_COLS		13
@@ -57,8 +76,13 @@ main:
 	ld a,(de)
 	or a
 	jr z,@capture
+<<<<<<< HEAD
 	; Les monstres restent figés, sans collision, et cachés hors de l'écran (Denis : « j'ai pris un
 	; dégât en démineur, y'a un ennemi invisible ? », puis au Mamono en marchant : le Darknut modèle,
+=======
+	; Les monstres restent figés, sans collision, et cachés hors de l'écran
+	; (puis au Mamono en marchant : le Darknut modèle,
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	; caché au bord du champ, frappait encore, même sans collision) ; @monster les remet sur leur case
 	ld hl,wDisabledObjects
 	set 2,(hl)		; DISABLE_ENEMIES
@@ -89,7 +113,11 @@ main:
 	pop de
 	call @blinkDead
 	; et leurs objets à part ne reviennent pas (l'épée du Darknut, recréée quand on le montre) ; leur
+<<<<<<< HEAD
 	; collision non plus (effacée, l'épée du Darknut touchait encore Link : Denis, au Mamono)
+=======
+	; collision non plus (effacée, l'épée du Darknut touchait encore Link, au Mamono)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld h,FIRST_ENEMY_INDEX
 -
 	ld l,Part.enabled
@@ -102,7 +130,11 @@ main:
 	jr c,-
 	ld e,Interaction.state
 	ld a,(de)
+<<<<<<< HEAD
 	; On sort par le haut : chez le forain ; pas pendant la partie (Denis : on s'en allait)
+=======
+	; On sort par le haut : chez le forain ; pas pendant la partie (on s'en allait)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	cp $04
 	ret z
 	ld a,(w1Link.yh)
@@ -227,8 +259,13 @@ main:
 
 ;;
 ; Les monstres vaincus (le Mamono) : leur case alterne entre leur image et leur chiffre (la somme des
+<<<<<<< HEAD
 ; niveaux autour), une seconde chacun (Denis : « il faut que les monstres morts alternent entre le
 ; chiffre qu'ils ont en dessous d'eux et le sprite mort »). Un quart du champ par image, quatre
+=======
+; niveaux autour), une seconde chacun.
+; Un quart du champ par image, quatre
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; briques au plus (setTile). Interaction.var38 : la case suivante ; var39 : ce qui reste à changer
 @blinkDead:
 	ld a,(wBalladeCreuseMode)
@@ -338,7 +375,11 @@ main:
 	call @puffAt
 	ld a,SND_POOF
 	call playSound
+<<<<<<< HEAD
 	; sa case garde son image, pour savoir ce que c'était (Denis, 29/10)
+=======
+	; sa case garde son image, pour savoir ce que c'était
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wBalladeMamonoShowIndex)
 	call @levelAt
 	add MAMONO_FIRST_DEAD-1
@@ -374,8 +415,12 @@ main:
 	ld l,c
 	ld a,(hl)
 	call @isUndug
+<<<<<<< HEAD
 	ret nz			; déjà creusée (une case notée se creuse aussi : Denis, « mettre un chiffre
 				; ça doit pas nous empêcher de creuser »)
+=======
+	ret nz			; déjà creusée (une case notée se creuse aussi)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 	; Au premier coup de pelle, les monstres se cachent (jamais autour de cette case)
 	ld a,(wBalladeMamonoPlaced)
@@ -494,7 +539,11 @@ main:
 	ret c
 	ld h,>wRoomLayout
 	ld l,c
+<<<<<<< HEAD
 	; au démineur, juste une croix (Denis : « il a hérité de tous les chiffres, c'est inutile »)
+=======
+	; au démineur, juste une croix
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wBalladeCreuseMode)
 	or a
 	jr nz,+
@@ -631,8 +680,12 @@ main:
 	cpl
 	inc a
 	ld (w1Link.damageToApply),a
+<<<<<<< HEAD
 	; En Dur, la première blessure : plus de gros lot (Denis : « Dommage, tu ne joueras pas pour
 	; le gros lot, mais continue ! »)
+=======
+	; En Dur, la première blessure : plus de gros lot
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,(wBalladeMamonoHurt)
 	or a
 	jr nz,+
@@ -649,7 +702,11 @@ main:
 	jr @defeated
 
 @beaten:
+<<<<<<< HEAD
 	; (pas le bruit de l'épée : Link n'a que la Pelle ; Denis)
+=======
+	; (pas le bruit de l'épée : Link n'a que la Pelle)
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,SND_KILLENEMY
 	call playSound
 
@@ -678,8 +735,13 @@ main:
 	or a
 	ld bc,TX_5b3e
 	jp nz,@ringReward
+<<<<<<< HEAD
 	; La première fois : le forain permet d'ouvrir son coffre au monstre, sur la plage (Denis :
 	; « le forain donne pas les objets, il autorisera juste à les ouvrir ») ; ensuite, 30 rubis
+=======
+	; La première fois : le forain permet d'ouvrir son coffre au monstre, sur la plage ;
+	; ensuite, 30 rubis
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	ld a,GLOBALFLAG_BALLADE_FORAIN_MAMONO
 	call checkGlobalFlag
 	jr nz,+
@@ -697,7 +759,11 @@ main:
 	ld de,w1Link.yh
 	jp objectCopyPosition_rawAddress
 
+<<<<<<< HEAD
 ; BALLADE: l'Anneau Tornade, la première victoire en Normal ou en Dur (Denis)
+=======
+; BALLADE: l'Anneau Tornade, la première victoire en Normal ou en Dur
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 @ringReward:
 	call showText
 @ring:
@@ -778,7 +844,11 @@ main:
 	and $7f
 	cp MAMONO_CELLS
 	jr nc,--
+<<<<<<< HEAD
 	; jamais dans les coins (Denis)
+=======
+	; jamais dans les coins
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	or a
 	jr z,--
 	cp MAMONO_COLS - 1
@@ -825,7 +895,11 @@ main:
 	ret
 
 ;;
+<<<<<<< HEAD
 ; Le démineur (le Creuse-Rubis du forain, à la taille du Mamono : Denis) : une case sûre découverte
+=======
+; Le démineur (le Creuse-Rubis du forain, à la taille du Mamono) : une case sûre découverte
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; (son chiffre dans wBalladeMamonoTmp+2 : les bombes autour) : ses rubis (1-2 bombes : 1, 3-4 : 5,
 ; plus : 20 ; rien autour : rien), une de moins à creuser ; la dernière : gagné. Garde bc et de.
 @mineSafe:
@@ -1173,9 +1247,14 @@ main:
 	.db 7, 16, 28, 44
 
 ;;
+<<<<<<< HEAD
 ; Pendant une partie, l'icône de B (Denis : « en B invente une icône : 🚩, et 1-5 pour le Mamono ») :
 ; le drapeau au démineur, « 1-5 » au Mamono (B : la croix, les notes). Comme « NO ITEM » de Ghost
 ; Babel (balladeGhost.noItem) : B n'a pas d'objet (wBItemTreasure = $ff), on met notre image dans
+=======
+; Pendant une partie, l'icône de B :
+; le drapeau au démineur, « 1-5 » au Mamono (B : la croix, les notes). B n'a pas d'objet (wBItemTreasure = $ff), on met notre image dans
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 ; w4ItemIconGfx (le sprite de B) ; la barre redessinée (un rubis, la fin de la partie) l'efface, on
 ; la remet.
 drawBIcon:

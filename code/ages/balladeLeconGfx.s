@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ; Généré par tools/make_lecon.py (ne pas modifier à la main) : la leçon de picross de Zelda, les tuiles
+=======
+; Généré par tools/make_lecon.py (ne pas modifier à la main) : le tuto de picross de Zelda, les tuiles
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 
 lessonTiles: ; Zelda (art/zelda_lecon.png)
 	.db $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00
@@ -208,6 +212,7 @@ lessonHintFr: ; l'aide, sous la grille
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+<<<<<<< HEAD
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $c3 $c3 $bd $bd $bf $bf $bf $bf $c3 $c3
 	.db $ff $ff $ff $ff $ff $ff $df $df $df $df $df $df $06 $06 $df $df
@@ -246,6 +251,46 @@ lessonHintFr: ; l'aide, sous la grille
 	.db $dd $ff $dd $ff $5d $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $b7 $ff $b7 $ff $b7 $ff $b7 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+=======
+	.db $ff $ff $ff $ff $ff $ff $87 $87 $7b $7b $7f $7f $7e $7e $87 $87
+	.db $ff $ff $ff $ff $ff $ff $bf $bf $bf $bf $bf $bf $0c $0c $bf $bf
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $74 $74 $b3 $b3
+	.db $ff $ff $ff $ff $ff $ff $f7 $f7 $f7 $f7 $f7 $f7 $41 $41 $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $3f $ff $3f $ff $fe $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $cf $ff $bf $ff $bb $ff $0e $ff $bb $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $9f $ff $6f $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $c3 $c3 $bd $bd $bf $bf $bf $bf $c3 $c3
+	.db $ff $ff $ff $ff $ff $ff $fd $fd $fd $fd $fd $fd $8d $8d $75 $75
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $8e $75 $75
+	.db $ff $ff $ff $ff $ff $ff $fd $fd $fd $fd $fd $fd $30 $30 $dd $dd
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $cf $ff $cf $ff $7f $7f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $a3 $ff $d5 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $76 $ff $75 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $f7 $ff $1e $ff $f5 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $17 $ff $d7 $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $63 $ff $5d $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fb $fb $fb $fb $7b $7b $87 $87 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bc $bc $bb $bb $bb $bb $bc $bc $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $37 $37 $b7 $b7 $b7 $b7 $57 $57 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $f7 $f7 $f7 $f7 $f7 $f7 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $3f $ff $3f $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $ff $bb $ff $bb $ff $bb $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $6f $ff $6f $ff $6f $ff $6f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fd $fd $fd $fd $bd $bd $c3 $c3 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $05 $05 $7d $7d $75 $75 $8d $8d $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $05 $05 $7d $7d $75 $75 $8e $8e $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fd $fd $fd $fd $dd $dd $3d $3d $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $cf $ff $cf $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $d5 $ff $d5 $ff $d5 $ff $d5 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $76 $ff $77 $ff $77 $ff $8c $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $75 $ff $b5 $ff $d6 $ff $37 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $d7 $ff $d7 $ff $17 $ff $d8 $ff $df $ff $ff $ff $ff $ff $ff $ff
+	.db $41 $ff $5f $ff $5d $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 lessonHintEn: ; l'aide, sous la grille
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
@@ -289,6 +334,7 @@ lessonHintEn: ; l'aide, sous la grille
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+<<<<<<< HEAD
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $e1 $e1 $de $de $df $df $df $df $e1 $e1
 	.db $ff $ff $ff $ff $ff $ff $ef $ef $ef $ef $ef $ef $83 $83 $ef $ef
@@ -327,4 +373,44 @@ lessonHintEn: ; l'aide, sous la grille
 	.db $dd $ff $dd $ff $5d $ff $e3 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $b7 $ff $b7 $ff $b7 $ff $b7 $ff $ff $ff $ff $ff $ff $ff $ff $ff
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+=======
+	.db $ff $ff $ff $ff $ff $ff $f0 $f0 $ef $ef $ef $ef $ef $ef $f0 $f0
+	.db $ff $ff $ff $ff $ff $ff $f7 $f7 $77 $77 $f7 $f7 $c1 $c1 $f7 $f7
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $8e $8e $f6 $f6
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $88 $88 $7e $7e
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $e1 $ff $dd $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fd $ff $77 $ff $75 $ff
+	.db $ff $ff $ff $ff $ff $ff $df $ff $df $ff $df $ff $07 $ff $df $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $e1 $e1 $de $de $df $df $df $df $e1 $e1
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $c6 $c6 $ba $ba
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $c7 $c7 $ba $ba
+	.db $ff $ff $ff $ff $ff $ff $fe $fe $fe $fe $fe $fe $18 $18 $ee $ee
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $e7 $ff $e7 $ff $3f $3f $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $d1 $ff $ea $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $bb $ff $ba $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $fb $ff $0f $ff $fa $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $1f $ff $ef $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ef $ef $f0 $f0 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $77 $77 $77 $77 $77 $77 $f7 $f7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $86 $86 $76 $76 $76 $76 $8a $8a $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $fe $fe $fe $fe $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $dd $ff $dd $ff $e1 $ff $fd $ff $fd $ff $ff $ff $ff $ff $ff $ff
+	.db $75 $ff $75 $ff $75 $ff $8d $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $df $ff $df $ff $df $ff $df $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $de $de $e1 $e1 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $82 $82 $be $be $ba $ba $c6 $c6 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $82 $82 $be $be $ba $ba $c7 $c7 $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $fe $fe $fe $fe $ee $ee $1e $1e $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $e7 $ff $e7 $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ea $ff $ea $ff $ea $ff $ea $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $bb $ff $bb $ff $bb $ff $c6 $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $3a $ff $da $ff $ea $ff $1b $ff $ff $ff $ff $ff $ff $ff $ff $ff
+	.db $ff $ff $ff $ff $ef $ff $1f $ff $ff $ff $ff $ff $ff $ff $ff $ff
+>>>>>>> 14df56b96f0e581d870966c3d898880bff072efb
 	.db $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff $ff
